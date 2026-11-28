@@ -484,6 +484,12 @@ function orbFrame(t) {
   else if (orbAnim.agentTalking) target = 0.42 + 0.4 * Math.abs(Math.sin(t / 105)) * (0.65 + 0.35 * Math.sin(t / 340));
   orbAnim.level += (target - orbAnim.level) * 0.25;
   orbEl.style.setProperty('--level', orbAnim.level.toFixed(3));
+  if (freshAudio) {
+    // Retell nie zawsze wysyła zdarzenia „asystentka mówi”, więc fale wokół kuli włączamy też po głośności
+    const now = performance.now();
+    if (orbAnim.level > 0.2) { orbAnim.loudAt = now; if (orbEl.dataset.speaking !== 'true') orbEl.dataset.speaking = 'true'; }
+    else if (!orbAnim.agentTalking && orbEl.dataset.speaking === 'true' && now - (orbAnim.loudAt || 0) > 700) orbEl.dataset.speaking = 'false';
+  }
   if (orbAnim.active || orbAnim.level > 0.01) requestAnimationFrame(orbFrame);
   else { orbAnim.running = false; orbEl.style.setProperty('--level', '0'); }
 }
