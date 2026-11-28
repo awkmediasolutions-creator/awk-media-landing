@@ -3,1263 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWK Media Solutions — Automatyzacje AI dla firm usługowych</title>
-<meta name="description" content="Automatyzacje AI dla firm usługowych: agent odpowiada na zapytania 24/7, kwalifikuje leada i pilnuje follow-upu. Działający system AI, zwrot w 2,1–3 miesiące.">
+<title>Recepcja AI dla klinik medycyny estetycznej · AWK Media</title>
+<meta name="description" content="System recepcji AI dla klinik medycyny estetycznej: rozmowa i czat na stronie, Instagram, WhatsApp, maile i przypomnienia o wizytach. Wszystko w jednym panelu właściciela.">
 <link rel="canonical" href="https://awkmedia.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AWK Media Solutions">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="AWK Media Solutions — Automatyzacje AI dla firm usługowych">
-<meta property="og:description" content="Agent odpowiada 24/7, kwalifikuje leada i pilnuje follow-upu. Działający system AI, nie mockupy.">
 <meta property="og:url" content="https://awkmedia.com/">
+<meta property="og:title" content="Recepcja AI dla klinik medycyny estetycznej · AWK Media">
+<meta property="og:description" content="Żadna pacjentka nie czeka do rana na odpowiedź. Porozmawiaj z pokazową recepcją AI.">
 <meta property="og:image" content="https://awkmedia.com/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* ==========================================================================
-   AWK Media Solutions — design system
-   Dark, warm-neutral base + olive accent. Contrast checked against WCAG AA.
-   ========================================================================== */
-
-:root {
-  /* Surfaces */
-  --bg: #0b0c09;
-  --bg-card: #14150f;
-  --bg-raised: #1a1c13;
-  --border: #2a2c1f;
-  --border-strong: #3c3f2b;
-
-  /* Text — ratios against --bg
-     text 15.9:1 · dim 8.1:1 · dimmer 4.9:1 (AA for body text) */
-  --text: #e8e6dc;
-  --text-dim: #a8a795;
-  --text-dimmer: #82806b;
-
-  /* Accent — bottle green
-     --olive is decorative only (4.4:1 — borders, rules, markers)
-     --olive-bright is the accessible accent for links and text (8.1:1) */
-  --olive: #3a8567;
-  --olive-bright: #3dbb85;
-  --olive-dark: #0e2b20;
-  --btn-text: #0a120d; /* 7.8:1 on --olive-bright */
-
-  /* Package label tints — tonally related, differentiated by warmth */
-  --pkg-starter-bg: #1c2410;
-  --pkg-starter-fg: #a8bd63;
-  --pkg-growth-bg: #202513;
-  --pkg-growth-fg: #c3c069;
-  --pkg-pro-bg: #2a2412;
-  --pkg-pro-fg: #d6ab5e;
-  --pkg-enterprise-bg: #2b1e14;
-  --pkg-enterprise-fg: #d29268;
-
-  /* Type */
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* Scale */
-  --step--1: clamp(0.82rem, 0.79rem + 0.12vw, 0.88rem);
-  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
-  --step-1: clamp(1.2rem, 1.12rem + 0.36vw, 1.4rem);
-  --step-2: clamp(1.45rem, 1.3rem + 0.7vw, 1.85rem);
-  --step-3: clamp(1.8rem, 1.55rem + 1.2vw, 2.5rem);
-  --step-4: clamp(2.2rem, 1.75rem + 2.1vw, 3.4rem);
-
-  --wrap: 1120px;
-  --gutter: clamp(1.15rem, 4vw, 2rem);
-  --radius: 10px;
-}
-
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.6em;
-  text-wrap: balance;
-}
-
-h1 { font-size: var(--step-4); }
-h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-1); }
-
-p { margin: 0 0 1.1em; }
-p, li { text-wrap: pretty; }
-
-a { color: var(--olive-bright); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--text); }
-
-:focus-visible {
-  outline: 2px solid var(--olive-bright);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-img { max-width: 100%; height: auto; display: block; }
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 3rem 0;
-}
-
-::selection { background: var(--olive-bright); color: var(--btn-text); }
-
-/* --- Layout ------------------------------------------------------------- */
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.section { padding-block: clamp(3.5rem, 8vw, 6rem); }
-.section--tight { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
-.section + .section { padding-top: 0; }
-
-.stack > * + * { margin-top: 1.1rem; }
-
-.grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-
-.lede {
-  font-size: var(--step-1);
-  color: var(--text-dim);
-  max-width: 62ch;
-}
-
-.prose { max-width: 68ch; }
-.prose h2 { margin-top: 2.4em; }
-.prose h3 { margin-top: 1.8em; }
-.prose ul, .prose ol { padding-left: 1.2em; margin-bottom: 1.2em; }
-.prose li + li { margin-top: 0.4em; }
-.prose table { margin-bottom: 1.5em; }
-
-/* --- Eyebrow + section headings ----------------------------------------- */
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--olive-bright);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-bottom: 0.9rem;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: var(--olive-bright);
-  flex: none;
-}
-
-/* --- Signature: process connector -----------------------------------------
-   A hairline "wire" with square nodes, evoking a connected pipeline.
-   Used as the section rule and under the hero. Decorative only.
-   ----------------------------------------------------------------------- */
-
-.wire {
-  position: relative;
-  height: 1px;
-  background: var(--border);
-  margin-block: clamp(2rem, 5vw, 3rem);
-  overflow: visible;
-}
-
-.wire::before,
-.wire::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  translate: 0 -50%;
-  background: var(--bg);
-  border: 1px solid var(--olive);
-}
-
-.wire::before { left: 0; }
-.wire::after { right: 0; }
-
-.wire--live::marker { content: none; }
-
-.wire--live .pulse {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 34px;
-  height: 1px;
-  translate: 0 -50%;
-  background: linear-gradient(90deg, transparent, var(--olive-bright), transparent);
-  animation: wire-travel 5.5s linear infinite;
-}
-
-@keyframes wire-travel {
-  from { left: -10%; }
-  to { left: 105%; }
-}
-
-/* --- Buttons ------------------------------------------------------------ */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  padding: 0.78em 1.35em;
-  border-radius: var(--radius);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--step-0);
-  line-height: 1.2;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-}
-
-.btn--primary {
-  background: var(--olive-bright);
-  color: var(--btn-text);
-}
-
-.btn--primary:hover {
-  background: #a3b45f;
-  color: var(--btn-text);
-  transform: translateY(-1px);
-}
-
-.btn--ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.btn--ghost:hover {
-  border-color: var(--olive);
-  color: var(--text);
-  transform: translateY(-1px);
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-/* --- Cards -------------------------------------------------------------- */
-
-.card {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-a.card { text-decoration: none; color: inherit; }
-
-.card:hover,
-a.card:hover {
-  border-color: var(--olive);
-  transform: translateY(-3px);
-  color: inherit;
-}
-
-.card h3 { margin-bottom: 0.5rem; }
-.card p { color: var(--text-dim); margin-bottom: 0; }
-.card__more {
-  margin-top: auto;
-  padding-top: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--olive-bright);
-}
-
-/* --- Tags & badges ------------------------------------------------------ */
-
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
-
-.tag {
-  display: inline-block;
-  padding: 0.35em 0.85em;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  font-size: var(--step--1);
-  color: var(--text-dim);
-  background: var(--bg-card);
-}
-
-.roi-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.35em 0.8em;
-  border-radius: 6px;
-  background: var(--olive-dark);
-  border: 1px solid var(--olive);
-  color: var(--olive-bright);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-}
-
-.pkg-tag {
-  display: inline-block;
-  padding: 0.25em 0.7em;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.04em;
-}
-
-.pkg-tag--starter { background: var(--pkg-starter-bg); color: var(--pkg-starter-fg); }
-.pkg-tag--growth { background: var(--pkg-growth-bg); color: var(--pkg-growth-fg); }
-.pkg-tag--pro { background: var(--pkg-pro-bg); color: var(--pkg-pro-fg); }
-.pkg-tag--enterprise { background: var(--pkg-enterprise-bg); color: var(--pkg-enterprise-fg); }
-
-/* --- Stats -------------------------------------------------------------- */
-
-.stat__value {
-  font-family: var(--font-mono);
-  font-size: var(--step-3);
-  color: var(--olive-bright);
-  line-height: 1.1;
-  display: block;
-}
-
-.stat__label { color: var(--text-dim); margin: 0.5rem 0 0; }
-
-/* --- Tables ------------------------------------------------------------- */
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--step-0);
-}
-
-th, td {
-  text-align: left;
-  padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-
-th {
-  font-family: var(--font-display);
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-td.num { font-family: var(--font-mono); white-space: nowrap; }
-
-/* --- Utilities ---------------------------------------------------------- */
-
-.mono { font-family: var(--font-mono); }
-.dim { color: var(--text-dim); }
-.dimmer { color: var(--text-dimmer); }
-.center { text-align: center; }
-.mb-0 { margin-bottom: 0; }
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--olive-bright);
-  color: var(--btn-text);
-  padding: 0.7rem 1rem;
-  z-index: 200;
-}
-
-.skip-link:focus { left: 0; }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0);
-  white-space: nowrap; border: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("fonts/fraunces-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("fonts/fraunces-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Epilogue"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("fonts/epilogue-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Epilogue"; font-style: normal; font-weight: 400 700; font-display: swap;
+    src: url("fonts/epilogue-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root {
+    --sand: #E8DCC7;
+    --oat: #D4B895;
+    --sage: #8B9D83;
+    --clay: #B08B6E;
+    --terracotta: #C66B3D;
+    --ochre: #C08E3A;
+    --moss: #606C38;
+    --moss-deep: #4C5629;
+    --ink: #2B2E1F;
+    --ink-soft: #545641;
+    --line: rgba(43, 46, 31, .16);
+    --card: rgba(212, 184, 149, .32);
+    --radius: 24px;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Epilogue", "Segoe UI", system-ui, sans-serif;
+    --ease: cubic-bezier(.33, .1, .25, 1);
   }
-  .btn:hover, .card:hover, a.card:hover { transform: none; }
-}
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .028; z-index: 50;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  a { color: var(--moss-deep); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  svg.i { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 560; letter-spacing: -.01em; margin: 0; }
+  h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; }
+  .lead { font-size: 19px; color: var(--ink-soft); max-width: 40em; margin: 14px 0 0; }
+  section.wrap { padding-top: 64px; padding-bottom: 64px; }
+  .src { font-size: 13px; color: var(--ink-soft); }
+  .src a { color: inherit; }
 
+  /* Nagłówek */
+  header.wrap { padding-top: 22px; padding-bottom: 22px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mark { font-family: var(--display); font-size: 24px; font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .mark i { width: 14px; height: 14px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 5px rgba(96, 108, 56, .18); }
+  nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 15.5px; }
+  nav a { color: var(--ink-soft); text-decoration: none; transition: color .35s var(--ease); }
+  nav a:hover { color: var(--ink); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--moss); color: var(--sand) !important; font-weight: 600; transition: background .35s var(--ease); }
+  .pill:hover { background: var(--moss-deep); }
+  @media (max-width: 760px) { nav .opt { display: none; } }
 
-/* --- single-page additions --------------------------------------------- */
-.hero { padding-block: clamp(3rem,9vw,6rem) 0; }
-.hero h1 { max-width: 20ch; }
-.hero .lede { margin-bottom: 1.75rem; }
-.flow { display:grid; gap:1px; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
-  background:var(--border); border:1px solid var(--border); border-radius:var(--radius);
-  overflow:hidden; list-style:none; margin:0; padding:0; }
-.flow__item { background:var(--bg-card); padding:1.1rem 1.15rem 1.25rem; display:flex;
-  flex-direction:column; gap:.25rem; }
-.flow__idx { font-family:var(--font-mono); font-size:var(--step--1); color:var(--olive); }
-.flow__step { font-family:var(--font-display); font-weight:600; }
-.flow__note { font-size:var(--step--1); color:var(--text-dim); line-height:1.45; }
-.svc { padding-top:2.5rem; margin-top:2.5rem; border-top:1px solid var(--border); scroll-margin-top:80px; }
-.svc .grid { margin-top:1.75rem; }
-.svc h4 { font-family:var(--font-display); font-size:var(--step-0); margin:0 0 .6rem; }
-.svc__hint { margin-top:1.5rem; font-size:var(--step--1); }
-.svc__back { font-size:var(--step--1); margin-bottom:0; }
-.caps { margin:0; padding-left:1.15rem; color:var(--text-dim); font-size:var(--step--1); }
-.caps li + li { margin-top:.45rem; }
-.cs-list { display:grid; gap:1.25rem; margin-top:2rem; }
-@media (min-width:900px){ .cs-list{ grid-template-columns:repeat(2,1fr); } }
-.cs-list img { margin-top:1.25rem; border:1px solid var(--border); border-radius:var(--radius); }
-.pkg-row { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
-  list-style:none; margin:2rem 0 0; padding:0; }
-.post { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-  padding:1.25rem 1.5rem; scroll-margin-top:80px; }
-.post + .post { margin-top:1rem; }
-.post > summary { cursor:pointer; display:flex; flex-direction:column; gap:.35rem; list-style:none; }
-.post > summary::-webkit-details-marker { display:none; }
-.post__title { font-family:var(--font-display); font-weight:600; font-size:var(--step-1); }
-.post__desc { color:var(--text-dim); font-size:var(--step--1); }
-.post[open] > summary { border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1rem; }
-.post__body :global(strong), .post__body strong { color:var(--text); }
-.post__body table { font-size:var(--step--1); }
-.post__body .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; }
-.post__body th, .post__body td { white-space:normal; min-width:7ch; }
-.kontakt { display:grid; gap:2.5rem; margin-top:2.5rem; }
-@media (min-width:940px){ .kontakt{ grid-template-columns:1.1fr .9fr; gap:3rem; } }
-.cal { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--bg-card); }
-.form { display:grid; gap:1rem; }
-.form label { display:grid; gap:.4rem; font-size:var(--step--1); color:var(--text-dim); }
-.form input:not([type="checkbox"]), .form textarea { font:inherit; font-size:var(--step-0); color:var(--text);
-  background:var(--bg-card); border:1px solid var(--border-strong); border-radius:8px;
-  padding:.7rem .85rem; width:100%; }
-.form input:focus-visible, .form textarea:focus-visible { border-color:var(--olive-bright); }
-.form textarea { resize:vertical; }
-.form input[type="checkbox"].visually-hidden { width:1px; height:1px; padding:0; }
-.form button { justify-self:start; }
-.direct { margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--border); }
-.direct a { color:var(--text); text-decoration:none; }
-.direct a:hover { color:var(--olive-bright); text-decoration:underline; }
-.hdr { position:sticky; top:0; z-index:60; background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-.hdr__inner { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:68px; }
-.hdr__logo { font-family:var(--font-display); font-weight:700; font-size:1.05rem; letter-spacing:-.02em;
-  color:var(--text); text-decoration:none; display:inline-flex; align-items:center; gap:.55rem; white-space:nowrap; }
-.hdr__mark { width:9px; height:9px; background:var(--olive-bright); flex:none; }
-.hdr__logo-dim { color:var(--text-dim); font-weight:500; }
-.hdr__nav { display:flex; align-items:center; gap:1.5rem; }
-.hdr__list { display:flex; align-items:center; gap:1.4rem; list-style:none; margin:0; padding:0; }
-.hdr__item > a { color:var(--text-dim); text-decoration:none; font-size:var(--step--1); white-space:nowrap; }
-.hdr__item > a:hover { color:var(--text); }
-.hdr__item--has-sub { position:relative; }
-.hdr__item--has-sub > a::after { content:''; display:inline-block; margin-left:.4em;
-  border:3.5px solid transparent; border-top-color:currentColor; translate:0 2px; }
-.hdr__sub { position:absolute; top:100%; left:-1rem; min-width:280px; background:var(--bg-card);
-  border:1px solid var(--border); border-radius:var(--radius); padding:.5rem; margin:0; list-style:none;
-  opacity:0; visibility:hidden; translate:0 6px; transition:opacity .16s ease,translate .16s ease,visibility .16s; }
-.hdr__item--has-sub:hover .hdr__sub, .hdr__item--has-sub:focus-within .hdr__sub {
-  opacity:1; visibility:visible; translate:0 0; }
-.hdr__sub a { display:block; padding:.55rem .7rem; border-radius:6px; color:var(--text-dim);
-  text-decoration:none; font-size:var(--step--1); }
-.hdr__sub a:hover { background:var(--bg-raised); color:var(--text); }
-.hdr__cta { padding:.6em 1em; font-size:var(--step--1); }
-.hdr__toggle { display:none; background:transparent; border:1px solid var(--border-strong);
-  border-radius:8px; width:42px; height:42px; align-items:center; justify-content:center; cursor:pointer; }
-.hdr__bars, .hdr__bars::before, .hdr__bars::after { display:block; width:18px; height:1.5px;
-  background:var(--text); position:relative; }
-.hdr__bars::before, .hdr__bars::after { content:''; position:absolute; left:0; }
-.hdr__bars::before { top:-6px; } .hdr__bars::after { top:6px; }
-@media (max-width:900px){
-  .hdr__toggle { display:inline-flex; }
-  .hdr__nav { position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch;
-    gap:.75rem; background:var(--bg); border-bottom:1px solid var(--border);
-    padding:1rem var(--gutter) 1.5rem; display:none; }
-  .hdr__nav[data-open='true'] { display:flex; }
-  .hdr__list { flex-direction:column; align-items:stretch; gap:.25rem; }
-  .hdr__item > a { display:block; padding:.6rem 0; font-size:var(--step-0); }
-  .hdr__item--has-sub > a::after { display:none; }
-  .hdr__sub { position:static; opacity:1; visibility:visible; translate:0; min-width:0;
-    background:transparent; border:0; border-left:1px solid var(--border); border-radius:0;
-    padding:0 0 0 .9rem; margin-left:.3rem; }
-  .hdr__cta { width:100%; }
-}
-.ftr { border-top:1px solid var(--border); background:var(--bg-card);
-  padding-block:clamp(2.5rem,6vw,4rem) 2rem; margin-top:clamp(3rem,8vw,6rem); }
-.ftr__cols { display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
-.ftr__head { font-family:var(--font-mono); font-size:var(--step--1); letter-spacing:.08em;
-  text-transform:uppercase; color:var(--olive-bright); margin-bottom:.9rem; }
-.ftr__list { list-style:none; margin:0; padding:0; }
-.ftr__list li + li { margin-top:.5rem; }
-.ftr__list a { color:var(--text-dim); text-decoration:none; font-size:var(--step--1); }
-.ftr__list a:hover { color:var(--text); text-decoration:underline; }
-.ftr__note { margin:1rem 0 0; font-size:var(--step--1); color:var(--text-dimmer); }
-.ftr__base { margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border);
-  display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; font-size:var(--step--1); }
-.cta__inner { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-  padding:clamp(1.6rem,4vw,2.75rem); display:grid; gap:2rem; grid-template-columns:1fr; align-items:center; }
-@media (min-width:820px){ .cta__inner{ grid-template-columns:1.4fr auto; } }
-.cta__actions { display:flex; flex-direction:column; gap:1rem; align-items:flex-start; }
-.cta__direct { display:flex; flex-direction:column; gap:.25rem; font-size:var(--step--1); }
-.cta__direct a { color:var(--text-dim); text-decoration:none; }
-.cta__direct a:hover { color:var(--text); text-decoration:underline; }
-section[id], article[id] { scroll-margin-top:80px; }
+  /* Hero */
+  .wrap.hero { padding-top: 36px; padding-bottom: 48px; }
+  .hero-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 48px; } }
+  .kicker { display: inline-block; font-size: 15px; font-weight: 600; color: var(--moss-deep); background: rgba(139, 157, 131, .26); padding: 7px 14px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 70px); line-height: 1.02; margin: 18px 0 0; }
+  .hero h1 em { font-style: normal; color: var(--terracotta); }
+  .hero .lead { font-size: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none; transition: background .35s var(--ease), transform .35s var(--ease); }
+  .btn.main { background: var(--moss); color: var(--sand); }
+  .btn.main:hover { background: var(--moss-deep); }
+  .btn.soft { color: var(--ink); border: 1.5px solid var(--clay); }
+  .btn.soft:hover { background: rgba(176, 139, 110, .14); }
 
+  .call { background: var(--moss); color: var(--sand); border-radius: 32px; padding: 34px 30px; position: relative; overflow: hidden; }
+  .call::before { content: ""; position: absolute; width: 340px; height: 340px; right: -120px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 220, 199, .14), transparent 70%); }
+  .orb { display: grid; place-items: center; width: 108px; height: 108px; border-radius: 50%; color: var(--moss-deep);
+    background: radial-gradient(circle at 34% 30%, #F0E6D2 0%, var(--sand) 38%, #C9B48F 100%);
+    box-shadow: 0 0 0 14px rgba(232, 220, 199, .12), 0 0 0 30px rgba(232, 220, 199, .06); animation: breathe 4.2s ease-in-out infinite; text-decoration: none; }
+  .orb svg.i { width: 38px; height: 38px; stroke-width: 1.6; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 14px rgba(232, 220, 199, .12), 0 0 0 30px rgba(232, 220, 199, .06); }
+    50% { transform: scale(1.045); box-shadow: 0 0 0 20px rgba(232, 220, 199, .10), 0 0 0 40px rgba(232, 220, 199, .04); } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } html { scroll-behavior: auto; } }
+  .call h2 { font-size: 30px; margin: 30px 0 8px; color: var(--sand); }
+  .call p { margin: 0; color: rgba(232, 220, 199, .86); font-size: 16.5px; }
+  .call .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; min-height: 54px; padding: 0 22px; border-radius: 999px; background: var(--sand); color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .35s var(--ease); }
+  .call .go:hover { transform: translateX(3px); }
+  .call small { display: block; margin-top: 16px; font-size: 13.5px; color: rgba(232, 220, 199, .74); }
+
+  /* Liczby */
+  .facts { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 34px; }
+  @media (min-width: 820px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .fact { border-top: 1.5px solid var(--clay); padding-top: 18px; }
+  .fact b { display: block; font-family: var(--display); font-size: clamp(44px, 5.5vw, 60px); font-weight: 600; line-height: 1; color: var(--terracotta); }
+  .fact p { margin: 12px 0 8px; font-size: 17px; }
+
+  /* Moduły */
+  .mods { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 38px; }
+  @media (min-width: 720px) { .mods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .mods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mod { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+  .mod .ic { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: rgba(139, 157, 131, .32); color: var(--moss-deep); }
+  .mod h3 { font-size: 24px; margin: 18px 0 8px; }
+  .mod > p { margin: 0; color: var(--ink-soft); }
+  .gain { margin-top: auto; padding-top: 18px; }
+  .gain div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .gain strong { display: block; font-size: 14px; color: var(--moss-deep); margin-bottom: 4px; }
+  .gain p { margin: 0 0 6px; font-size: 15.5px; }
+
+  /* Bezpieczeństwo */
+  .safe { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 30px; }
+  @media (min-width: 820px) { .safe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .safe div { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 20px; background: rgba(139, 157, 131, .2); }
+  .safe svg.i { color: var(--moss-deep); margin-top: 3px; }
+  .safe p { margin: 0; }
+
+  /* Współpraca */
+  .steps { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); margin-top: 36px; counter-reset: step; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .step { position: relative; padding-top: 6px; }
+  .step span { font-family: var(--display); font-size: 62px; font-weight: 600; line-height: 1; color: var(--terracotta); }
+  .step h3 { font-size: 22px; margin: 10px 0 6px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  /* Wyniki */
+  .results { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  @media (min-width: 820px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .result { border-radius: var(--radius); padding: 28px; background: rgba(96, 108, 56, .14); border: 1px solid rgba(96, 108, 56, .25); }
+  .result b { display: block; font-family: var(--display); font-size: 48px; font-weight: 600; line-height: 1.05; color: var(--moss-deep); }
+  .result p { margin: 10px 0 8px; }
+
+  /* Kontakt */
+  .contact { display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); margin-top: 30px; align-items: start; }
+  @media (min-width: 900px) { .contact { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); } }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 28px; }
+  .fields { display: grid; gap: 0 16px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .fields { grid-template-columns: 1fr 1fr; } }
+  .field { margin: 0 0 16px; }
+  .field label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+  .field input { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--clay); background: transparent; color: var(--ink); font: inherit; font-size: 16px; transition: border-color .35s var(--ease); }
+  .field input:focus { border-color: var(--moss); outline: none; box-shadow: 0 0 0 4px rgba(96, 108, 56, .18); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { font-size: 13px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 16px; }
+  .send { width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: var(--moss); color: var(--sand); font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; transition: background .35s var(--ease); }
+  .send:hover { background: var(--moss-deep); }
+  .send:disabled { background: var(--sage); cursor: default; }
+  .status { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
+  .status.err { color: #9A3E17; }
+  .done { display: none; margin-top: 16px; padding: 18px; border-radius: 20px; background: rgba(96, 108, 56, .16); }
+  .done p { margin: 0 0 12px; font-weight: 600; }
+  .direct { display: grid; gap: 12px; }
+  .direct a { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 20px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background .35s var(--ease); }
+  .direct a:hover { background: rgba(212, 184, 149, .3); }
+  .direct svg.i { color: var(--moss-deep); }
+
+  footer.wrap { padding-top: 32px; padding-bottom: 56px; margin-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+  footer p { margin: 0 0 8px; max-width: 60em; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://awkmedia.com/#organization", "name": "AWK Media Solutions", "url": "https://awkmedia.com/", "telephone": "+48736840712", "email": "awk.mediasolutions@gmail.com", "areaServed": "PL", "description": "Budujemy systemy automatyzacji AI (n8n + modele językowe) dla małych i średnich firm usługowych w Polsce.", "sameAs": []}, {"@type": "WebSite", "@id": "https://awkmedia.com/#website", "url": "https://awkmedia.com/", "name": "AWK Media Solutions", "inLanguage": "pl-PL", "publisher": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "Service", "name": "AI Obsługa Klienta i Asystenci", "serviceType": "AI Obsługa Klienta i Asystenci", "description": "Automatyzacja obsługi klienta AI: agent odpowiada 24/7, kwalifikuje leada i umawia termin. AI asystent dla firmy usługowej — wdrożenie od 4 000 zł.", "areaServed": "PL", "provider": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "Service", "name": "Zarządzanie Leadami i Integracje", "serviceType": "Zarządzanie Leadami i Integracje", "description": "Automatyzacja zarządzania leadami i follow-up: jeden lejek, integracja z CRM, automatyczne przypomnienia. Koniec z zapytaniami gubionymi w skrzynce.", "areaServed": "PL", "provider": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "Service", "name": "Raporty i Dashboardy AI", "serviceType": "Raporty i Dashboardy AI", "description": "Automatyczne raporty dla firmy i dashboard AI dla biznesu: konwersja per kanał, status leadów i miesięczne podsumowanie bez ręcznego zbierania danych.", "areaServed": "PL", "provider": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "Service", "name": "Strony Internetowe", "serviceType": "Strony Internetowe", "description": "Strony internetowe dla firm usługowych: szybkie, statyczne, zbudowane pod konwersję i wpięte w automatyzację obsługi zapytań.", "areaServed": "PL", "provider": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "Service", "name": "Automatyzacje Szyte na Miarę", "serviceType": "Automatyzacje Szyte na Miarę", "description": "Automatyzacje AI szyte na miarę i wdrożenie n8n dla firmy: procesy, których nie obsłuży gotowe narzędzie. Wycena po bezpłatnej konsultacji.", "areaServed": "PL", "provider": {"@id": "https://awkmedia.com/#organization"}}, {"@type": "ItemList", "name": "Pakiety automatyzacji AI", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Offer", "name": "Starter", "description": "Agent AI WhatsApp/Messenger 24/7 — kwalifikuje leada, powiadamia handlowca gdy lead jest gorący", "availability": "https://schema.org/InStock", "seller": {"@id": "https://awkmedia.com/#organization"}, "priceSpecification": {"@type": "PriceSpecification", "price": 4000, "priceCurrency": "PLN", "valueAddedTaxIncluded": false, "description": "Setup jednorazowy, płatny 100% z góry"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Offer", "name": "Growth", "description": "Wszystko ze Starter + automatyczny follow-up, integracja CRM, panel klienta z dashboardem, miesięczny raport", "availability": "https://schema.org/InStock", "seller": {"@id": "https://awkmedia.com/#organization"}, "priceSpecification": {"@type": "PriceSpecification", "price": 8000, "priceCurrency": "PLN", "valueAddedTaxIncluded": false, "description": "Setup jednorazowy, płatny 100% z góry"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Offer", "name": "Pro", "description": "Wszystko z Growth + Voice Agent (odbiera telefon zamiast recepcji), priorytetowe wsparcie", "availability": "https://schema.org/InStock", "seller": {"@id": "https://awkmedia.com/#organization"}, "priceSpecification": {"@type": "PriceSpecification", "price": 15000, "priceCurrency": "PLN", "valueAddedTaxIncluded": false, "description": "Setup jednorazowy, płatny 100% z góry"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Offer", "name": "Enterprise", "description": "Prawdziwy AI Agent (pamięć, wnioskowanie, własne narzędzia) — AI Recepcjonista 360 obsługujący cały cykl kontaktu oraz agent analizujący zakończone zlecenia pod kątem sprzedaży dodatkowej i opinii klientów", "availability": "https://schema.org/InStock", "seller": {"@id": "https://awkmedia.com/#organization"}}}]}]}</script>
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Przejdź do treści</a>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 20l1.1-4.6A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.7-4.9A8.9 8.9 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.6c-3.8.5-7.8-3.5-7.3-7.3L10.6 7.7l1 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
 
-<header class="hdr">
-  <div class="wrap hdr__inner">
-    <a class="hdr__logo" href="#top"><span class="hdr__mark" aria-hidden="true"></span>AWK <span class="hdr__logo-dim">Media Solutions</span></a>
-    <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
-      <span class="visually-hidden">Menu</span><span class="hdr__bars" aria-hidden="true"></span></button>
-    <nav class="hdr__nav" id="primary-nav" aria-label="Nawigacja główna">
-      <ul class="hdr__list">
-        <li class="hdr__item hdr__item--has-sub"><a href="#uslugi">Usługi</a><ul class="hdr__sub"><li><a href="#ai-obsluga-klienta">AI Obsługa Klienta i Asystenci</a></li>
-<li><a href="#zarzadzanie-leadami">Zarządzanie Leadami i Integracje</a></li>
-<li><a href="#raporty-i-dashboardy">Raporty i Dashboardy AI</a></li>
-<li><a href="#strony-internetowe">Strony Internetowe</a></li>
-<li><a href="#automatyzacje-na-miare">Automatyzacje Szyte na Miarę</a></li></ul></li>
-        <li class="hdr__item"><a href="#case-studies">Case Studies</a></li>
-        <li class="hdr__item"><a href="#cennik">Cennik</a></li>
-        <li class="hdr__item"><a href="#wiedza">Wiedza</a></li>
-      </ul>
-      <a class="btn btn--primary hdr__cta" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" rel="noopener">Umów bezpłatną konsultację</a>
+<header class="wrap">
+  <div class="bar">
+    <a class="mark" href="/"><i aria-hidden="true"></i>AWK Media</a>
+    <nav aria-label="Menu">
+      <a class="opt" href="#system">System</a>
+      <a class="opt" href="#wspolpraca">Jak pracujemy</a>
+      <a class="opt" href="#wyniki">Wyniki</a>
+      <a class="opt" href="#kontakt">Kontakt</a>
+      <a class="pill" href="/demo-klinika/?z=strona-glowna"><svg class="i"><use href="#i-phone"/></svg>Porozmawiaj z recepcją AI</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
-
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">n8n + modele językowe · wdrożenia w Polsce</p>
-    <h1>Automatyzacje AI dla firm usługowych — zamiast zatrudniania kolejnej osoby</h1>
-    <p class="lede">Budujemy systemy, które odbierają zapytania o każdej porze, kwalifikują klienta
-      i pilnują follow-upu. Nie mockupy — działający system, który możesz zobaczyć na żywo,
-      zanim cokolwiek podpiszesz.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" rel="noopener">Umów bezpłatną konsultację</a>
-      <a class="btn btn--ghost" href="#case-studies">Zobacz działające systemy</a>
-    </div>
-    <div class="wire wire--live" aria-hidden="true"><span class="pulse"></span></div>
-    <ol class="flow" aria-label="Jak działa system po wdrożeniu"><li class="flow__item"><span class="flow__idx">01</span>
-    <span class="flow__step">Zapytanie</span><span class="flow__note">WhatsApp, Messenger, formularz, telefon</span></li>
-<li class="flow__item"><span class="flow__idx">02</span>
-    <span class="flow__step">Kwalifikacja</span><span class="flow__note">agent pyta o zakres, termin i budżet</span></li>
-<li class="flow__item"><span class="flow__idx">03</span>
-    <span class="flow__step">Zapis</span><span class="flow__note">lead ląduje w CRM ze źródłem i statusem</span></li>
-<li class="flow__item"><span class="flow__idx">04</span>
-    <span class="flow__step">Follow-up</span><span class="flow__note">przypomnienia bez decyzji człowieka</span></li>
-<li class="flow__item"><span class="flow__idx">05</span>
-    <span class="flow__step">Powiadomienie</span><span class="flow__note">człowiek wchodzi, gdy lead jest gorący</span></li></ol>
-  </div>
-</section>
-
-<section class="section" id="uslugi">
-  <div class="wrap">
-    <p class="eyebrow">Co budujemy</p>
-    <h2>Pięć obszarów, w których automatyzacja zwraca się najszybciej</h2>
-    <p class="lede">Każdy rozwiązuje inny etap tego samego problemu: zapytań jest więcej, niż da się
-      obsłużyć ręcznie, a najwięcej pieniędzy wycieka między pierwszym kontaktem a decyzją klienta.</p>
-    <div class="grid" style="margin-top:2rem"><a class="card" href="#ai-obsluga-klienta">
-      <h3>AI Obsługa Klienta i Asystenci</h3><p>Agent AI odpowiada na zapytania w kilka sekund, o każdej porze, na WhatsAppie i Messengerze. Kwalifikuje klienta, umawia termin i przekazuje sprawę człowiekowi, gdy trzeba.</p>
-      <span class="card__more">Czytaj dalej &rarr;</span></a>
-<a class="card" href="#zarzadzanie-leadami">
-      <h3>Zarządzanie Leadami i Integracje</h3><p>Jeden lejek zamiast czterech skrzynek. Każde zapytanie trafia do CRM ze źródłem i statusem, a follow-up rusza sam — bez decyzji człowieka.</p>
-      <span class="card__more">Czytaj dalej &rarr;</span></a>
-<a class="card" href="#raporty-i-dashboardy">
-      <h3>Raporty i Dashboardy AI</h3><p>Panel, w którym widzisz ile zapytań weszło, ile się zamknęło i z jakiego kanału. Raport miesięczny generuje się sam i ląduje w Twojej skrzynce.</p>
-      <span class="card__more">Czytaj dalej &rarr;</span></a>
-<a class="card" href="#strony-internetowe">
-      <h3>Strony Internetowe</h3><p>Szybka, statyczna strona zbudowana pod jeden cel: zamienić wejście w zapytanie. Z formularzem i kalendarzem wpiętym prosto w Twoją automatyzację.</p>
-      <span class="card__more">Czytaj dalej &rarr;</span></a>
-<a class="card" href="#automatyzacje-na-miare">
-      <h3>Automatyzacje Szyte na Miarę</h3><p>Proces, którego nie obsłuży żadne gotowe narzędzie — zbudowany na n8n, opisany i przekazany razem z dokumentacją. Tu też zaczyna się oferta Enterprise.</p>
-      <span class="card__more">Czytaj dalej &rarr;</span></a></div>
-    
-    <article class="svc" id="ai-obsluga-klienta">
-      <h3>AI Obsługa Klienta i Asystenci</h3>
-      <p class="lede">Zapytanie przychodzi o 21:00 albo w trakcie zabiegu. Klient, który pisze, jest w trybie decyzyjnym w tym momencie — i w tej samej chwili pisze do dwóch innych firm. Odpowiedź rano trafia do kogoś, kto już rozmawia z konkurencją.</p>
-<p class="lede">Do tego 60–80% wiadomości to te same pytania: godziny, ceny, adres, wolny termin. Odpisuje na nie osoba, której czas jest wart znacznie więcej.</p>
-<p class="lede">Agent AI zamyka obie dziury naraz: odpowiada natychmiast, prowadzi rozmowę do momentu kwalifikacji, a człowieka wpuszcza dopiero wtedy, gdy jest potrzebny — z gotowym kontekstem, nie od „dzień dobry, w czym mogę pomóc”.</p>
-      <div class="grid"><div class="card"><h4>Automatyzacja obsługi klientów</h4><ul class="caps"><li>Odpowiedzi na WhatsAppie i Messengerze w kilka sekund, 24/7</li><li>Odpowiedzi oparte wyłącznie na Twoim cenniku i zasadach — agent nie improwizuje</li><li>Kwalifikacja wpleciona w rozmowę zamiast formularza: zakres, termin, budżet</li><li>Sprawdzenie wolnych terminów i umówienie wizyty</li><li>Zaprojektowane przekazanie rozmowy człowiekowi: słowa kluczowe, wartość zapytania, sygnały frustracji</li></ul></div>
-<div class="card"><h4>AI Assistant dla firmy</h4><ul class="caps"><li>Asystent wewnętrzny odpowiadający zespołowi na pytania o procedury, cennik i ustalenia</li><li>Streszczenia rozmów i zgłoszeń przekazywane osobie, która przejmuje sprawę</li><li>Ton głosu ustawiany pod branżę i testowany na Twoich prawdziwych, wcześniejszych rozmowach</li></ul></div>
-<div class="card"><h4>Automatyzacja follow-upów i przypomnień</h4><ul class="caps"><li>Przypomnienie o wizycie dzień wcześniej — mniej nieodwołanych nieobecności</li><li>Sekwencja kontaktu po wysłanej wycenie, uruchamiana statusem, nie pamięcią człowieka</li><li>Powiadomienie handlowca dopiero wtedy, gdy klient odpowie</li></ul></div></div>
-      <p class="dim svc__hint">Agent tekstowy z kwalifikacją i powiadomieniem zaczyna się w pakiecie Starter. Voice Agent odbierający telefon zamiast recepcji wchodzi w pakiecie Pro.</p>
-      <p class="svc__back"><a href="#cennik">Zobacz cennik</a> · <a href="#kontakt">Umów konsultację</a></p>
-    </article>
-
-    <article class="svc" id="zarzadzanie-leadami">
-      <h3>Zarządzanie Leadami i Integracje</h3>
-      <p class="lede">Zapytania wpadają czterema kanałami do trzech osób, z których każda zakłada, że odpisała ta druga. Nie ma jednej listy otwartych spraw, nie ma statusu i nie ma odpowiedzi na pytanie „ile mamy otwartych zapytań z tego tygodnia”.</p>
-<p class="lede">Najdroższa strata nie jest jednak na wejściu, tylko po pierwszym kontakcie. Klient dostał wycenę, powiedział „przemyślę” — i nikt nie wrócił. Nie odmówił. Po prostu wypadł z pola widzenia.</p>
-<p class="lede">Follow-up zawsze przegrywa z bieżącą pracą, bo bieżąca praca krzyczy. Jedyne trwałe rozwiązanie to wyjąć go z ludzkiej głowy i oprzeć o status leada.</p>
-      <div class="grid"><div class="card"><h4>Systemy zarządzania leadami</h4><ul class="caps"><li>Jeden lejek: każde zapytanie ze wszystkich kanałów w jednym miejscu, z historią rozmowy</li><li>Automatyczny zapis źródła, statusu i wartości zapytania</li><li>Sekwencje follow-upu wyzwalane statusem — 3 dni, 7 dni, ostatni kontakt</li><li>Natychmiastowe powiadomienie handlowca przy gorącym leadzie</li><li>Odsiew zapytań poza zakresem lub zasięgiem, zanim ktokolwiek pojedzie na oględziny</li></ul></div>
-<div class="card"><h4>Inteligentne integracje między narzędziami</h4><ul class="caps"><li>Spięcie formularza ze strony, WhatsAppa, Messengera i telefonu w jeden przepływ</li><li>Dwustronna integracja z CRM i kalendarzem — bez ręcznego przepisywania danych</li><li>Automatyczne wyciąganie danych z dokumentów i wiadomości do właściwych pól</li><li>Obsługa narzędzi bez publicznego API — tam, gdzie gotowe konektory się kończą</li></ul></div></div>
-      <p class="dim svc__hint">Automatyczny follow-up i integracja z CRM zaczynają się w pakiecie Growth. Sam agent kwalifikujący z powiadomieniem — już w Starterze.</p>
-      <p class="svc__back"><a href="#cennik">Zobacz cennik</a> · <a href="#kontakt">Umów konsultację</a></p>
-    </article>
-
-    <article class="svc" id="raporty-i-dashboardy">
-      <h3>Raporty i Dashboardy AI</h3>
-      <p class="lede">Bez śledzenia, skąd przyszedł lead i czym się skończył, każda decyzja o marketingu to zgadywanie. Dokładasz do kanału, który nic nie daje, i tniesz ten, który cicho robi robotę.</p>
-<p class="lede">Zbieranie tych danych ręcznie kończy się tak samo w każdej firmie: arkusz uzupełniany przez dwa miesiące, potem porzucony.</p>
-<p class="lede">Raport ma się generować sam i trafiać tam, gdzie i tak patrzysz — inaczej nie będzie istniał.</p>
-      <div class="grid"><div class="card"><h4>Automatyczne raporty i dashboardy</h4><ul class="caps"><li>Panel z bieżącym stanem: ile zapytań weszło, ile jest otwartych, ile zamkniętych</li><li>Konwersja per kanał — widać, które źródło faktycznie przynosi klientów</li><li>Czas pierwszej odpowiedzi i czas domknięcia sprawy</li><li>Miesięczny raport generowany automatycznie i wysyłany mailem</li><li>Podsumowania rozmów pisane przez model językowy zamiast surowych transkrypcji</li><li>Dostęp dla klienta lub zespołu bez dawania wglądu w całe zaplecze</li></ul></div></div>
-      <p class="dim svc__hint">Panel klienta z dashboardem i miesięczny raport wchodzą w pakiecie Growth.</p>
-      <p class="svc__back"><a href="#cennik">Zobacz cennik</a> · <a href="#kontakt">Umów konsultację</a></p>
-    </article>
-
-    <article class="svc" id="strony-internetowe">
-      <h3>Strony Internetowe</h3>
-      <p class="lede">Strona firmy usługowej ma jedno zadanie: zamienić wejście w zapytanie. Większość stron tego nie robi, bo powstała jako katalog usług, a nie jako ścieżka do kontaktu.</p>
-<p class="lede">Druga typowa wada to szybkość. Ciężki szablon ładujący się cztery sekundy na telefonie traci połowę ruchu, zanim ktokolwiek przeczyta nagłówek.</p>
-<p class="lede">Budujemy strony statyczne — generowane przy publikacji, bez bazy danych i panelu, które można zepsuć aktualizacją. Szybkie z definicji i wpięte prosto w automatyzację obsługi zapytań.</p>
-      <div class="grid"><div class="card"><h4>Strony internetowe</h4><ul class="caps"><li>Strona statyczna zbudowana pod jedną akcję: rezerwację rozmowy lub zapytanie</li><li>Struktura i treść pod frazy, których faktycznie szukają Twoi klienci</li><li>Formularz i kalendarz wpięte w ten sam lejek, co pozostałe kanały</li><li>Widget czatu z agentem AI, jeśli obsługa jest już zautomatyzowana</li><li>Techniczne SEO: dane strukturalne, mapa strony, poprawne nagłówki i opisy</li><li>Hosting statyczny — bez opłat za serwer aplikacyjny i bez powierzchni do zhakowania</li></ul></div></div>
-      <p class="dim svc__hint">Stronę wyceniamy osobno od pakietów automatyzacji — zakres ustalamy na konsultacji.</p>
-      <p class="svc__back"><a href="#cennik">Zobacz cennik</a> · <a href="#kontakt">Umów konsultację</a></p>
-    </article>
-
-    <article class="svc" id="automatyzacje-na-miare">
-      <h3>Automatyzacje Szyte na Miarę</h3>
-      <p class="lede">Część procesów nie mieści się w żadnym gotowym narzędziu. Branżowy system bez publicznego API, wycena licząca się z pięciu zmiennych naraz, dokumenty przychodzące w trzech formatach — tu kończą się konektory typu „przeciągnij i upuść”.</p>
-<p class="lede">Budujemy takie przepływy na n8n, hostowanym tam, gdzie dane mają zostać. Cały proces widać na jednym ekranie, jest opisany i przekazywany razem z dokumentacją — nie zostajesz z czarną skrzynką jednego dostawcy.</p>
-<p class="lede">Tu też zaczyna się oferta Enterprise: agent z pamięcią, wnioskowaniem i własnymi narzędziami, a nie pojedynczy przepływ „jeśli X, to Y”.</p>
-      <div class="grid"><div class="card"><h4>Automatyzacje szyte na miarę</h4><ul class="caps"><li>Analiza procesu i spisanie zasad, które dziś siedzą w głowie właściciela</li><li>Workflow n8n budowany pod konkretny przepływ, nie pod gotowy szablon</li><li>Integracje z systemami bez publicznego API</li><li>Przetwarzanie dokumentów: wyciąganie danych z faktur, zamówień i formularzy</li><li>Self-hosting — dane klientów zostają u Ciebie</li><li>Dokumentacja i monitoring błędów w ramach retainera</li></ul></div>
-<div class="card"><h4>Enterprise</h4><ul class="caps"><li>AI Recepcjonista 360 obsługujący cały cykl kontaktu z klientem</li><li>Agent analizujący zakończone zlecenia pod kątem sprzedaży dodatkowej i opinii klientów</li><li>Pamięć kontekstu między rozmowami i własny zestaw narzędzi agenta</li><li>Zakres i wycena ustalane indywidualnie po bezpłatnej konsultacji</li></ul></div></div>
-      <p class="dim svc__hint">Automatyzacje na miarę wyceniamy indywidualnie. Pełen zakres agenta z pamięcią i własnymi narzędziami to pakiet Enterprise.</p>
-      <p class="svc__back"><a href="#cennik">Zobacz cennik</a> · <a href="#kontakt">Umów konsultację</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="dla-kogo">
-  <div class="wrap">
-    <p class="eyebrow">Dla kogo</p>
-    <h2>Firmy usługowe od 2 do 30 osób</h2>
-    <p class="lede">Wspólny mianownik: dużo powtarzalnych zapytań, jedna osoba na wszystkim i brak
-      czasu, żeby wrócić do klienta na czas.</p>
-    <ul class="tag-row" style="margin-top:1.5rem"><li class="tag">Gabinety medyczne, stomatologiczne i fizjoterapeutyczne</li>
-<li class="tag">Firmy remontowo-budowlane</li>
-<li class="tag">Kancelarie prawne i biura rachunkowe</li>
-<li class="tag">Agencje marketingowe i kreatywne</li>
-<li class="tag">Firmy szkoleniowe i coachingowe</li></ul>
-  </div>
-</section>
-
-<section class="section" id="case-studies">
-  <div class="wrap">
-    <p class="eyebrow">Zobacz na żywo</p>
-    <h2>Systemy, które już pracują</h2>
-    <p class="lede">Każde wdrożenie opisujemy w tym samym układzie: problem, rozwiązanie, efekt.</p>
-    <div class="cs-list"><article class="card">
-      <p class="roi-badge">Zwrot z inwestycji: 3 tygodnie</p><h3>Automatyczny pipeline sprzedażowy</h3>
-      <p><strong>Problem.</strong> Zapytania wpadały czterema kanałami do kilku osób. Nie było jednej listy otwartych spraw ani statusu, więc leady ginęły dokładnie na tym etapie, na którym były najcieplejsze — po wysłaniu wyceny, gdy nikt nie wracał z przypomnieniem.</p>
-      <p><strong>Rozwiązanie.</strong> Jeden lejek zbierający zapytania ze wszystkich kanałów, automatyczna kwalifikacja i zapis do CRM ze źródłem oraz statusem. Do tego sekwencja follow-upu uruchamiana statusem leada i natychmiastowe powiadomienie handlowca, gdy kontakt jest gorący.</p>
-      <p><strong>Efekt.</strong> Żadne zapytanie nie znika z widoku, przypomnienia wychodzą bez decyzji człowieka, a handlowiec wchodzi do rozmowy z gotowym podsumowaniem zamiast zaczynać od zera.</p>
-    </article></div>
-  </div>
-</section>
-
-<section class="section" id="efekty">
-  <div class="wrap">
-    <p class="eyebrow">Dlaczego warto</p>
-    <h2>Co się zmienia po wdrożeniu</h2>
-    <div class="grid" style="margin-top:2rem">
-      <div class="card"><span class="stat__value">24/7</span>
-        <p class="stat__label">Zapytania obsłużone także wieczorem i w weekend — czyli wtedy, gdy klient
-          faktycznie podejmuje decyzję.</p></div>
-      <div class="card"><span class="stat__value">0 etatów</span>
-        <p class="stat__label">Większy ruch bez rekrutacji, wdrażania i ryzyka, że wiedza wyjdzie za
-          drzwi razem z pracownikiem.</p></div>
-      <div class="card"><span class="stat__value">2,1–3 mies.</span>
-        <p class="stat__label">Typowy zwrot z inwestycji w naszych wdrożeniach. Najszybszy przypadek —
-          automatyczny pipeline sprzedażowy — zwrócił się w 3 tygodnie.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cennik">
-  <div class="wrap">
-    <p class="eyebrow">Cennik</p>
-    <h2>Ile kosztuje automatyzacja AI dla firmy</h2>
-    <p class="lede">Cena ma dwie części, bo automatyzacja to nie jednorazowy zakup pliku. Setup to
-      analiza procesu, budowa automatyzacji, integracje i wdrożenie. Retainer to hosting, monitoring, koszty
-      modeli i rozwój systemu — od pierwszego dnia, nie jako opcja dokupywana później.</p>
-    <div class="table-scroll" style="margin-top:2.5rem">
-      <table>
-        <caption class="visually-hidden">Pakiety, ceny setupu, retainer miesięczny i zakres</caption>
-        <thead><tr><th scope="col">Pakiet</th><th scope="col">Setup</th>
-          <th scope="col">Retainer/mies.</th><th scope="col">Zakres</th></tr></thead>
-        <tbody><tr id="pakiet-starter">
-        <th scope="row"><span class="pkg-tag pkg-tag--starter">Starter</span></th>
-        <td class="num">4 000 zł</td><td class="num">800 zł</td>
-        <td>Agent AI WhatsApp/Messenger 24/7 — kwalifikuje leada, powiadamia handlowca gdy lead jest gorący</td></tr>
-<tr id="pakiet-growth">
-        <th scope="row"><span class="pkg-tag pkg-tag--growth">Growth</span></th>
-        <td class="num">8 000 zł</td><td class="num">1 500 zł</td>
-        <td>Wszystko ze Starter + automatyczny follow-up, integracja CRM, panel klienta z dashboardem, miesięczny raport</td></tr>
-<tr id="pakiet-pro">
-        <th scope="row"><span class="pkg-tag pkg-tag--pro">Pro</span></th>
-        <td class="num">15 000 zł</td><td class="num">3 000 zł*</td>
-        <td>Wszystko z Growth + Voice Agent (odbiera telefon zamiast recepcji), priorytetowe wsparcie</td></tr>
-<tr id="pakiet-enterprise">
-        <th scope="row"><span class="pkg-tag pkg-tag--enterprise">Enterprise</span></th>
-        <td class="num">wycena indywidualna</td><td class="num">wycena indywidualna</td>
-        <td>Prawdziwy AI Agent (pamięć, wnioskowanie, własne narzędzia) — AI Recepcjonista 360 obsługujący cały cykl kontaktu oraz agent analizujący zakończone zlecenia pod kątem sprzedaży dodatkowej i opinii klientów</td></tr></tbody>
-      </table>
-    </div>
-    <p class="dim" style="margin-top:1.25rem;font-size:var(--step--1)">*Pro zawiera limit rozmów głosowych w pakiecie, nadwyżka rozliczana osobno. Płatność: 100% setupu z góry, retainer miesięcznie z góry. Wycena indywidualna po bezpłatnej konsultacji.</p>
-  </div>
-</section>
-
-<section class="section" id="wiedza">
-  <div class="wrap">
-    <p class="eyebrow">Wiedza</p>
-    <h2>Automatyzacja AI bez żargonu</h2>
-    <p class="lede">Teksty, które piszemy, żeby nie powtarzać tego samego na każdej rozmowie: ile to
-      kosztuje, kiedy się zwraca, co da się zautomatyzować, a czego lepiej nie ruszać. Kliknij, żeby rozwinąć.</p>
-    <div style="margin-top:2rem"><details class="post" id="post-automatyzacja-vs-zatrudnienie-kolejnej-osoby">
-      <summary><span class="post__title">Automatyzacja vs zatrudnienie kolejnej osoby — kiedy się opłaca co</span>
-      <span class="post__desc">Porównanie kosztu i ryzyka: automatyzacja AI czy nowy pracownik. Kryteria decyzji, pełny rachunek kosztów i sytuacje, w których automatyzacja nie wystarczy.</span></summary>
-      <div class="prose post__body"><p>Firma rośnie, obsługa przestaje wyrabiać. Naturalny odruch: zatrudnić kogoś do odbierania telefonu i odpisywania na wiadomości. Zanim to zrobisz — porównaj oba warianty uczciwie, z pełnym rachunkiem po obu stronach.</p>
-<h2>Pełny koszt pracownika</h2>
-<p>Wynagrodzenie to nie koszt. Koszt to:</p>
-<ul>
-<li>pensja plus składki po stronie pracodawcy,</li>
-<li>rekrutacja: ogłoszenia, rozmowy, Twój czas,</li>
-<li>wdrożenie: 1–3 miesiące, w trakcie których osoba pracuje wolniej i zabiera czas komuś doświadczonemu,</li>
-<li>stanowisko pracy, sprzęt, licencje,</li>
-<li>urlopy, zwolnienia, rotacja — a wraz z odejściem cała wiedza wychodzi za drzwi.</li>
-</ul>
-<p>Do tego dochodzi zakres godzinowy: pracownik obsługuje 8 godzin w dni robocze. Zapytania przychodzą 24/7.</p>
-<h2>Pełny koszt automatyzacji</h2>
-<p>Też ma dwie części — <a href="#post-ile-kosztuje-automatyzacja-ai-w-malej-firmie">setup jednorazowy i retainer miesięczny</a>. Setup od 4 000 zł, retainer od 800 zł/mies. w pakiecie Starter, do 15 000 zł i 3 000 zł/mies. w Pro z Voice Agentem (<a href="#cennik">pełny cennik</a>).</p>
-<p>Po stronie kosztów ukrytych: <strong>czas na przygotowanie</strong>. System działa dobrze tylko wtedy, gdy dostanie uporządkowany cennik, zasady kwalifikacji i listę usług. Jeśli tego nie ma, ktoś w firmie musi to spisać. Zwykle właściciel, zwykle raz w życiu — ale trzeba to policzyć.</p>
-<h2>Cztery kryteria decyzji</h2>
-<p><strong>Kryterium 1: czy praca jest powtarzalna?</strong>
-Powtarzalna → automatyzacja. Wymagająca oceny sytuacji, negocjacji, wyczucia → człowiek. Test: czy dałoby się to zapisać jako instrukcję dla kogoś na pierwszy dzień pracy? Jeśli tak, da się to zautomatyzować.</p>
-<p><strong>Kryterium 2: kiedy przychodzi ruch?</strong>
-Skoncentrowany w godzinach pracy → człowiek nadąży. Rozlany na wieczory, weekendy i okresy szczytu → automatyzacja wygrywa bez konkurencji, bo nie da się zatrudnić kogoś na 20 minut w niedzielę.</p>
-<p><strong>Kryterium 3: czy problemem jest wolumen czy złożoność?</strong>
-Dużo prostych spraw → automatyzacja. Mało spraw, ale każda skomplikowana → człowiek. Najczęstszy błąd to zatrudnianie do wolumenu, który jest prosty.</p>
-<p><strong>Kryterium 4: jak szybko potrzebujesz efektu?</strong>
-Zatrudnienie to rekrutacja plus wdrożenie — realnie 2–3 miesiące do pełnej wydajności. Wdrożenie automatyzacji jest krótsze, ale wymaga Twojego zaangażowania na starcie. Oba warianty mają koszt czasowy, tylko rozłożony inaczej.</p>
-<h2>Trzeci wariant, który wygrywa najczęściej</h2>
-<p>W praktyce najlepszy wynik daje kolejność: <strong>najpierw automatyzacja, potem zatrudnienie — ale na inne stanowisko.</strong></p>
-<p>Powód jest prosty. Jeśli zautomatyzujesz warstwę powtarzalną, okazuje się, że nie potrzebujesz osoby do odpisywania na wiadomości. Potrzebujesz kogoś, kto domyka sprzedaż albo wykonuje usługę — czyli stanowiska, które faktycznie skaluje przychód.</p>
-<p>Zatrudnienie przed automatyzacją zwykle kończy się utrwaleniem chaosu: nowa osoba uczy się ręcznego procesu, a potem zmiana boli podwójnie.</p>
-<h2>Kiedy automatyzacja nie wystarczy</h2>
-<p>Uczciwie: są sytuacje, w których potrzebujesz człowieka i żaden system tego nie zastąpi.</p>
-<ul>
-<li>Rozmowy o wysokiej stawce, gdzie liczy się relacja i czytanie sytuacji.</li>
-<li>Praca fizyczna i wykonawcza — automatyzacja obsłuży zapytania, ale remontu nie zrobi.</li>
-<li>Sprawy wrażliwe: zdrowie w toku, reklamacje z emocjami, kryzys.</li>
-<li>Firma, w której procesy zmieniają się co miesiąc i nie ma czego utrwalać.</li>
-</ul>
-<h2>Zrób rachunek na swoich liczbach</h2>
-<p>Podstaw swoje dane do modelu z tekstu <a href="#post-roi-automatyzacji-ai-jak-policzyc">ROI automatyzacji AI — jak policzyć zwrot z inwestycji przed wdrożeniem</a> i porównaj wynik z pełnym rocznym kosztem etatu. W naszych wdrożeniach zwrot mieści się w przedziale 2,1–3 miesięcy — przykłady z opisem problemu i efektu znajdziesz w <a href="#case-studies">case studies</a>.</p>
-<p>Jeśli chcesz przejść przez to porównanie z kimś z zewnątrz: <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">umów bezpłatną 30-minutową konsultację</a>. Mówimy wprost również wtedy, gdy w Twoim przypadku lepszym wyborem jest etat.</p></div>
-    </details>
-<details class="post" id="post-chatbot-ai-dla-gabinetu-kancelarii-firmy-remontowej">
-      <summary><span class="post__title">Chatbot AI dla gabinetu, kancelarii i firmy remontowej — jak to wygląda w praktyce</span>
-      <span class="post__desc">Trzy branże, trzy różne scenariusze rozmowy. Pokazujemy krok po kroku, co robi agent AI w gabinecie, kancelarii i firmie remontowej.</span></summary>
-      <div class="prose post__body"><p>„Chatbot AI dla firmy" nic nie znaczy, dopóki nie wiadomo, o czym rozmawia. Ten sam silnik obsługuje trzy zupełnie różne scenariusze — bo pytania klienta gabinetu, kancelarii i firmy remontowej nie mają ze sobą nic wspólnego.</p>
-<p>Poniżej trzy przepływy rozłożone na kroki. Działające wdrożenia z opisem problemu i efektu znajdziesz w <a href="#case-studies">case studies</a>.</p>
-<h2>Gabinet: stomatologiczny, fizjoterapeutyczny, medycyny estetycznej</h2>
-<p><strong>Problem.</strong> Pacjent pisze na Messengerze o 21:00. Recepcja odpisuje rano, pacjent zdążył umówić się gdzie indziej. W ciągu dnia telefon dzwoni w trakcie zabiegu.</p>
-<p><strong>Co robi agent:</strong></p>
-<ol>
-<li>Odpowiada natychmiast i pyta, jakiego zabiegu dotyczy zapytanie.</li>
-<li>Podaje cenę z Twojego cennika — dokładnie tę, nie własną interpretację.</li>
-<li>Sprawdza wolne terminy i proponuje trzy konkretne.</li>
-<li>Zbiera imię i telefon, zapisuje wstępną rezerwację.</li>
-<li>Wysyła przypomnienie na dzień przed wizytą, co redukuje nieodwołane nieobecności.</li>
-<li>Pytanie o wskazania medyczne, powikłania, konkretny stan zdrowia → <strong>stop, przekazanie do człowieka</strong>. Agent nie udziela porad medycznych, nigdy.</li>
-</ol>
-<p><strong>Krytyczny szczegół:</strong> wąska granica między informacją a poradą musi być zaprojektowana przed wdrożeniem, nie po pierwszej wpadce.</p>
-<h2>Kancelaria prawna i biuro rachunkowe</h2>
-<p><strong>Problem.</strong> Połowa zapytań to sprawy, których nie prowadzisz. Druga połowa wymaga wstępnego zebrania faktów, zanim w ogóle warto oddzwonić. Wszystko to zabiera czas prawnika lub księgowej.</p>
-<p><strong>Co robi agent:</strong></p>
-<ol>
-<li>Pyta o rodzaj sprawy i przypisuje ją do obszaru praktyki.</li>
-<li>Sprawa spoza zakresu → uprzejma odmowa od razu. Zero czasu straconego po obu stronach.</li>
-<li>Sprawa w zakresie → zbiera fakty według listy, którą ustalasz: strony, daty, etap postępowania, terminy.</li>
-<li>Informuje o zasadach współpracy i stawce za konsultację.</li>
-<li>Umawia rozmowę i przekazuje prawnikowi gotowe podsumowanie sprawy.</li>
-<li>Sprawa pilna — termin sądowy w ciągu kilku dni, kontrola, zajęcie konta → <strong>natychmiastowe powiadomienie</strong>, bez czekania w kolejce.</li>
-</ol>
-<p><strong>Krytyczny szczegół:</strong> agent nie interpretuje przepisów i nie ocenia szans w sprawie. Zbiera fakty, kwalifikuje, umawia. Dane klientów zostają u Ciebie — jeden z powodów, dla których budujemy na <a href="#post-n8n-dla-malej-firmy">self-hostowanym n8n</a>.</p>
-<h2>Firma remontowo-budowlana</h2>
-<p><strong>Problem.</strong> Klienci dzwonią przez cały dzień, kiedy zespół jest na budowie. Połowa zapytań to prace, których nie wykonujesz, albo lokalizacje poza zasięgiem. Wyceny wychodzą i nikt do nich nie wraca.</p>
-<p><strong>Co robi agent:</strong></p>
-<ol>
-<li>Pyta o zakres prac, metraż, lokalizację i planowany termin.</li>
-<li>Lokalizacja poza zasięgiem albo zakres poza specjalizacją → odsiew od razu.</li>
-<li>Zapytanie sensowne → podaje orientacyjne widełki, jeśli takie masz, i uprzedza, że dokładna wycena wymaga oględzin.</li>
-<li>Umawia oględziny w wolnym terminie ekipy.</li>
-<li>Zdjęcia od klienta trafiają do zgłoszenia razem z opisem.</li>
-<li>Po wysłaniu wyceny uruchamia <a href="#post-dlaczego-leady-gina-w-skrzynce">automatyczny follow-up</a> — bo to tutaj wycieka najwięcej pieniędzy.</li>
-</ol>
-<p><strong>Krytyczny szczegół:</strong> odsiew jest ważniejszy niż sprzedaż. Każde zapytanie odrzucone na wejściu to zaoszczędzony dojazd.</p>
-<h2>Co jest wspólne we wszystkich trzech</h2>
-<p>Mimo różnic szkielet jest identyczny: <strong>natychmiastowa odpowiedź → kwalifikacja → zapis do systemu → decyzja: przekazać człowiekowi czy prowadzić dalej → follow-up.</strong> Różni się tylko treść pytań i granica, za którą agent nie wchodzi.</p>
-<p>Dlatego wdrożenie nie zaczyna się od technologii, tylko od spisania Twoich zasad kwalifikacji. Jeśli je masz, setup jest szybki. Jeśli siedzą w głowie właściciela — pierwszym etapem jest ich wyciągnięcie.</p>
-<h2>Zakres i cena</h2>
-<p>Agent tekstowy na WhatsAppie i Messengerze z kwalifikacją i powiadomieniem to pakiet <strong>Starter</strong>. Follow-up, CRM i dashboard — <strong>Growth</strong>. Odbieranie telefonu przez <a href="#post-ai-recepcjonista-kiedy-ma-sens">Voice Agenta</a> — <strong>Pro</strong>. Szczegóły w <a href="#cennik">cenniku</a> i na stronie <a href="#ai-obsluga-klienta">AI obsługa klienta i asystenci</a>.</p>
-<h2>Zobacz działający system</h2>
-<p>Nie prezentujemy mockupów. Na <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">bezpłatnej 30-minutowej konsultacji</a> pokazujemy prawdziwy system, z którym możesz porozmawiać.</p></div>
-    </details>
-<details class="post" id="post-roi-automatyzacji-ai-jak-policzyc">
-      <summary><span class="post__title">ROI automatyzacji AI — jak policzyć zwrot z inwestycji przed wdrożeniem</span>
-      <span class="post__desc">Prosty model liczenia ROI automatyzacji AI: odzyskany czas plus odzyskane leady kontra setup i retainer. Policz zwrot zanim wydasz złotówkę.</span></summary>
-      <div class="prose post__body"><p>„Czy to się zwróci" to jedyne pytanie, które ma znaczenie. Odpowiedź da się oszacować przed wdrożeniem, na kartce, w kwadrans. Poniżej metoda, której sami używamy przy wycenach.</p>
-<h2>Zasada: liczymy dwa strumienie, nie jeden</h2>
-<p>Automatyzacja zarabia na dwa sposoby i większość kalkulacji uwzględnia tylko pierwszy:</p>
-<ul>
-<li><strong>Strumień A — odzyskany czas.</strong> Godziny, których zespół nie spędza już na powtarzalnej robocie.</li>
-<li><strong>Strumień B — odzyskane przychody.</strong> Zlecenia, które wcześniej wyciekały: nieodebrany telefon, zapytanie bez odpowiedzi, wycena bez follow-upu.</li>
-</ul>
-<p>W małych firmach usługowych strumień B jest zwykle <strong>wielokrotnie większy</strong> od A. Dlatego liczenie samych „zaoszczędzonych godzin" prowadzi do wniosku, że się nie opłaca — a to zwykle nieprawda.</p>
-<h2>Krok 1: policz strumień A</h2>
-<p>Trzy liczby:</p>
-<ol>
-<li>Ile godzin tygodniowo zespół spędza na powtarzalnej obsłudze zapytań? (odpisywanie na te same pytania, przepisywanie danych między narzędziami, przypominanie się klientom)</li>
-<li>Ile kosztuje godzina tej osoby? Weź pełny koszt pracodawcy, nie stawkę netto. Jeśli robi to właściciel — weź stawkę, po jakiej sprzedajesz swoją godzinę klientowi.</li>
-<li>Pomnóż i przelicz na miesiąc (× 4,33).</li>
-</ol>
-<p><strong>Wzór:</strong> <code>A = godziny_tygodniowo × koszt_godziny × 4,33</code></p>
-<h2>Krok 2: policz strumień B</h2>
-<p>Cztery liczby:</p>
-<ol>
-<li>Ile zapytań miesięcznie zostaje bez odpowiedzi lub z odpowiedzią po wielu godzinach? (nieodebrane telefony z bilingu + wiadomości po godzinach + wyceny bez follow-upu)</li>
-<li>Jaki procent z nich zamieniłbyś w klienta, gdybyś odpowiedział natychmiast? Bądź konserwatywny.</li>
-<li>Ile wynosi Twoja średnia wartość zlecenia?</li>
-<li>Pomnóż wszystko przez siebie.</li>
-</ol>
-<p><strong>Wzór:</strong> <code>B = utracone_kontakty × konwersja × średnia_wartość_zlecenia</code></p>
-<p>Jeśli sprzedajesz usługi cykliczne, weź wartość klienta w całym okresie współpracy, nie z pojedynczego zlecenia. Zmienia to wynik radykalnie.</p>
-<h2>Krok 3: zestaw z kosztem</h2>
-<p>Koszt też ma dwie części — <a href="#post-ile-kosztuje-automatyzacja-ai-w-malej-firmie">setup jednorazowy i retainer miesięczny</a>. Zwrot liczysz tak:</p>
-<p><strong><code>Miesiące do zwrotu = setup ÷ (A + B − retainer)</code></strong></p>
-<p>Przykładowo, przy pakiecie Starter (4 000 zł setup, 800 zł/mies.) i łącznej miesięcznej korzyści 3 000 zł: <code>4000 ÷ (3000 − 800) = 1,8 miesiąca</code>. Podstaw swoje liczby — nie nasze.</p>
-<h2>Krok 4: sprawdź założenia, nie wynik</h2>
-<p>Wynik jest tak dobry jak najsłabsze założenie. Trzy pytania kontrolne:</p>
-<ul>
-<li><strong>Czy konwersja nie jest wzięta z sufitu?</strong> Jeśli nie wiesz, przyjmij połowę tego, co Ci się wydaje.</li>
-<li><strong>Czy średnia wartość zlecenia to mediana, czy średnia zawyżona przez jeden duży kontrakt?</strong> Bierz medianę.</li>
-<li><strong>Czy odzyskany czas faktycznie zamieni się w pieniądze?</strong> Jeśli zespół po prostu odetchnie zamiast obsłużyć więcej klientów, strumień A jest realny, ale nie gotówkowy. To nadal ma wartość — tylko nie w tej tabelce.</li>
-</ul>
-<h2>Jakie liczby wychodzą w praktyce</h2>
-<p>W naszych wdrożeniach zwrot mieści się w przedziale <strong>2,1–3 miesięcy</strong>. Najszybszy przypadek to automatyczny pipeline sprzedażowy ze zwrotem w <strong>3 tygodnie</strong> — tam strumień B był dominujący, bo firma traciła leady na etapie, na którym były już najcieplejsze.</p>
-<p>Każdy przypadek z opisem problemu, rozwiązania i wyniku znajdziesz w <a href="#case-studies">case studies</a>.</p>
-<h2>Kiedy wynik mówi „nie teraz"</h2>
-<p>Zdarza się i wtedy mówimy to wprost. Automatyzacja nie zwróci się, gdy:</p>
-<ul>
-<li>masz bardzo mały ruch przychodzący (kilka zapytań tygodniowo),</li>
-<li>proces zmienia się co miesiąc i nie ma czego utrwalać,</li>
-<li>problemem nie jest obsługa zapytań, tylko to, że zapytań w ogóle nie ma. Wtedy zaczynasz od <a href="#strony-internetowe">strony internetowej</a> i widoczności, nie od automatyzacji.</li>
-</ul>
-<h2>Policzmy to razem</h2>
-<p>Przynieś swoje cztery liczby na <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">bezpłatną 30-minutową konsultację</a> — wyjdziesz z konkretnym oszacowaniem, także jeśli będzie brzmiało „zaczekaj z tym kwartał". Kontakt bezpośredni: <a href="tel:+48736840712">+48 736 840 712</a>, <a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a>.</p></div>
-    </details>
-<details class="post" id="post-dlaczego-leady-gina-w-skrzynce">
-      <summary><span class="post__title">Dlaczego leady giną w skrzynce i jak temu zapobiec automatyzacją follow-upu</span>
-      <span class="post__desc">Automatyzacja follow-up: pokazujemy cztery miejsca, w których giną zapytania w małej firmie, i jak zamknąć każdą z tych dziur jednym systemem.</span></summary>
-      <div class="prose post__body"><p>Firma nie traci leadów dlatego, że ktoś jest leniwy. Traci je dlatego, że nikt nie jest właścicielem procesu — a zapytania wpadają czterema kanałami do trzech osób, z których każda zakłada, że odpisała ta druga.</p>
-<p>Poniżej cztery miejsca, w których to się realnie dzieje, i co z każdym zrobić.</p>
-<h2>Dziura 1: zapytanie wpada, gdy nikt nie patrzy</h2>
-<p>Formularz ze strony o 22:40. Messenger w sobotę. WhatsApp w trakcie zabiegu. Klient, który wysyła zapytanie, jest w trybie decyzyjnym <strong>teraz</strong> — i w tym samym momencie pisze do dwóch innych firm.</p>
-<p>Do rana temperatura spada. Twoja odpowiedź trafia do kogoś, kto już rozmawia z konkurencją.</p>
-<p><strong>Zamknięcie dziury:</strong> agent AI odpowiadający natychmiast, o każdej porze, na każdym kanale. Nie musi zamknąć sprzedaży — musi zatrzymać uwagę i zebrać dane. Opisujemy to szerzej w <a href="#post-jak-zautomatyzowac-obsluge-klienta">Jak zautomatyzować obsługę klienta bez utraty jakości kontaktu</a>.</p>
-<h2>Dziura 2: zapytania siedzą w czterech miejscach naraz</h2>
-<p>Skrzynka mailowa, Messenger, WhatsApp, telefon. Nie ma jednej listy, na której widać wszystko. Nie ma statusu. Nie ma odpowiedzi na pytanie „ile mamy otwartych zapytań z tego tygodnia".</p>
-<p>Efekt: to, czego nie widać, nie istnieje. Zapytanie sprzed pięciu dni nie zostało świadomie porzucone — po prostu zniknęło z widoku.</p>
-<p><strong>Zamknięcie dziury:</strong> jeden lejek. Każde zapytanie, niezależnie od kanału, ląduje w tym samym miejscu ze statusem, źródłem i historią rozmowy. To rdzeń <a href="#zarzadzanie-leadami">zarządzania leadami i integracji</a>.</p>
-<h2>Dziura 3: pierwszy kontakt był, drugiego nie ma</h2>
-<p>To najdroższa dziura ze wszystkich. Klient dostał wycenę, powiedział „przemyślę", i na tym się skończyło. Nie odmówił. Po prostu nikt nie wrócił.</p>
-<p>Follow-up przegrywa zawsze z bieżącą pracą, bo bieżąca praca krzyczy, a follow-up nie. Nie da się tego naprawić dyscypliną — trzeba to wyjąć z ludzkiej głowy.</p>
-<p><strong>Zamknięcie dziury:</strong> automatyczna sekwencja przypomnień powiązana ze statusem leada. Wycena wysłana i brak odpowiedzi po 3 dniach → przypomnienie. Po 7 → druga wiadomość z innym kątem. Po 21 → ostatni kontakt i zmiana statusu. Handlowiec dostaje powiadomienie tylko wtedy, gdy ktoś odpowie.</p>
-<h2>Dziura 4: nikt nie wie, które źródło działa</h2>
-<p>Bez śledzenia, skąd przyszedł lead i czym się skończył, każda decyzja o marketingu to zgadywanie. Dokładasz do kanału, który nic nie daje, i tniesz ten, który cicho robi robotę.</p>
-<p><strong>Zamknięcie dziury:</strong> źródło zapisywane automatycznie przy każdym zapytaniu i raport pokazujący konwersję per kanał. To zakres <a href="#raporty-i-dashboardy">raportów i dashboardów AI</a>.</p>
-<h2>Jak to wygląda po złożeniu w całość</h2>
-<p>Jeden przepływ, cztery dziury zamknięte:</p>
-<ol>
-<li>Zapytanie wpada dowolnym kanałem → agent odpowiada w kilka sekund.</li>
-<li>Agent kwalifikuje i zapisuje leada do CRM ze źródłem i statusem.</li>
-<li>Lead gorący → natychmiastowe powiadomienie handlowca z podsumowaniem rozmowy.</li>
-<li>Lead letni → sekwencja follow-upu rusza sama, bez decyzji człowieka.</li>
-<li>Każdego miesiąca raport: ile weszło, ile zamknięte, z jakiego kanału.</li>
-</ol>
-<p>W <a href="#cennik">cenniku</a> automatyczny follow-up i integracja CRM zaczynają się od pakietu <strong>Growth</strong>. Sam agent kwalifikujący z powiadomieniem — już od <strong>Startera</strong>.</p>
-<h2>Efekt</h2>
-<p>Prawdziwe wdrożenia z opisem problemu, rozwiązania i wyniku znajdziesz w <a href="#case-studies">case studies</a> — razem z odznakami ROI. Automatyczny pipeline sprzedażowy zwrócił się w 3 tygodnie; typowy zwrot w naszych projektach mieści się w przedziale 2,1–3 miesięcy.</p>
-<h2>Zrób to najpierw ręcznie</h2>
-<p>Zanim cokolwiek wdrożysz, wypisz wszystkie zapytania z ostatnich 30 dni i oznacz, na którym etapie się zatrzymały. Jeśli większość utknęła po pierwszym kontakcie — wiesz już, od czego zacząć.</p>
-<p>Możemy przejść przez tę listę razem. <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">Umów bezpłatną 30-minutową konsultację</a>.</p></div>
-    </details>
-<details class="post" id="post-ai-recepcjonista-kiedy-ma-sens">
-      <summary><span class="post__title">AI Recepcjonista: kiedy ma sens zamiast człowieka na infolinii</span>
-      <span class="post__desc">Voice Agent odbiera telefon zamiast recepcji. Sprawdzamy, w jakich firmach AI recepcjonista faktycznie się opłaca, a gdzie lepiej zostać przy człowieku.</span></summary>
-      <div class="prose post__body"><p>Telefon w firmie usługowej jest problemem podwójnym. Nieodebrany oznacza stracone zlecenie — klient dzwoni do trzech firm i wybiera tę, która odebrała. Odebrany oznacza przerwaną pracę: zabieg, spotkanie, rozmowę z klientem, który już jest na miejscu.</p>
-<p>AI Recepcjonista rozwiązuje oba naraz. Ale nie w każdej firmie.</p>
-<h2>Co robi Voice Agent</h2>
-<p>To system, który odbiera połączenie i prowadzi rozmowę głosem. W praktycznym zakresie:</p>
-<ul>
-<li>wita dzwoniącego i pyta, w jakiej sprawie dzwoni,</li>
-<li>odpowiada na pytania o godziny, ceny, zakres usług, dojazd,</li>
-<li>sprawdza dostępne terminy i umawia wizytę,</li>
-<li>zbiera dane kontaktowe i opis sprawy,</li>
-<li>gdy temat jest poza zakresem albo klient nalega — przekazuje połączenie lub natychmiast powiadamia człowieka,</li>
-<li>po rozmowie zapisuje transkrypcję i podsumowanie tam, gdzie tego szukasz.</li>
-</ul>
-<p>U nas Voice Agent wchodzi w pakiecie <strong>Pro</strong> (15 000 zł setup, 3 000 zł/mies. — patrz <a href="#cennik">cennik</a>). Pakiet zawiera limit rozmów głosowych, nadwyżka rozliczana jest osobno, bo minuty rozmowy kosztują.</p>
-<h2>Kiedy to ma sens</h2>
-<p><strong>Kiedy telefon jest głównym kanałem.</strong> Gabinety stomatologiczne, fizjoterapia, firmy remontowe, kancelarie — klient dzwoni, nie pisze. Jeśli u Ciebie 70% zapytań idzie mailem lub Messengerem, zacznij od <a href="#ai-obsluga-klienta">automatyzacji obsługi tekstowej</a>, która jest kilkukrotnie tańsza.</p>
-<p><strong>Kiedy tracisz połączenia poza godzinami.</strong> Człowiek dzwoni wieczorem, po pracy, w sobotę. Nikt nie odbiera, klient dzwoni dalej. Voice Agent nie ma godzin pracy.</p>
-<p><strong>Kiedy odbieranie telefonu przerywa pracę, za którą Ci płacą.</strong> Lekarz odchodzący od fotela, wykonawca schodzący z rusztowania — to nie jest zamiana taniej pracy na drogą, tylko zwykła strata.</p>
-<p><strong>Kiedy rozmowy są przewidywalne.</strong> Umówienie wizyty, pytanie o cenę, przełożenie terminu — to skończony zbiór scenariuszy, który da się dobrze obsłużyć.</p>
-<h2>Kiedy lepiej zostać przy człowieku</h2>
-<p><strong>Gdy każda rozmowa to negocjacja.</strong> Sprzedaż złożonych usług B2B, gdzie cena zależy od kontekstu i trzeba czytać między wierszami — tego nie oddawaj.</p>
-<p><strong>Gdy dzwonią ludzie w kryzysie.</strong> Sytuacje awaryjne, sprawy zdrowotne w toku, reklamacje z emocjami. Tu automat pogłębia frustrację. Można zbudować szybką ścieżkę „to pilne" przekierowującą od razu do człowieka, ale to musi być projekt świadomy, nie dodatek.</p>
-<p><strong>Gdy masz mało połączeń.</strong> Przy 3–5 telefonach dziennie retainer w pakiecie Pro nie ma jak się zwrócić. Wtedy sensowniejszy jest <a href="#cennik">Starter z agentem tekstowym</a> i przekierowanie nieodebranych na kanał pisany.</p>
-<p><strong>Gdy nie masz uporządkowanego kalendarza i cennika.</strong> Agent nie umówi wizyty w kalendarzu, który istnieje tylko w zeszycie na recepcji. To trzeba poukładać przed wdrożeniem, nie w trakcie.</p>
-<h2>Jak liczyć, czy się opłaca</h2>
-<p>Podstawa jest prosta: <strong>ile zleceń miesięcznie tracisz przez nieodebrany telefon i ile jest warte jedno zlecenie.</strong> Zsumuj nieodebrane połączenia z bilingu za ostatni miesiąc, przemnóż przez realistyczny współczynnik konwersji i średnią wartość zlecenia. Zestaw z kosztem pakietu.</p>
-<p>Pełną metodę liczenia z uwzględnieniem setupu i retainera rozpisujemy w tekście <a href="#post-roi-automatyzacji-ai-jak-policzyc">ROI automatyzacji AI — jak policzyć zwrot z inwestycji przed wdrożeniem</a>. Osobno warto porównać ten koszt z zatrudnieniem — robimy to w <a href="#post-automatyzacja-vs-zatrudnienie-kolejnej-osoby">Automatyzacja vs zatrudnienie kolejnej osoby</a>.</p>
-<h2>Wersja maksymalna</h2>
-<p>W pakiecie Enterprise Voice Agent przestaje być samym odbieraniem telefonu i staje się elementem AI Recepcjonisty 360 — agenta z pamięcią i własnymi narzędziami, obsługującego cały cykl kontaktu z klientem, od pierwszego telefonu po analizę zakończonego zlecenia pod kątem sprzedaży dodatkowej i opinii. Wycena tego zakresu zawsze jest indywidualna.</p>
-<h2>Sprawdź na swoim przypadku</h2>
-<p>Podczas <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">bezpłatnej 30-minutowej konsultacji</a> przechodzimy przez Twój ruch telefoniczny i mówimy wprost, czy Voice Agent Ci się opłaci — również jeśli odpowiedź brzmi „jeszcze nie". Możesz też zadzwonić: <a href="tel:+48736840712">+48 736 840 712</a>.</p></div>
-    </details>
-<details class="post" id="post-n8n-dla-malej-firmy">
-      <summary><span class="post__title">n8n dla małej firmy — co to jest i czy się opłaca</span>
-      <span class="post__desc">n8n to narzędzie, na którym budujemy automatyzacje AI. Wyjaśniamy czym jest, czym różni się od Zapiera i kiedy wdrożenie n8n dla firmy ma sens.</span></summary>
-      <div class="prose post__body"><p>Jeśli rozmawiałeś z kimkolwiek o automatyzacji, hasło „n8n" prawdopodobnie padło. Zwykle bez wyjaśnienia, co to właściwie jest i dlaczego akurat to. Nadrabiamy.</p>
-<h2>Co to jest n8n</h2>
-<p>n8n to narzędzie do budowania <strong>przepływów</strong> — czyli sekwencji kroków, które wykonują się automatycznie po jakimś zdarzeniu. Zamiast pisać program od zera, układasz przepływ z bloków połączonych liniami: „gdy przyjdzie wiadomość na WhatsAppie → sprawdź, czy to nowy klient → zapytaj model AI o klasyfikację → dopisz do CRM → wyślij powiadomienie na telefon".</p>
-<p>Każdy blok to jedna operacja. Cały przepływ widać na jednym ekranie — dlatego pod każdym wdrożeniem opisujemy w <a href="#case-studies">case studies</a> realny problem i efekt, a nie same obietnice. To jedyny sposób, żeby zweryfikować, że system istnieje.</p>
-<h2>Czym różni się od Zapiera i Make</h2>
-<p>Wszystkie trzy robią podobną rzecz. Różnice, które mają znaczenie dla małej firmy:</p>
-<p><strong>Model rozliczeń.</strong> Zapier i Make liczą za operację — każde uruchomienie każdego kroku. Przy automatyzacji obsługi klienta, gdzie jedna rozmowa to kilkanaście operacji, rachunek rośnie razem z ruchem. n8n można hostować u siebie i płacić za serwer, nie za liczbę wykonań. Przy większym wolumenie różnica jest odczuwalna.</p>
-<p><strong>Kontrola nad danymi.</strong> Self-hosted n8n oznacza, że rozmowy Twoich klientów nie przechodzą przez dodatkową platformę pośredniczącą. Dla kancelarii, gabinetu czy biura rachunkowego to nie kaprys, tylko wymóg — dane osobowe klientów zostają tam, gdzie mają zostać.</p>
-<p><strong>Elastyczność.</strong> Jeśli któregoś kroku nie ma w gotowych blokach, w n8n można wstawić własny kod. W narzędziach no-code kończy się to zwykle zdaniem „tego się nie da".</p>
-<p><strong>Krzywa wejścia.</strong> Tu n8n przegrywa. Zapier jest prostszy dla laika. n8n wymaga rozumienia, jak przepływają dane — dlatego przy wdrożeniu naszą robotą jest zbudować i utrzymać, a Twoją tylko korzystać.</p>
-<h2>Kiedy n8n się opłaca, a kiedy nie</h2>
-<p><strong>Ma sens, gdy:</strong></p>
-<ul>
-<li>masz powtarzalny proces, który przechodzi przez 2+ narzędzia (formularz → CRM → kalendarz → mail),</li>
-<li>ruch przychodzący jest na tyle duży, że rozliczenie za operację zaczyna boleć,</li>
-<li>pracujesz na danych wrażliwych i chcesz je trzymać u siebie,</li>
-<li>planujesz rozwijać automatyzacje, a nie zbudować jedną i zapomnieć.</li>
-</ul>
-<p><strong>Nie ma sensu, gdy:</strong></p>
-<ul>
-<li>potrzebujesz jednego prostego połączenia typu „formularz → arkusz" i nic więcej — wtedy taniej i szybciej gotowym narzędziem,</li>
-<li>nikt w firmie nie będzie tego utrzymywał, a nie chcesz zlecać utrzymania na zewnątrz. Workflow bez opieki psuje się przy pierwszej zmianie API po stronie któregoś z narzędzi.</li>
-</ul>
-<p>Ten drugi punkt jest ważny i dlatego w naszym modelu retainer miesięczny startuje od pierwszego dnia — patrz <a href="#cennik">cennik</a>. Automatyzacja bez utrzymania to bomba z opóźnionym zapłonem.</p>
-<h2>Gdzie w tym wszystkim jest AI</h2>
-<p>n8n samo w sobie nie jest AI. Jest szkieletem, w który wpina się modele językowe tam, gdzie potrzebna jest decyzja niedająca się zapisać jako „jeśli X, to Y" — zrozumienie treści wiadomości, ocena czy lead jest gorący, wyciągnięcie danych z faktury, streszczenie rozmowy dla handlowca.</p>
-<p>Reszta przepływu to zwykła, przewidywalna logika. I bardzo dobrze: im mniej rzeczy zależy od modelu, tym stabilniej działa cały system.</p>
-<h2>Co to znaczy dla Ciebie w praktyce</h2>
-<p>Nie musisz uczyć się n8n. Musisz wiedzieć, że pod Twoją automatyzacją stoi narzędzie, którego przepływ da się obejrzeć, opisać i przekazać — a nie zamknięta czarna skrzynka jednego dostawcy.</p>
-<p>Jak wygląda taki przepływ dla konkretnych procesów, opisujemy w <a href="#automatyzacje-na-miare">automatyzacjach szytych na miarę</a> i <a href="#zarzadzanie-leadami">zarządzaniu leadami</a>.</p>
-<p>Chcesz zobaczyć działający system na swoim przykładzie? <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">Umów bezpłatną 30-minutową konsultację</a> — pokazujemy na żywo.</p></div>
-    </details>
-<details class="post" id="post-jak-zautomatyzowac-obsluge-klienta">
-      <summary><span class="post__title">Jak zautomatyzować obsługę klienta bez utraty jakości kontaktu</span>
-      <span class="post__desc">Automatyzacja obsługi klienta AI nie musi brzmieć jak bot. Pokazujemy, co automatyzować, czego nie ruszać i jak zaprojektować przekazanie rozmowy człowiekowi.</span></summary>
-      <div class="prose post__body"><p>Największa obawa przed automatyzacją obsługi klienta brzmi: „klient pozna, że to bot, i pójdzie do konkurencji". Uzasadniona — bo większość wdrożeń robi dokładnie to. Problem nie leży jednak w samej technologii, tylko w decyzji, co oddajemy maszynie.</p>
-<h2>Problem: obsługa nie jest jednorodna</h2>
-<p>W firmie usługowej ruch przychodzący dzieli się z grubsza na trzy warstwy:</p>
-<ol>
-<li><strong>Powtarzalne pytania</strong> — godziny otwarcia, ceny, adres, czy jest wolny termin, co zabrać na wizytę. To 60–80% wiadomości i 0% wartości dodanej z rozmowy z człowiekiem.</li>
-<li><strong>Kwalifikacja</strong> — czego klient potrzebuje, jaki ma budżet, kiedy chce zacząć, czy w ogóle jest w Twojej grupie docelowej.</li>
-<li><strong>Sprzedaż i sytuacje wrażliwe</strong> — negocjacje, reklamacje, trudny klient, nietypowa sprawa.</li>
-</ol>
-<p>Klasyczny błąd to wpuszczenie bota we wszystkie trzy warstwy naraz. Wtedy faktycznie brzmi jak bot, bo próbuje udawać kompetencję, której nie ma.</p>
-<h2>Rozwiązanie: automatyzuj warstwę 1 i 2, oddaj warstwę 3</h2>
-<p>Nasze systemy w ramach <a href="#ai-obsluga-klienta">AI obsługi klienta i asystentów</a> projektujemy wokół prostej zasady: <strong>agent AI ma doprowadzić rozmowę do momentu, w którym człowiek wchodzi z gotowym kontekstem.</strong></p>
-<p>W praktyce oznacza to:</p>
-<ul>
-<li>Agent odpowiada natychmiast, o każdej porze, na pytania z warstwy 1 — na podstawie Twojego cennika i zasad, nie zmyślonych informacji.</li>
-<li>Zadaje 3–5 pytań kwalifikujących, wplecionych w rozmowę, a nie wyrzuconych jak formularz.</li>
-<li>Gdy wykryje, że lead jest gorący albo temat wychodzi poza zakres — powiadamia handlowca i przekazuje pełną historię rozmowy.</li>
-<li>Człowiek wchodzi do rozmowy, wiedząc już kim jest klient i czego chce. Nie zaczyna od „dzień dobry, w czym mogę pomóc".</li>
-</ul>
-<h2>Cztery zasady, które trzymają jakość</h2>
-<p><strong>Zasada 1: agent mówi, czym jest.</strong> Nie udajemy człowieka. Krótkie „jestem asystentem AI, odpowiem od ręki, a w razie potrzeby przekażę Cię do zespołu" obniża oczekiwania i paradoksalnie podnosi zadowolenie. Klient wybacza botowi to, czego nie wybaczy udawanemu człowiekowi.</p>
-<p><strong>Zasada 2: agent nie zgaduje.</strong> Model dostaje zamknięty zakres wiedzy — Twoje usługi, ceny, zasady. Kiedy pytanie wychodzi poza ten zakres, nie improwizuje, tylko przekazuje sprawę dalej. To jedyna skuteczna ochrona przed obiecaniem klientowi czegoś, czego nie sprzedajesz.</p>
-<p><strong>Zasada 3: przekazanie do człowieka jest zaprojektowane, nie awaryjne.</strong> Definiujemy konkretne wyzwalacze: słowa kluczowe, wartość zapytania, sygnały frustracji, powtórzone pytanie bez satysfakcjonującej odpowiedzi. Każdy z nich kończy się powiadomieniem na telefon handlowca.</p>
-<p><strong>Zasada 4: ton głosu to część wdrożenia.</strong> Kancelaria i firma remontowa nie mogą brzmieć tak samo — trzy różne scenariusze rozmowy rozkładamy na kroki w tekście <a href="#post-chatbot-ai-dla-gabinetu-kancelarii-firmy-remontowej">Chatbot AI dla gabinetu, kancelarii i firmy remontowej</a>. Sposób pisania agenta ustalamy na starcie i testujemy na prawdziwych, wcześniejszych rozmowach z Twojej skrzynki.</p>
-<h2>Efekt</h2>
-<p>Trzy rzeczy zmieniają się natychmiast po wdrożeniu:</p>
-<ul>
-<li><strong>Czas pierwszej odpowiedzi spada do sekund</strong> — również w nocy, w weekend i w trakcie zabiegu czy rozmowy z innym klientem.</li>
-<li><strong>Zespół przestaje odpisywać na to samo dziesiąty raz dziennie</strong> i zajmuje się rozmowami, które faktycznie kończą się sprzedażą.</li>
-<li><strong>Żadne zapytanie nie znika</strong> — bo każde ląduje w jednym miejscu z historią, a nie w czterech skrzynkach naraz. Ten wątek rozwijamy w tekście <a href="#post-dlaczego-leady-gina-w-skrzynce">Dlaczego leady giną w skrzynce i jak temu zapobiec automatyzacją follow-upu</a>.</li>
-</ul>
-<h2>Od czego zacząć</h2>
-<p>Nie od bota. Od jednego tygodnia obserwacji: zapisz każde przychodzące zapytanie i oznacz, do której warstwy należy. Jeśli warstwa 1 to ponad połowa ruchu — masz gotowy business case.</p>
-<p>Możemy przejść przez to razem podczas <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">bezpłatnej 30-minutowej konsultacji</a>. Pokazujemy działające systemy na żywo, nie mockupy — zobacz <a href="#case-studies">case studies</a>.</p></div>
-    </details>
-<details class="post" id="post-ile-kosztuje-automatyzacja-ai-w-malej-firmie">
-      <summary><span class="post__title">Ile kosztuje wdrożenie automatyzacji AI w małej firmie usługowej?</span>
-      <span class="post__desc">Ile kosztuje automatyzacja AI dla firmy: setup od 4 000 zł, retainer od 800 zł/mies. Rozkładamy cenę na części i pokazujemy, od czego zależy widełki.</span></summary>
-      <div class="prose post__body"><p>Najczęstsze pytanie na pierwszej rozmowie brzmi: „ile to kosztuje". Odpowiedź „to zależy" jest prawdziwa, ale bezużyteczna. Poniżej rozkładamy cenę na czynniki pierwsze, żeby dało się ją oszacować jeszcze przed konsultacją.</p>
-<h2>Dwa składniki, nie jeden</h2>
-<p>Automatyzacja AI to nie jednorazowy zakup pliku. To system, który działa codziennie, rozmawia z Twoimi klientami i musi być utrzymywany. Dlatego cena składa się z dwóch części:</p>
-<ul>
-<li><strong>Setup jednorazowy</strong> — analiza procesu, budowa automatyzacji, integracje z Twoimi narzędziami, testy, wdrożenie produkcyjne.</li>
-<li><strong>Retainer miesięczny</strong> — hosting i utrzymanie, monitoring błędów, koszty modeli językowych i API, poprawki oraz rozwój systemu wraz ze zmianami w firmie.</li>
-</ul>
-<p>Retainer nie jest opcją dokupywaną później. Startuje od pierwszego dnia, bo od pierwszego dnia system pracuje na Twoich prawdziwych klientach.</p>
-<h2>Widełki w praktyce</h2>
-<p>W <a href="#cennik">cenniku</a> mamy cztery pakiety:</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Pakiet</th>
-<th>Setup</th>
-<th>Retainer/mies.</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Starter</td>
-<td>4 000 zł</td>
-<td>800 zł</td>
-</tr>
-<tr>
-<td>Growth</td>
-<td>8 000 zł</td>
-<td>1 500 zł</td>
-</tr>
-<tr>
-<td>Pro</td>
-<td>15 000 zł</td>
-<td>3 000 zł</td>
-</tr>
-<tr>
-<td>Enterprise</td>
-<td>wycena indywidualna</td>
-<td>wycena indywidualna</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Starter</strong> to agent AI na WhatsAppie lub Messengerze działający 24/7 — kwalifikuje leada i daje znać handlowcowi, gdy kontakt jest gorący. To najczęstszy punkt wejścia dla firm 2–10 osób, które gubią zapytania po godzinach.</p>
-<p><strong>Growth</strong> dokłada automatyczny follow-up, integrację z CRM, panel klienta z dashboardem i miesięczny raport. Wybierają go firmy, w których problemem nie jest już samo odebranie zapytania, tylko to, co dzieje się przez kolejne dwa tygodnie.</p>
-<p><strong>Pro</strong> dorzuca Voice Agenta, czyli system odbierający telefon zamiast recepcji, plus priorytetowe wsparcie. Ma sens tam, gdzie telefon nadal jest głównym kanałem — gabinety, firmy remontowe, biura obsługujące starszą grupę klientów.</p>
-<p><strong>Enterprise</strong> to prawdziwy agent AI z pamięcią, wnioskowaniem i własnymi narzędziami: AI Recepcjonista 360 obsługujący cały cykl kontaktu oraz agent analizujący zakończone zlecenia pod kątem sprzedaży dodatkowej i opinii klientów. Tu wycena zawsze jest indywidualna, bo zakres jest indywidualny.</p>
-<h2>Od czego zależy, gdzie wylądujesz w widełkach</h2>
-<p>Cztery rzeczy przesuwają wycenę najmocniej:</p>
-<ol>
-<li><strong>Liczba kanałów.</strong> Jeden kanał (np. sam Messenger) jest tańszy niż spięcie WhatsAppa, formularza ze strony i telefonu w jeden wspólny lejek.</li>
-<li><strong>Stan Twoich danych.</strong> Jeśli masz uporządkowany cennik, listę usług i zasady kwalifikacji klienta — budowa idzie szybko. Jeśli wszystko siedzi w głowie właściciela, część setupu to wyciągnięcie tego na papier.</li>
-<li><strong>Integracje.</strong> Podpięcie pod popularny CRM to standard. Podpięcie pod branżowy system rezerwacji bez publicznego API to osobna praca.</li>
-<li><strong>Głos.</strong> Voice Agent jest droższy w utrzymaniu niż tekst — rozmowy głosowe kosztują za minutę, dlatego w pakiecie Pro obowiązuje limit rozmów w pakiecie, a nadwyżka rozliczana jest osobno.</li>
-</ol>
-<h2>Czego w tej cenie nie ma</h2>
-<p>Nie doliczamy prowizji od leada ani opłat za liczbę użytkowników. Nie ma też ukrytego kosztu licencji na „naszą platformę" — systemy budujemy na <a href="#post-n8n-dla-malej-firmy">n8n</a>, a każdy przepływ jest opisany i przekazywany razem z dokumentacją.</p>
-<p>Płatność wygląda tak: 100% setupu z góry, retainer miesięcznie z góry. Wycena indywidualna dopiero po bezpłatnej konsultacji — nie wyceniamy w ciemno na podstawie samego maila.</p>
-<h2>Czy to się zwraca</h2>
-<p>To osobne pytanie i osobny artykuł — rozpisujemy je w tekście <a href="#post-roi-automatyzacji-ai-jak-policzyc">ROI automatyzacji AI — jak policzyć zwrot z inwestycji przed wdrożeniem</a>. W skrócie: w naszych wdrożeniach zwrot mieści się w przedziale <strong>2,1–3 miesięcy</strong>, a w przypadku automatycznego pipeline'u sprzedażowego wyniósł 3 tygodnie. Konkretne liczby wraz z opisem problemu i rozwiązania znajdziesz w <a href="#case-studies">case studies</a>.</p>
-<h2>Co dalej</h2>
-<p>Najtańszy sposób na oszacowanie kosztu w Twoim przypadku to 30 minut rozmowy. Przechodzimy przez Twój proces, mówimy który pakiet ma sens i ile realnie zajmie wdrożenie — bez zobowiązań.</p>
-<p><a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon">Umów bezpłatną konsultację</a> albo napisz na <a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a>. Odpowiadamy w 24h roboczych.</p></div>
-    </details></div>
-  </div>
-</section>
-
-<section class="section" id="kontakt">
-  <div class="wrap">
-    <p class="eyebrow">Kontakt</p>
-    <h2>Porozmawiajmy o Twoim procesie</h2>
-    <p class="lede">Najszybsza droga to 30 minut w kalendarzu. Przechodzimy przez to, jak dziś
-      obsługujesz zapytania, i mówimy wprost, co da się zautomatyzować — a czego nie warto.
-      Odpowiadamy w 24h roboczych.</p>
-
-    <div class="kontakt">
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
       <div>
-        <h3>Zarezerwuj termin</h3>
-        <div class="cal">
-          <div class="calendly-inline-widget"
-               data-url="https://calendly.com/awk-mediasolutions/pierwszy-telefon?hide_gdpr_banner=1&amp;background_color=14150f&amp;text_color=e8e6dc&amp;primary_color=3dbb85"
-               style="min-width:100%;height:700px"></div>
-          <noscript><p><a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" rel="noopener">Otwórz kalendarz rezerwacji</a></p></noscript>
+        <span class="kicker">Recepcja AI dla klinik medycyny estetycznej</span>
+        <h1>Żadna pacjentka nie czeka <em>do rana</em> na odpowiedź.</h1>
+        <p class="lead">Odpowiadamy za Twoją klinikę na stronie, na Instagramie, w WhatsAppie i w mailach, także wieczorem i w weekend. Przypominamy pacjentkom o wizytach, a Ty widzisz wszystko w jednym panelu.</p>
+        <div class="actions">
+          <a class="btn main" href="/demo-klinika/?z=strona-glowna"><svg class="i"><use href="#i-phone"/></svg>Posłuchaj, jak to brzmi</a>
+          <a class="btn soft" href="#system">Co wchodzi w skład systemu</a>
         </div>
       </div>
-      <div>
-        <h3>Albo napisz</h3>
-        <p class="dim">Jeśli wolisz najpierw opisać sprawę — odpisujemy mailem w 24h roboczych.</p>
-        <form class="form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="WSTAW_KLUCZ_WEB3FORMS">
-          <input type="hidden" name="subject" value="Nowe zapytanie ze strony AWK Media Solutions">
-          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off">
-          <label>Imię<input type="text" name="name" required autocomplete="name"></label>
-          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
-          <label>Firma<input type="text" name="company" autocomplete="organization"></label>
-          <label>Czego potrzebujesz?<textarea name="message" rows="5" required
-            placeholder="Np. gubimy zapytania z Messengera po godzinach."></textarea></label>
-          <button class="btn btn--primary" type="submit">Wyślij zapytanie</button>
-          <p class="dimmer" style="font-size:var(--step--1);margin:0">Formularz nie działa? Napisz bezpośrednio:
-            <a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a></p>
-        </form>
-        <div class="direct">
-          <h3>Kontakt bezpośredni</h3>
-          <p class="mb-0"><a href="tel:+48736840712">+48 736 840 712</a></p>
-          <p class="mb-0"><a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a></p>
-          <p class="dimmer" style="margin-top:.5rem">Antek Walaszczyk · Odpowiadamy w 24h roboczych</p>
+      <aside class="call" aria-labelledby="h-call">
+        <a class="orb" href="/demo-klinika/?z=strona-glowna" aria-label="Porozmawiaj z recepcją AI Kliniki Demo"><svg class="i"><use href="#i-phone"/></svg></a>
+        <h2 id="h-call">Zadzwoń do Kliniki Demo</h2>
+        <p>Pokazowa recepcja AI kliniki medycyny estetycznej. Zapytaj o cenę zabiegu albo umów się na konsultację, a potem zobacz, co rano widzi recepcja.</p>
+        <a class="go" href="/demo-klinika/?z=strona-glowna">Porozmawiaj teraz <svg class="i"><use href="#i-arrow"/></svg></a>
+        <small>Rozmowa z przeglądarki, około 2 minut. Asystentka przedstawia się jako AI.</small>
+      </aside>
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="h-why">
+    <h2 id="h-why">Pacjentki nie czekają. Piszą do następnej kliniki.</h2>
+    <p class="lead">Najwięcej zapytań przepada wtedy, gdy nikt nie może odebrać: wieczorem, w weekend i przy zajętej recepcji.</p>
+    <div class="facts">
+      <div class="fact"><b>30–50%</b><p>pierwszych kontaktów od nowych pacjentów tracą niektóre gabinety. Te rozmowy nie kończą się wizytą.</p><span class="src">Źródło: <a href="https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients" target="_blank" rel="noopener">Amerykańskie Towarzystwo Stomatologiczne (ADA)</a></span></div>
+      <div class="fact"><b>2×</b><p>więcej rezerwacji mają lekarze, u których zapisy prowadzi agent głosowy AI, niż ci z tradycyjnym call center.</p><span class="src">Źródło: <a href="https://itbrief.co.uk/story/docplanner-rolls-out-ai-voice-booking-agent-with-twilio" target="_blank" rel="noopener">dane Docplannera (ZnanyLekarz), marzec 2026</a></span></div>
+      <div class="fact"><b>6,74%</b><p>zaplanowanych świadczeń pacjenci nie odwołali w 2025 r. w publicznej ochronie zdrowia. Każde takie miejsce to pusty termin w grafiku.</p><span class="src">Źródło: <a href="https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDTEHUH/i16235-o1.pdf" target="_blank" rel="noopener">Ministerstwo Zdrowia, odpowiedź na interpelację nr 16235</a></span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="system" aria-labelledby="h-system">
+    <h2 id="h-system">Co wchodzi w skład systemu</h2>
+    <p class="lead">Sześć elementów, które razem pilnują, żeby żadne zapytanie nie zostało bez odpowiedzi, a każdy termin był zajęty.</p>
+    <div class="mods">
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-chat"/></svg></div>
+        <h3>Rozmowa i czat na stronie kliniki</h3>
+        <p>Pacjentka o każdej porze rozmawia głosem albo pisze na czacie. Dostaje odpowiedź o zabiegi, ceny i godziny i od razu zostawia prośbę o wizytę.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Zapytania z wieczorów i weekendów: 32% rezerwacji w Booksy pojawia się po godzinach pracy salonu.</p><span class="src"><a href="https://biz.booksy.com/pl-pl/funkcje/rezerwacje-online" target="_blank" rel="noopener">Booksy, badania własne</a></span></div></div>
+      </article>
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-insta"/></svg></div>
+        <h3>Instagram i Messenger</h3>
+        <p>Wiadomości prywatne dostają odpowiedź w kilka minut, także w nocy. Pytanie „ile kosztują usta?” nie czeka do rana i nie ucieka do konkurencji.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Obsługę kanału, w którym pacjentki już są: według Meta co tydzień ok. 1 mld osób pisze do firm na WhatsAppie, Messengerze i Instagramie (2022).</p><span class="src"><a href="https://www.cxtoday.com/crm/1bn-users-message-businesses-whatsapp-messenger-instagram" target="_blank" rel="noopener">CX Today, szacunki Meta</a></span></div></div>
+      </article>
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-whatsapp"/></svg></div>
+        <h3>WhatsApp</h3>
+        <p>Ta sama obsługa dla pacjentek, które wolą pisać na WhatsAppie: odpowiedź o cenę, termin i przygotowanie do zabiegu.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Dostęp do ponad połowy polskich internautów: w lutym 2022 r. z WhatsAppa korzystało 51,5% z nich.</p><span class="src"><a href="https://android.com.pl/news/474954-ktory-komunikator-jest-najpopularniejszy-w-polsce/" target="_blank" rel="noopener">PBI, badanie Mediapanel</a></span></div></div>
+      </article>
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-mail"/></svg></div>
+        <h3>Odpowiedzi na maile</h3>
+        <p>Mail z pytaniem dostaje odpowiedź w kilka minut. Trudniejsze sprawy recepcja zatwierdza jednym kliknięciem, zanim odpowiedź wyjdzie.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Szybkość, która decyduje: zapytanie najłatwiej zamienić w klienta w ciągu 5 minut, a po ok. 30 minutach jest prawie stracone.</p><span class="src"><a href="https://www.cbsnews.com/news/online-sales-leads-how-long-are-they-hot/" target="_blank" rel="noopener">badania J. Oldroyda, CBS MoneyWatch</a></span></div></div>
+      </article>
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-bell"/></svg></div>
+        <h3>Przypomnienia o wizytach</h3>
+        <p>Dzień przed wizytą pacjentka dostaje SMS-a z prośbą o potwierdzenie albo odwołanie. Zwolniony termin od razu trafia do osób z listy rezerwowej.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Mniej pustych terminów: z przypomnieniem SMS na wizytę przychodzi 78,6% pacjentów, bez przypomnienia 67,8%.</p><span class="src"><a href="https://europepmc.org/article/MED/24310741" target="_blank" rel="noopener">przegląd Cochrane, 8 badań, 6 615 osób</a></span></div></div>
+      </article>
+      <article class="mod">
+        <div class="ic"><svg class="i"><use href="#i-chart"/></svg></div>
+        <h3>Panel właściciela</h3>
+        <p>Cały biznes w jednym miejscu: zapytania z każdego kanału, prośby o wizytę, pilne sprawy, potwierdzenia i szacowany przychód. Co rano krótki raport na telefon.</p>
+        <div class="gain"><div><strong>Co zyskuje klinika</strong><p>Liczby zamiast zgadywania: ADA radzi co tydzień liczyć utracone pierwsze kontakty, a strata powyżej 20% to sygnał do zmian. Panel liczy to sam.</p><span class="src"><a href="https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients" target="_blank" rel="noopener">Amerykańskie Towarzystwo Stomatologiczne (ADA)</a></span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-safe">
+    <h2 id="h-safe">Bezpiecznie dla pacjentek i dla kliniki</h2>
+    <div class="safe">
+      <div><svg class="i"><use href="#i-shield"/></svg><p>Asystentka zawsze przedstawia się jako AI.</p></div>
+      <div><svg class="i"><use href="#i-shield"/></svg><p>Nie udziela porad medycznych. Pytania o zdrowie, ciążę i leki przekazuje lekarzowi.</p></div>
+      <div><svg class="i"><use href="#i-shield"/></svg><p>Sprawy pilne, np. kłopot po zabiegu, oznacza tak, żeby recepcja zajęła się nimi w pierwszej kolejności.</p></div>
+      <div><svg class="i"><use href="#i-shield"/></svg><p>Dane pacjentek przetwarzamy na podstawie umowy powierzenia danych (RODO).</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="wspolpraca" aria-labelledby="h-steps">
+    <h2 id="h-steps">Jak pracujemy</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Rozmowa, 15 minut</h3><p>Pytam, którymi kanałami przychodzą pacjentki i co dziś przepada. Liczymy to na liczbach kliniki.</p></div>
+      <div class="step"><span>2</span><h3>Tydzień testu</h3><p>Recepcja AI pod nazwą kliniki i z jej cennikiem. Po 7 dniach widać, ile pacjentek obsłużyła i ilu po godzinach.</p></div>
+      <div class="step"><span>3</span><h3>Wdrożenie</h3><p>Asystentka uczy się zabiegów, cennika i godzin pracy. Podłączamy kanały i panel, podpisujemy umowę powierzenia.</p></div>
+      <div class="step"><span>4</span><h3>Opieka co miesiąc</h3><p>Przeglądamy rozmowy, poprawiamy odpowiedzi i wysyłamy raport z liczbą obsłużonych pacjentek.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="wyniki" aria-labelledby="h-results">
+    <h2 id="h-results">Nasze wyniki</h2>
+    <p class="lead">Kampanie i natychmiastowa obsługa zgłoszeń, które prowadzimy dla firm remontowych. Nazw klientów nie podajemy.</p>
+    <div class="results">
+      <div class="result"><b>78 zgłoszeń</b><p>w 8 tygodni, z nich 13 wysłanych wycen, ok. 290 zł reklamy na jedną wycenę. 29 osób zadeklarowało budżet remontu od 60 tys. zł.</p><span class="src">Firma wykończeniowa, Trójmiasto, październik–listopad 2026</span></div>
+      <div class="result"><b>114 zgłoszeń</b><p>średnio po 29 zł, a najlepsza reklama dała 68 zgłoszeń po 24,64 zł.</p><span class="src">Firma remontowa, Warszawa, lipiec–wrzesień 2026</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="kontakt" aria-labelledby="h-contact">
+    <h2 id="h-contact">Porozmawiajmy o Twojej klinice</h2>
+    <p class="lead">Zostaw kontakt, a pokażę w 15 minut, jak recepcja AI wyglądałaby u Ciebie: z nazwą kliniki, cennikiem i godzinami pracy.</p>
+    <div class="contact">
+      <form id="lead-form" novalidate>
+        <div class="fields">
+          <div class="field"><label for="f-imie">Imię</label><input id="f-imie" name="imie" autocomplete="given-name" maxlength="60" required></div>
+          <div class="field"><label for="f-klinika">Nazwa kliniki lub firmy</label><input id="f-klinika" name="klinika" autocomplete="organization" maxlength="100" required></div>
+          <div class="field"><label for="f-telefon">Telefon</label><input id="f-telefon" name="telefon" inputmode="tel" autocomplete="tel" placeholder="600 100 200" maxlength="16"></div>
+          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+          <div class="field"><label for="f-miasto">Miasto (opcjonalnie)</label><input id="f-miasto" name="miasto" autocomplete="address-level2" maxlength="60"></div>
+          <div class="hp" aria-hidden="true"><label for="f-www">Strona</label><input id="f-www" name="www" tabindex="-1" autocomplete="off"></div>
         </div>
+        <p class="consent">Wystarczy telefon albo e-mail. Podając numer telefonu, zgadzasz się na kontakt telefoniczny, a podając e-mail na wiadomości e-mail od AWK Media w sprawie recepcji AI dla Twojej kliniki. Zgodę możesz wycofać w każdej chwili.</p>
+        <button class="send" id="btn-send" type="submit">Wyślij i wybierz termin rozmowy</button>
+        <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+        <div class="done" id="lead-done"><p id="lead-done-text"></p><a class="btn main" id="lead-cal" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Wybierz termin rozmowy</a></div>
+      </form>
+      <div class="direct">
+        <a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Wybierz termin rozmowy w kalendarzu</a>
+        <a href="tel:+48736840712"><svg class="i"><use href="#i-phone"/></svg>+48 736 840 712</a>
+        <a href="mailto:awk.mediasolutions@gmail.com"><svg class="i"><use href="#i-mail"/></svg>awk.mediasolutions@gmail.com</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap cta__inner">
-    <div>
-      <p class="eyebrow">Następny krok</p>
-      <h2>Bezpłatna konsultacja — 30 minut</h2>
-      <p class="lede mb-0">Przechodzimy przez Twój proces, mówimy który pakiet ma sens i ile realnie
-        zajmie wdrożenie. Bez zobowiązań — również wtedy, gdy odpowiedź brzmi „jeszcze nie teraz”.</p>
-    </div>
-    <div class="cta__actions">
-      <a class="btn btn--primary" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" rel="noopener">Umów bezpłatną konsultację</a>
-      <div class="cta__direct">
-        <a href="tel:+48736840712">+48 736 840 712</a>
-        <a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a>
-        <p class="dimmer mb-0">Odpowiadamy w 24h roboczych</p>
-      </div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
 
-<footer class="ftr">
-  <div class="wrap">
-    <div class="ftr__cols">
-      <div><h2 class="ftr__head">Oferta</h2><ul class="ftr__list"><li><a href="#ai-obsluga-klienta">AI Obsługa Klienta i Asystenci</a></li>
-<li><a href="#zarzadzanie-leadami">Zarządzanie Leadami i Integracje</a></li>
-<li><a href="#raporty-i-dashboardy">Raporty i Dashboardy AI</a></li>
-<li><a href="#strony-internetowe">Strony Internetowe</a></li>
-<li><a href="#automatyzacje-na-miare">Automatyzacje Szyte na Miarę</a></li></ul></div>
-      <div><h2 class="ftr__head">Zasoby</h2><ul class="ftr__list">
-        <li><a href="#case-studies">Case Studies</a></li>
-        <li><a href="#wiedza">Wiedza</a></li>
-        <li><a href="#cennik">Cennik</a></li></ul></div>
-      <div><h2 class="ftr__head">Kontakt</h2><ul class="ftr__list">
-        <li><a href="tel:+48736840712">+48 736 840 712</a></li>
-        <li><a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a></li>
-        <li><a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" rel="noopener">Umów bezpłatną konsultację</a></li>
-        <li><a href="#kontakt">Formularz kontaktowy</a></li></ul>
-        <p class="ftr__note">Odpowiadamy w 24h roboczych</p></div>
-    </div>
-    <div class="ftr__base">
-      <p class="mb-0"><strong>AWK Media Solutions</strong> · Antek Walaszczyk</p>
-      <p class="mb-0 dimmer">© 2026 — automatyzacje AI dla firm usługowych w Polsce</p>
-    </div>
-  </div>
+<footer class="wrap">
+  <p>Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie recepcji AI, kanałem, który podasz. Żeby wycofać zgodę albo usunąć dane, napisz na awk.mediasolutions@gmail.com.</p>
+  <p>Strona nie używa plików cookie ani narzędzi analitycznych.</p>
+  <p>AWK Media Solutions · awkmedia.com</p>
 </footer>
-
-<script async src="https://assets.calendly.com/assets/external/widget.js"></script>
-
-<!-- Widget agenta AI (Retell) — floating bubble, rozmowa głosowa z agentem AWK Media.
-     Agent (agent_cc197519d8390e3d72368b0ff4): głos = natywny polski (ElevenLabs, community voice "Asia"),
-     prompt oparty o realną ofertę i cennik z tej strony. reCAPTCHA v3 zarejestrowana na awkmedia.com,
-     chroni przed generowaniem kosztu darmowymi rozmowami. -->
-<script src="https://www.google.com/recaptcha/api.js?render=6LfKsnstAAAAAKon0sk756tEp9L3xFxCot1jc3I8"></script>
-<script
-  id="retell-widget"
-  src="https://dashboard.retellai.com/retell-widget-v2.js"
-  type="module"
-  data-voice-public-key="public_key_63e992e3f4b6fd231eb06"
-  data-voice-agent-id="agent_cc197519d8390e3d72368b0ff4"
-  data-title="Porozmawiaj z agentem AWK"
-  data-fab-text="Porozmawiaj"
-  data-color="#3dbb85"
-  data-theme-color="#14150f"
-  data-bot-name="Agent AWK Media"
-  data-popup-message="Masz pytanie? Porozmawiaj z naszym agentem AI"
-  data-show-ai-popup="true"
-  data-show-ai-popup-time="8"
-  data-recaptcha-key="6LfKsnstAAAAAKon0sk756tEp9L3xFxCot1jc3I8"
-></script>
 
 <script>
 (function () {
-  var toggle = document.querySelector('[data-menu-toggle]');
-  var nav = document.getElementById('primary-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.getAttribute('data-open') === 'true';
-      nav.setAttribute('data-open', String(!open));
-      toggle.setAttribute('aria-expanded', String(!open));
-    });
-    nav.addEventListener('click', function (ev) {
-      var a = ev.target.closest('a');
-      if (a && window.matchMedia('(max-width:900px)').matches) {
-        nav.setAttribute('data-open', 'false');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
-  // Deep links from the old multi-page structure keep working.
-  var legacy = {
-    '/uslugi': 'uslugi', '/cennik': 'cennik', '/case-studies': 'case-studies',
-    '/blog': 'wiedza', '/kontakt': 'kontakt'
-  };
-  var path = location.pathname.replace(/\/$/, '');
-  for (var key in legacy) {
-    if (path.endsWith(key)) {
-      var el = document.getElementById(legacy[key]);
-      if (el) el.scrollIntoView();
-      break;
+  var LEAD_URL = 'https://n8n.awkmedia.com/webhook/klinika-demo-zgloszenie';
+  var raw = (new URLSearchParams(location.search).get('z') || '').toLowerCase();
+  var SOURCE = /^[a-z0-9_-]{1,24}$/.test(raw) ? raw : 'strona-glowna';
+  var $ = function (id) { return document.getElementById(id); };
+  $('lead-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var status = $('lead-status');
+    if (!$('f-telefon').value.trim() && !$('f-email').value.trim()) {
+      status.className = 'status err';
+      status.textContent = 'Podaj proszę numer telefonu albo e-mail, żebym mógł się odezwać.';
+      return;
     }
-  }
+    var data = new URLSearchParams(new FormData(event.target));
+    data.set('zrodlo', SOURCE);
+    $('btn-send').disabled = true;
+    status.className = 'status';
+    status.textContent = 'Wysyłam…';
+    fetch(LEAD_URL, { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.ok) {
+        status.textContent = '';
+        $('lead-done-text').textContent = res.message;
+        if (res.calendly) $('lead-cal').setAttribute('href', res.calendly);
+        $('lead-done').style.display = 'block';
+        event.target.querySelectorAll('input').forEach(function (input) { input.disabled = true; });
+      } else {
+        status.className = 'status err';
+        status.textContent = res.message || 'Nie udało się wysłać formularza.';
+        $('btn-send').disabled = false;
+      }
+    }).catch(function () {
+      status.className = 'status err';
+      status.textContent = 'Nie udało się połączyć. Spróbuj proszę za chwilę.';
+      $('btn-send').disabled = false;
+    });
+  });
 })();
 </script>
 </body>
