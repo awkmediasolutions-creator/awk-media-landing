@@ -131,8 +131,7 @@
   .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
   .field input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
   .field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
-  .check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; margin: 0 0 12px; font-size: 14.5px; }
-  .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand); }
+  .consent { margin: 0 0 14px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .btn-send { width: 100%; min-height: 54px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; }
   .btn-send:disabled { background: #8A9A96; cursor: default; }
@@ -227,15 +226,12 @@
           <div class="field"><label for="f-telefon">Telefon</label><input id="f-telefon" name="telefon" inputmode="tel" autocomplete="tel" placeholder="600 100 200" maxlength="16"></div>
           <div class="field wide"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
           <div class="hp" aria-hidden="true"><label for="f-www">Strona</label><input id="f-www" name="www" tabindex="-1" autocomplete="off"></div>
-          <div class="wide">
-            <label class="check"><input type="checkbox" name="zgoda_telefon" id="f-zgoda-tel"><span>Zgadzam się na kontakt telefoniczny od AWK Media w sprawie recepcji AI dla mojej kliniki.</span></label>
-            <label class="check"><input type="checkbox" name="zgoda_email" id="f-zgoda-mail"><span>Zgadzam się na wiadomości e-mail od AWK Media w sprawie recepcji AI dla mojej kliniki.</span></label>
-          </div>
         </div>
+        <p class="consent">Wystarczy telefon albo e-mail. Podając numer telefonu, zgadzasz się na kontakt telefoniczny, a podając e-mail na wiadomości e-mail od AWK Media w sprawie recepcji AI dla Twojej kliniki. Zgodę możesz wycofać w każdej chwili.</p>
         <button class="btn btn-send" id="btn-send" type="submit">Wyślij i wybierz termin rozmowy</button>
         <p class="status" id="lead-status" role="status" aria-live="polite"></p>
         <div class="done" id="lead-done"><p id="lead-done-text"></p><a class="btn-cal" id="lead-cal" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Wybierz termin rozmowy</a></div>
-        <p class="note">Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie recepcji AI, kanałem, na który się zgadzasz. Zgodę możesz wycofać w każdej chwili, pisząc na awk.mediasolutions@gmail.com.</p>
+        <p class="note">Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie recepcji AI, kanałem, który podasz. Żeby wycofać zgodę albo usunąć dane, napisz na awk.mediasolutions@gmail.com.</p>
       </form>
     </section>
   </div>
@@ -470,12 +466,10 @@ $('lead-form').addEventListener('submit', async (event) => {
   const form = new FormData(event.target);
   const data = new URLSearchParams();
   for (const [k, v] of form.entries()) data.append(k, String(v));
-  data.set('zgoda_telefon', $('f-zgoda-tel').checked ? 'tak' : 'nie');
-  data.set('zgoda_email', $('f-zgoda-mail').checked ? 'tak' : 'nie');
   data.set('zrodlo', SOURCE);
-  if (!$('f-zgoda-tel').checked && !$('f-zgoda-mail').checked) {
+  if (!$('f-telefon').value.trim() && !$('f-email').value.trim()) {
     status.className = 'status err';
-    status.textContent = 'Zaznacz proszę co najmniej jedną zgodę na kontakt: telefon albo e-mail.';
+    status.textContent = 'Podaj proszę numer telefonu albo e-mail, żebym mógł się odezwać.';
     return;
   }
   $('btn-send').disabled = true;
