@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recepcja AI dla klinik: porozmawiaj z Kliniką Demo · AWK Media</title>
+<meta name="description" content="Zadzwoń z przeglądarki do pokazowej recepcji AI kliniki medycyny estetycznej i zobacz, co rano widzi recepcja.">
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap;
+    src: url("fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap;
+    src: url("fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root {
+    --bg: #F2F5F4;
+    --card: #FFFFFF;
+    --ink: #15302B;
+    --muted: #5E716C;
+    --line: #E3EAE8;
+    --brand: #0E7C6B;
+    --brand-dark: #0A5F52;
+    --brand-soft: #E2F2EE;
+    --urgent: #C94A30;
+    --urgent-soft: #FBE8E3;
+    --shadow: 0 1px 2px rgba(21, 48, 43, .05), 0 10px 30px rgba(21, 48, 43, .07);
+    --radius: 20px;
+    --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 56px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  svg.i { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn { appearance: none; border: 0; font: inherit; cursor: pointer; }
+  input, button { font: inherit; }
+  a { color: var(--brand-dark); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+  .brand b { display: block; font-size: 17px; letter-spacing: -.01em; }
+  .brand span { font-size: 13px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; }
+  .pill svg.i { width: 16px; height: 16px; color: var(--brand); }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+  .full { display: grid; gap: 16px; margin-top: 16px; }
+
+  /* Karta rozmowy */
+  .call { position: relative; overflow: hidden; }
+  .call::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--brand), #3FB39C); }
+  .call h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 10px; }
+  .call .intro { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
+  .agent { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-weight: 800; font-size: 17px; position: relative; }
+  .avatar .dot { position: absolute; right: 2px; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2EBD85; border: 2px solid #fff; }
+  .agent b { display: block; }
+  .agent span { font-size: 13px; color: var(--muted); }
+  .btn-call { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; border-radius: 16px; background: var(--brand); color: #fff; font-size: 19px; font-weight: 700; transition: background .2s, transform .1s; }
+  .btn-call:hover { background: var(--brand-dark); }
+  .btn-call:active { transform: scale(.99); }
+  .btn-call:disabled { background: #9DB8B2; cursor: default; }
+  .btn-call svg.i { width: 22px; height: 22px; }
+  .btn-end { display: none; width: 100%; min-height: 50px; margin-top: 10px; border-radius: 16px; background: var(--urgent-soft); color: var(--urgent); font-weight: 700; }
+  .live { display: none; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; }
+  .wave { display: inline-flex; gap: 3px; align-items: center; height: 18px; }
+  .wave i { display: block; width: 4px; height: 6px; border-radius: 2px; background: var(--brand); animation: wave 1s ease-in-out infinite; }
+  .wave i:nth-child(2) { animation-delay: .15s; } .wave i:nth-child(3) { animation-delay: .3s; } .wave i:nth-child(4) { animation-delay: .45s; }
+  @keyframes wave { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .wave i { animation: none; height: 12px; } }
+  .status { margin: 12px 0 0; font-size: 15px; min-height: 1.5em; }
+  .status.err { color: var(--urgent); }
+  .ready { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #E8F6EF; color: #17603F; font-weight: 600; }
+  .ready a { color: inherit; }
+  .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .head .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; flex: none; }
+  .head h2 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
+  .head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* Co powiedzieć */
+  .tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tip { padding: 14px 16px; border-radius: 16px; background: var(--bg); }
+  .tip q { display: block; font-weight: 700; font-size: 16px; quotes: "„" "”"; }
+  .tip span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+  /* Lista rozmów */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  .item:first-child { border-top: 0; padding-top: 4px; }
+  .item.fresh { background: linear-gradient(90deg, var(--brand-soft), transparent 70%); border-radius: 14px; padding-left: 10px; margin: 0 -10px; padding-right: 10px; }
+  .ini { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: #EEF2F1; color: var(--muted); }
+  .ini.urgent { background: var(--urgent-soft); color: var(--urgent); }
+  .ini.live { background: var(--brand); color: #fff; }
+  .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .row1 b { font-size: 15px; }
+  .time { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .what { margin: 2px 0 8px; font-size: 15px; }
+  .detail { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #EEF2F1; color: var(--muted); }
+  .chip svg.i { width: 14px; height: 14px; }
+  .chip.urgent { background: var(--urgent-soft); color: var(--urgent); }
+  .chip.ok { background: var(--brand-soft); color: var(--brand-dark); }
+  .chip.sample { background: transparent; border: 1px dashed #C8D3D0; color: #8A9A96; font-weight: 500; }
+  .chip.liveTag { background: var(--brand); color: #fff; }
+  .booking { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 13.5px; }
+  .booking b { color: var(--ink); }
+
+  /* Liczby */
+  .kpis { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .kpis.two { }
+  @media (min-width: 700px) { .kpis.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--bg); border-radius: 16px; padding: 16px; }
+  .kpi b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; color: var(--brand-dark); }
+  .kpi p { margin: 6px 0 0; font-size: 14.5px; }
+  .kpi small { display: block; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+  /* Formularz */
+  .lead { display: grid; gap: 0 14px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) { .lead { grid-template-columns: 1fr 1fr; } .lead .wide { grid-column: 1 / -1; } }
+  .field { margin: 0 0 14px; }
+  .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .field input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-size: 16px; transition: border-color .2s, box-shadow .2s; }
+  .field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; margin: 0 0 12px; font-size: 14.5px; }
+  .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn-send { width: 100%; min-height: 54px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 17px; }
+  .btn-send:disabled { background: #8A9A96; cursor: default; }
+  .done { display: none; margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--brand-soft); }
+  .done p { margin: 0 0 12px; font-weight: 600; }
+  .btn-cal { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 14px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
+
+  footer { margin-top: 24px; font-size: 13.5px; color: var(--muted); text-align: center; }
+  footer p { max-width: 56em; margin: 0 auto 8px; }
+</style>
+</head>
+<body data-sdk="loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 20l1.1-4.6A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div><b>AWK Media</b><span>Recepcja AI dla klinik medycyny estetycznej</span></div>
+    </div>
+    <span class="pill"><svg class="i"><use href="#i-clock"/></svg>Klinika Demo · wersja pokazowa</span>
+  </div>
+
+  <div class="cols">
+    <div class="card call" id="call">
+      <div class="agent">
+        <div class="avatar">AI<span class="dot"></span></div>
+        <div><b>Recepcja AI Kliniki Demo</b><span>odbiera, gdy recepcja nie może</span></div>
+      </div>
+      <h1>Zadzwoń do kliniki o 22:30. Kto odbierze?</h1>
+      <p class="intro">Porozmawiaj z recepcją AI Kliniki Demo. Z przeglądarki, 2 minuty, bez numeru telefonu.</p>
+      <button class="btn btn-call" id="btn-call" type="button"><svg class="i"><use href="#i-phone"/></svg><span id="btn-label">Porozmawiaj teraz</span></button>
+      <div class="live" id="live"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="live-text">Rozmowa trwa · 0:00</span></div>
+      <button class="btn btn-end" id="btn-end" type="button">Zakończ rozmowę</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="ready" id="ready">Twoja rozmowa jest już na ekranie recepcji. <a href="#poranek">Pokaż</a></p>
+      <p class="note">Asystentka przedstawia się jako AI. Rozmowa jest nagrywana, żeby pokazać Ci jej podsumowanie, i usuwana po 7 dniach. Możesz podać zmyślone imię, a prawdziwy numer tylko wtedy, gdy chcesz dostać SMS z potwierdzeniem. Przeglądarka zapyta o dostęp do mikrofonu.</p>
+    </div>
+
+    <section class="card" aria-labelledby="h-tips">
+      <div class="head"><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><div><h2 id="h-tips">Co powiedzieć podczas testu</h2><p>Mów tak, jak mówią pacjentki. Asystentka zna cennik i godziny Kliniki Demo.</p></div></div>
+      <ul class="tips">
+        <li class="tip"><q>Ile kosztuje konsultacja i czy jest coś w sobotę?</q><span>Usłyszysz cenę z cennika i godziny pracy lekarki.</span></li>
+        <li class="tip"><q>Chcę się umówić na zabieg na zmarszczki.</q><span>Asystentka zapisze prośbę o wizytę, poprosi o numer i powtórzy go do potwierdzenia.</span></li>
+        <li class="tip"><q>Czy mogę przyjść w ciąży?</q><span>Asystentka nie udziela porad medycznych, tylko przekazuje pytanie lekarce.</span></li>
+        <li class="tip"><q>Proszę o oddzwonienie jutro rano.</q><span>Zapisze prośbę i na życzenie wyśle SMS z potwierdzeniem.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="full">
+    <section class="card" id="poranek" aria-labelledby="h-morning">
+      <div class="head"><div class="ic"><svg class="i"><use href="#i-sun"/></svg></div><div><h2 id="h-morning">Tak to widzi recepcja rano</h2><p id="morning-sub">Po rozmowie Twoje zgłoszenie pojawi się tu na górze, zwykle w ciągu minuty.</p></div></div>
+      <ul class="list" id="calls"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-effects">
+      <div class="head"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><h2 id="h-effects">Co to daje klinice</h2><p>Liczby z badań i z danych firm z branży</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><b class="num">30–50%</b><p>pierwszych telefonów od nowych pacjentów tracą niektóre gabinety: te rozmowy nie kończą się wizytą.</p><small>Źródło: <a href="https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients" target="_blank" rel="noopener">Amerykańskie Towarzystwo Stomatologiczne (ADA)</a></small></div>
+        <div class="kpi"><b class="num">32%</b><p>rezerwacji w Booksy pojawia się po godzinach pracy salonu.</p><small>Źródło: <a href="https://biz.booksy.com/pl-pl/funkcje/rezerwacje-online" target="_blank" rel="noopener">badania własne Booksy</a></small></div>
+        <div class="kpi"><b class="num">2×</b><p>więcej rezerwacji mają lekarze, u których zapisy prowadzi agent głosowy AI, niż ci z tradycyjnym call center.</p><small>Źródło: <a href="https://itbrief.co.uk/story/docplanner-rolls-out-ai-voice-booking-agent-with-twilio" target="_blank" rel="noopener">dane Docplannera (ZnanyLekarz), marzec 2026</a></small></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-results">
+      <div class="head"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><div><h2 id="h-results">Nasze wyniki</h2><p>Kampanie i natychmiastowa obsługa zgłoszeń, które prowadzimy. Nazw klientów nie podajemy.</p></div></div>
+      <div class="kpis two">
+        <div class="kpi"><b class="num">78 zgłoszeń</b><p>w 8 tygodni, z nich 13 wysłanych wycen, ok. 290 zł reklamy na jedną wycenę. Każde zgłoszenie trafia do właściciela w kilka minut.</p><small>Firma wykończeniowa, Trójmiasto, październik–listopad 2026</small></div>
+        <div class="kpi"><b class="num">114 zgłoszeń</b><p>średnio po 29 zł, najlepsza reklama: 68 zgłoszeń po 24,64 zł.</p><small>Firma remontowa, Warszawa, lipiec–wrzesień 2026</small></div>
+      </div>
+    </section>
+
+    <section class="card" id="formularz" aria-labelledby="h-form">
+      <div class="head"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div><h2 id="h-form">Chcę takiej recepcji u siebie</h2><p>W 15 minut pokażę, jak wyglądałaby w Twojej klinice: z jej nazwą, cennikiem i godzinami pracy.</p></div></div>
+      <form id="lead-form" novalidate>
+        <div class="lead">
+          <div class="field"><label for="f-imie">Imię</label><input id="f-imie" name="imie" autocomplete="given-name" maxlength="60" required></div>
+          <div class="field"><label for="f-klinika">Nazwa kliniki</label><input id="f-klinika" name="klinika" autocomplete="organization" maxlength="100" required></div>
+          <div class="field"><label for="f-miasto">Miasto (opcjonalnie)</label><input id="f-miasto" name="miasto" autocomplete="address-level2" maxlength="60"></div>
+          <div class="field"><label for="f-telefon">Telefon</label><input id="f-telefon" name="telefon" inputmode="tel" autocomplete="tel" placeholder="600 100 200" maxlength="16"></div>
+          <div class="field wide"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+          <div class="hp" aria-hidden="true"><label for="f-www">Strona</label><input id="f-www" name="www" tabindex="-1" autocomplete="off"></div>
+          <div class="wide">
+            <label class="check"><input type="checkbox" name="zgoda_telefon" id="f-zgoda-tel"><span>Zgadzam się na kontakt telefoniczny od AWK Media w sprawie recepcji AI dla mojej kliniki.</span></label>
+            <label class="check"><input type="checkbox" name="zgoda_email" id="f-zgoda-mail"><span>Zgadzam się na wiadomości e-mail od AWK Media w sprawie recepcji AI dla mojej kliniki.</span></label>
+          </div>
+        </div>
+        <button class="btn btn-send" id="btn-send" type="submit">Wyślij i wybierz termin rozmowy</button>
+        <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+        <div class="done" id="lead-done"><p id="lead-done-text"></p><a class="btn-cal" id="lead-cal" href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" target="_blank" rel="noopener"><svg class="i"><use href="#i-cal"/></svg>Wybierz termin rozmowy</a></div>
+        <p class="note">Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie recepcji AI, kanałem, na który się zgadzasz. Zgodę możesz wycofać w każdej chwili, pisząc na awk.mediasolutions@gmail.com.</p>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>Klinika Demo jest zmyślona i służy tylko do pokazu, a jej cennik jest przykładowy. Dla prawdziwej kliniki przygotowujemy recepcję AI z jej nazwą, cennikiem i godzinami pracy.</p>
+    <p>Nagranie, transkrypcję i podsumowanie rozmowy usuwamy po 7 dniach. Strona nie używa plików cookie ani narzędzi analitycznych.</p>
+    <p>AWK Media Solutions · awkmedia.com</p>
+  </footer>
+</div>
+
+<script type="module">
+const CONFIG = {
+  agentId: 'agent_0b48e04c49037123453c39d86f',
+  tokenUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-token',
+  callUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-rozmowa',
+  leadUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-zgloszenie',
+  sdkUrl: 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm',
+};
+const SOURCE = (() => {
+  const raw = (new URLSearchParams(location.search).get('z') || '').toLowerCase();
+  return /^[a-z0-9_-]{1,24}$/.test(raw) ? raw : 'strona';
+})();
+
+const DAYS = ['ndz', 'pon', 'wt', 'śr', 'czw', 'pt', 'sob'];
+const SAMPLE_CALLS = [
+  { data: '2026-11-28 21:47', imie: 'Anna K.', powod: 'Konsultacja przed zabiegiem na zmarszczki', pilne: false, sms: 'wysłany 21:50', oddzwonic: true,
+    termin: 'sobota rano', pierwsza: true, podsumowanie: 'Pytała o cenę jednej okolicy (od 800 zł). Czeka na telefon z potwierdzeniem terminu.' },
+  { data: '2026-11-28 19:12', imie: 'Krzysztof P.', powod: 'Obrzęk i zaczerwienienie dwa dni po zabiegu', pilne: true, sms: '', oddzwonic: true,
+    termin: 'jak najszybciej', pierwsza: false, podsumowanie: 'Bez duszności i zaburzeń widzenia. Prosi o telefon od lekarki rano.' },
+  { data: '2026-11-27 22:05', imie: 'Marta W.', powod: 'Wypełnienie ust', pilne: false, sms: 'wysłany 22:08', oddzwonic: true,
+    termin: 'czwartek po 16', pierwsza: true, uwagi: 'pytanie do lekarki: karmi piersią', podsumowanie: 'Pytała o cenę (od 1 200 zł) i o przeciwwskazania. Pytanie trafiło do lekarki.' },
+];
+
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') node.className = v; else node.setAttribute(k, v);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'i');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', `#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+const initials = (name) => String(name || '?').trim().split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase() || '?';
+function storageGet(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
+function storageSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* tryb prywatny */ } }
+
+// ── Ekran recepcji: przykłady + własne rozmowy odwiedzającego ───────────────────
+let ownCalls = [];
+const announced = new Set();
+
+function dayLabel(data) {
+  const [date, time] = String(data).split(' ');
+  const [y, m, d] = date.split('-').map(Number);
+  return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}, ${time}`;
+}
+
+function callItem(c, own) {
+  const chips = [];
+  if (own) chips.push(el('span', { class: 'chip liveTag' }, 'Twoja rozmowa'));
+  if (c.pilne) chips.push(el('span', { class: 'chip urgent' }, icon('alert'), 'Pilne'));
+  if (c.sms) chips.push(el('span', { class: 'chip ok' }, icon('sms'), `SMS ${c.sms}`));
+  if (c.oddzwonic) chips.push(el('span', { class: 'chip' }, icon('phone'), 'Oddzwonić'));
+  if (!own) chips.push(el('span', { class: 'chip sample' }, 'przykład'));
+  const booking = c.termin || c.pierwsza === true || c.pierwsza === false
+    ? el('div', { class: 'booking' }, el('b', {}, 'Prośba o wizytę: '),
+      [c.termin && `termin ${c.termin}`, c.pierwsza === true ? 'nowa pacjentka' : (c.pierwsza === false ? 'była już w klinice' : ''), c.uwagi]
+        .filter(Boolean).join(' · '))
+    : null;
+  const attrs = { class: own ? 'item fresh' : 'item' };
+  return el('li', attrs,
+    el('div', { class: `ini${c.pilne ? ' urgent' : ''}${own ? ' live' : ''}` }, initials(c.imie)),
+    el('div', {},
+      el('div', { class: 'row1' }, el('b', {}, c.imie || 'Bez imienia', own && c.telefon ? el('span', { class: 'muted' }, ` · ${c.telefon}`) : null),
+        el('span', { class: 'time num' }, dayLabel(c.data))),
+      el('p', { class: 'what' }, c.powod || 'Rozmowa bez podanego powodu'),
+      el('div', { class: 'chips' }, chips),
+      booking,
+      c.podsumowanie ? el('p', { class: 'detail' }, c.podsumowanie) : null));
+}
+
+function renderCalls() {
+  $('calls').replaceChildren(...ownCalls.map((c) => callItem(c, true)), ...SAMPLE_CALLS.map((c) => callItem(c, false)));
+}
+
+async function fetchOwnCall(id) {
+  try {
+    const r = await fetch(`${CONFIG.callUrl}?call=${encodeURIComponent(id)}`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const data = await r.json();
+    return data && data.rozmowa ? data.rozmowa : null;
+  } catch (e) { return null; }
+}
+
+async function loadOwnCalls() {
+  const ids = storageGet('klinikademo_calls', []).slice(-3);
+  const found = (await Promise.all(ids.map(fetchOwnCall))).filter(Boolean);
+  ownCalls = found.sort((a, b) => (String(b.data) > String(a.data) ? 1 : -1));
+  renderCalls();
+  return ownCalls;
+}
+
+function waitForCall(id) {
+  const until = Date.now() + 3 * 60 * 1000;
+  const tick = async () => {
+    const list = await loadOwnCalls();
+    if (list.some((c) => c.id === id)) {
+      if (!announced.has(id)) { announced.add(id); $('ready').style.display = 'block'; }
+      return;
+    }
+    if (Date.now() < until) setTimeout(tick, 10000);
+    else setStatus('Podsumowanie jeszcze się nie pojawiło. Odśwież stronę za minutę.');
+  };
+  setTimeout(tick, 12000);
+}
+
+// ── Rozmowa ──────────────────────────────────────────────────────────────────
+const btnCall = $('btn-call');
+const btnEnd = $('btn-end');
+const statusEl = $('status');
+let session = null;
+let currentCallId = null;
+let timer = null;
+let errored = false;
+let rateLimited = false;
+
+function setStatus(text, isError) {
+  statusEl.textContent = text;
+  statusEl.className = isError ? 'status err' : 'status';
+}
+
+function setState(state, err) {
+  clearInterval(timer);
+  $('live').style.display = state === 'live' ? 'flex' : 'none';
+  btnEnd.style.display = state === 'live' ? 'block' : 'none';
+  if (state === 'connecting') {
+    errored = false;
+    rateLimited = false;
+    btnCall.disabled = true;
+    $('btn-label').textContent = 'Łączę z recepcją…';
+    $('ready').style.display = 'none';
+    setStatus('');
+  } else if (state === 'live') {
+    btnCall.disabled = true;
+    $('btn-label').textContent = 'Rozmowa trwa';
+    const startedAt = Date.now();
+    const tick = () => {
+      const s = Math.floor((Date.now() - startedAt) / 1000);
+      $('live-text').textContent = `Asystentka słucha · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    };
+    tick();
+    timer = setInterval(tick, 1000);
+    setStatus('Po pożegnaniu kliknij „Zakończ rozmowę”. Rozmowa trwa najwyżej 5 minut.');
+  } else if (state === 'ended') {
+    btnCall.disabled = false;
+    $('btn-label').textContent = 'Zadzwoń jeszcze raz';
+    if (!errored) setStatus('Rozmowa zakończona. Podsumowanie pojawi się niżej, na ekranie recepcji, zwykle w ciągu minuty.');
+    if (currentCallId) waitForCall(currentCallId);
+  } else if (state === 'error') {
+    errored = true;
+    btnCall.disabled = false;
+    $('btn-label').textContent = 'Spróbuj jeszcze raz';
+    const msg = String((err && (err.name || '')) + ' ' + (err && (err.message || err))).toLowerCase();
+    if (rateLimited) setStatus('W ostatniej godzinie było bardzo dużo rozmów z pokazem. Spróbuj proszę za kilka minut.', true);
+    else if (msg.includes('notallowed') || msg.includes('permission') || msg.includes('microphone') || msg.includes('mikrofon')) {
+      setStatus('Przeglądarka nie dała dostępu do mikrofonu. Kliknij ikonę kłódki obok adresu strony, zezwól na mikrofon i spróbuj jeszcze raz.', true);
+    } else setStatus('Nie udało się połączyć. Spróbuj proszę za chwilę albo zostaw kontakt w formularzu niżej.', true);
+  }
+}
+
+async function proxyFetch(url, init) {
+  // Token rozmowy wydaje n8n (klucz Retella zostaje na serwerze). Strona wysyła tylko źródło wejścia.
+  if (String(url).endsWith('/v3/create-web-call')) {
+    const r = await fetch(CONFIG.tokenUrl, { method: 'POST', body: new URLSearchParams({ zrodlo: SOURCE }) });
+    if (r.status === 429) rateLimited = true;
+    return r;
+  }
+  return fetch(url, init);
+}
+
+const sdkReady = import(CONFIG.sdkUrl).then((sdk) => {
+  if (typeof sdk.RetellClient !== 'function') throw new Error('RetellClient missing');
+  document.body.dataset.sdk = 'ok';
+  return new sdk.RetellClient({ key: 'n8n-proxy', fetch: proxyFetch });
+}).catch((e) => {
+  document.body.dataset.sdk = 'error';
+  throw e;
+});
+
+btnCall.addEventListener('click', async () => {
+  if (session && session.status !== 'ended') return;
+  setState('connecting');
+  try {
+    const client = await sdkReady;
+    session = client.createWebCall({
+      agent_id: CONFIG.agentId,
+      hooks: {
+        onStatus: (s) => { if (s === 'live') setState('live'); },
+        onEnd: () => setState('ended'),
+        onError: (e) => setState('error', e),
+      },
+    });
+    await session.ready;
+    if (session.callId) {
+      currentCallId = session.callId;
+      const list = storageGet('klinikademo_calls', []);
+      if (!list.includes(session.callId)) list.push(session.callId);
+      storageSet('klinikademo_calls', list.slice(-10));
+    }
+  } catch (e) {
+    if (!errored) setState('error', e);
+  }
+});
+btnEnd.addEventListener('click', () => { if (session) session.end(); });
+
+// ── Formularz ────────────────────────────────────────────────────────────────
+$('lead-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const status = $('lead-status');
+  const form = new FormData(event.target);
+  const data = new URLSearchParams();
+  for (const [k, v] of form.entries()) data.append(k, String(v));
+  data.set('zgoda_telefon', $('f-zgoda-tel').checked ? 'tak' : 'nie');
+  data.set('zgoda_email', $('f-zgoda-mail').checked ? 'tak' : 'nie');
+  data.set('zrodlo', SOURCE);
+  if (!$('f-zgoda-tel').checked && !$('f-zgoda-mail').checked) {
+    status.className = 'status err';
+    status.textContent = 'Zaznacz proszę co najmniej jedną zgodę na kontakt: telefon albo e-mail.';
+    return;
+  }
+  $('btn-send').disabled = true;
+  status.className = 'status';
+  status.textContent = 'Wysyłam…';
+  try {
+    const r = await fetch(CONFIG.leadUrl, { method: 'POST', body: data });
+    const res = await r.json();
+    if (res.ok) {
+      status.textContent = '';
+      $('lead-done-text').textContent = res.message;
+      if (res.calendly) $('lead-cal').setAttribute('href', res.calendly);
+      $('lead-done').style.display = 'block';
+      event.target.querySelectorAll('input').forEach((input) => { input.disabled = true; });
+    } else {
+      status.className = 'status err';
+      status.textContent = res.message || 'Nie udało się wysłać formularza.';
+      $('btn-send').disabled = false;
+    }
+  } catch (e) {
+    status.className = 'status err';
+    status.textContent = 'Nie udało się połączyć. Spróbuj proszę za chwilę.';
+    $('btn-send').disabled = false;
+  }
+});
+
+renderCalls();
+loadOwnCalls();
+document.body.dataset.rendered = String(document.querySelectorAll('.item').length);
+</script>
+</body>
+</html>
