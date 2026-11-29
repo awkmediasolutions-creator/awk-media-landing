@@ -129,6 +129,24 @@
   .ready a { color: inherit; }
   .note { font-size: 13px; color: var(--faint); margin: 14px 0 0; }
 
+  /* Czat tekstowy: zapas, gdy rozmowa głosowa nie startuje, i dla osób bez mikrofonu */
+  .chat-open { display: block; margin: 12px auto 0; padding: 6px 10px; border: 0; background: none; color: var(--lilac); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .chat { margin-top: 14px; padding: 14px; border-radius: 20px; background: rgba(13, 11, 16, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+  .chat[hidden] { display: none; }
+  .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 650; }
+  .chat-head span { color: var(--muted); font-weight: 500; }
+  .chat-log { display: grid; gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+  .msg { max-width: 88%; margin: 0; padding: 10px 13px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+  .msg.assistant { justify-self: start; background: rgba(217, 200, 240, .12); box-shadow: inset 0 0 0 1px rgba(217, 200, 240, .22); border-bottom-left-radius: 6px; }
+  .msg.user { justify-self: end; color: var(--ink); background: var(--grad-fill); border-bottom-right-radius: 6px; }
+  .msg.typing { color: var(--muted); font-style: italic; }
+  .chat-form { display: flex; gap: 8px; margin-top: 10px; }
+  .chat-form input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 999px; background: rgba(13, 11, 16, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: var(--text); font-size: 16px; }
+  .chat-form input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--lilac), 0 0 0 4px rgba(217, 200, 240, .14); }
+  .chat-send { flex: none; min-height: 48px; padding: 0 18px; border-radius: 999px; color: var(--ink); font-weight: 650; background: var(--grad-fill); }
+  .chat-send:disabled { opacity: .55; cursor: default; }
+  .chat .note { margin-top: 8px; }
+
   /* Kula głosu: reaguje na głos asystentki */
   .orb-wrap { --level: 0; position: relative; width: clamp(200px, 30vw, 340px); aspect-ratio: 1; cursor: pointer; }
   .orb-wrap[data-state="connecting"], .orb-wrap[data-state="live"] { cursor: default; }
@@ -298,6 +316,17 @@
       <button class="btn btn-end" id="btn-end" type="button">Zakończ rozmowę</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <p class="ready" id="ready">Twoja rozmowa jest już na ekranie recepcji. <a href="#poranek">Pokaż</a></p>
+      <button class="chat-open" id="chat-open" type="button">Wolisz napisać? Otwórz czat z&nbsp;recepcją</button>
+      <div class="chat" id="chat" hidden>
+        <div class="chat-head"><b>Czat z&nbsp;recepcją Kliniki Demo</b><span>asystentka AI</span></div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <label class="hp" for="chat-input">Twoja wiadomość</label>
+          <input id="chat-input" maxlength="500" placeholder="Napisz, np. ile kosztuje konsultacja?" enterkeyhint="send">
+          <button class="btn chat-send" id="chat-send" type="submit">Wyślij</button>
+        </form>
+        <p class="note">To czat pokazowy: wiadomości nie trafiają do prawdziwej recepcji. Nie podawaj prawdziwych danych zdrowotnych.</p>
+      </div>
     </div>
     <p class="note">Asystentka przedstawia się jako AI. Rozmowa jest nagrywana, żeby pokazać Ci jej podsumowanie, i&nbsp;usuwana po 7&nbsp;dniach. Możesz podać zmyślone imię, a&nbsp;prawdziwy numer tylko wtedy, gdy chcesz dostać SMS z&nbsp;potwierdzeniem. Przeglądarka zapyta o&nbsp;dostęp do mikrofonu.</p>
   </section>
@@ -374,6 +403,7 @@ const CONFIG = {
   tokenUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-token',
   callUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-rozmowa',
   leadUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-zgloszenie',
+  chatUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-czat',
   sdkUrl: 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm',
 };
 const SOURCE = (() => {
@@ -542,6 +572,7 @@ let currentCallId = null;
 let timer = null;
 let errored = false;
 let rateLimited = false;
+let voiceDown = false;
 orbEl.addEventListener('click', () => { if (!btnCall.disabled) btnCall.click(); });
 
 function setStatus(text, isError) {
@@ -559,6 +590,7 @@ function setState(state, err) {
   if (state === 'connecting') {
     errored = false;
     rateLimited = false;
+    voiceDown = false;
     btnCall.disabled = true;
     $('btn-label').textContent = 'Łączę z recepcją…';
     $('ready').style.display = 'none';
@@ -575,7 +607,7 @@ function setState(state, err) {
     };
     tick();
     timer = setInterval(tick, 1000);
-    setStatus('Po pożegnaniu kliknij „Zakończ rozmowę”. Rozmowa trwa najwyżej 5 minut.');
+    setStatus('Po pożegnaniu kliknij „Zakończ rozmowę”. Rozmowa trwa najwyżej 3 minuty.');
   } else if (state === 'ended') {
     btnCall.disabled = false;
     $('btn-label').textContent = 'Zadzwoń jeszcze raz';
@@ -586,18 +618,27 @@ function setState(state, err) {
     btnCall.disabled = false;
     $('btn-label').textContent = 'Spróbuj jeszcze raz';
     const msg = String((err && (err.name || '')) + ' ' + (err && (err.message || err))).toLowerCase();
-    if (rateLimited) setStatus('W ostatniej godzinie było bardzo dużo rozmów z pokazem. Spróbuj proszę za kilka minut.', true);
-    else if (msg.includes('notallowed') || msg.includes('permission') || msg.includes('microphone') || msg.includes('mikrofon')) {
-      setStatus('Przeglądarka nie dała dostępu do mikrofonu. Kliknij ikonę kłódki obok adresu strony, zezwól na mikrofon i spróbuj jeszcze raz.', true);
-    } else setStatus('Nie udało się połączyć. Spróbuj proszę za chwilę albo zostaw kontakt w formularzu niżej.', true);
+    if (rateLimited || voiceDown) {
+      // Rozmowa głosowa niedostępna (limit pokazu albo brak środków w Retellu): od razu otwieramy czat.
+      setStatus(rateLimited
+        ? 'W ostatniej godzinie było bardzo dużo rozmów z pokazem. Możesz w tym czasie napisać do recepcji na czacie poniżej.'
+        : 'Rozmowa głosowa jest chwilowo niedostępna. Możesz napisać do recepcji na czacie poniżej.', true);
+      openChat(true);
+    } else if (msg.includes('notallowed') || msg.includes('permission') || msg.includes('microphone') || msg.includes('mikrofon')) {
+      setStatus('Przeglądarka nie dała dostępu do mikrofonu. Kliknij ikonę kłódki obok adresu strony, zezwól na mikrofon i spróbuj jeszcze raz albo napisz na czacie poniżej.', true);
+    } else setStatus('Nie udało się połączyć. Spróbuj proszę za chwilę, napisz na czacie poniżej albo zostaw kontakt w formularzu niżej.', true);
   }
 }
 
 async function proxyFetch(url, init) {
   // Token rozmowy wydaje n8n (klucz Retella zostaje na serwerze). Strona wysyła tylko źródło wejścia.
   if (String(url).endsWith('/v3/create-web-call')) {
-    const r = await fetch(CONFIG.tokenUrl, { method: 'POST', body: new URLSearchParams({ zrodlo: SOURCE }) });
+    let r;
+    try {
+      r = await fetch(CONFIG.tokenUrl, { method: 'POST', body: new URLSearchParams({ zrodlo: SOURCE }) });
+    } catch (e) { voiceDown = true; throw e; }
     if (r.status === 429) rateLimited = true;
+    else if (!r.ok) voiceDown = true;
     return r;
   }
   return fetch(url, init);
@@ -642,6 +683,64 @@ btnCall.addEventListener('click', async () => {
   }
 });
 btnEnd.addEventListener('click', () => { if (session) session.end(); });
+
+// ── Czat tekstowy ────────────────────────────────────────────────────────────
+// Strona trzyma całą rozmowę i wysyła ją za każdym razem; n8n odpowiada jedną wiadomością (Groq).
+const CHAT_GREETING = 'Dzień dobry, tu recepcja Kliniki Demo. W czym mogę pomóc?';
+const CHAT_MAX = 30;
+const chatHistory = [{ role: 'assistant', content: CHAT_GREETING }];
+let chatBusy = false;
+
+function renderChat(typing) {
+  const items = chatHistory.map((m) => el('p', { class: `msg ${m.role}` }, m.content));
+  if (typing) items.push(el('p', { class: 'msg assistant typing' }, 'Asystentka pisze…'));
+  $('chat-log').replaceChildren(...items);
+  $('chat-log').scrollTop = $('chat-log').scrollHeight;
+}
+
+function openChat(scroll) {
+  const box = $('chat');
+  if (box.hidden) { box.hidden = false; $('chat-open').style.display = 'none'; renderChat(false); }
+  if (scroll) box.scrollIntoView({ behavior: REDUCE_MOTION ? 'auto' : 'smooth', block: 'nearest' });
+  setTimeout(() => $('chat-input').focus({ preventScroll: true }), 300);
+}
+
+$('chat-open').addEventListener('click', () => openChat(true));
+
+$('chat-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const input = $('chat-input');
+  const text = input.value.replace(/\s+/g, ' ').trim();
+  if (!text || chatBusy) return;
+  if (chatHistory.length >= CHAT_MAX) {
+    chatHistory.push({ role: 'assistant', content: 'To już długa rozmowa jak na pokaz. Jeśli chcesz zobaczyć taką recepcję u siebie, zostaw kontakt w formularzu poniżej.' });
+    renderChat(false);
+    return;
+  }
+  chatBusy = true;
+  $('chat-send').disabled = true;
+  input.value = '';
+  chatHistory.push({ role: 'user', content: text.slice(0, 500) });
+  renderChat(true);
+  let reply = '';
+  try {
+    const r = await fetch(CONFIG.chatUrl, { method: 'POST', body: new URLSearchParams({ wiadomosci: JSON.stringify(chatHistory), zrodlo: SOURCE }) });
+    const res = await r.json().catch(() => ({}));
+    if (r.ok && res.reply) reply = res.reply;
+    else if (res.error === 'limit') reply = 'W tej chwili piszę z bardzo wieloma osobami naraz. Spróbuj proszę za kilka minut albo zostaw kontakt w formularzu poniżej.';
+    else if (res.error === 'too_long') reply = 'To już długa rozmowa jak na pokaz. Jeśli chcesz zobaczyć taką recepcję u siebie, zostaw kontakt w formularzu poniżej.';
+    else reply = res.reply || 'Przepraszam, nie mogę teraz odpowiedzieć. Spróbuj proszę za chwilę.';
+  } catch (e) {
+    reply = 'Nie udało się połączyć. Sprawdź internet i spróbuj jeszcze raz.';
+    chatHistory.pop();
+    input.value = text;
+  }
+  chatHistory.push({ role: 'assistant', content: reply });
+  chatBusy = false;
+  $('chat-send').disabled = false;
+  renderChat(false);
+  input.focus({ preventScroll: true });
+});
 
 // ── Formularz ────────────────────────────────────────────────────────────────
 $('lead-form').addEventListener('submit', async (event) => {
