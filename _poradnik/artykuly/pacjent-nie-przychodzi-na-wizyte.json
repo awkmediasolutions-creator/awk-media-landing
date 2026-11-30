@@ -1,0 +1,95 @@
+{
+  "slug": "pacjent-nie-przychodzi-na-wizyte",
+  "title": "Pacjent nie przychodzi na wizytę: jak ograniczyć nieobecności w klinice",
+  "seo_title": "Pacjent nie przychodzi na wizytę? Jak ograniczyć nieobecności",
+  "description": "Jak ograniczyć nieodwołane wizyty w klinice medycyny estetycznej: przypomnienia, potwierdzenia, lista rezerwowa, łatwe odwołanie i zadatek zgodny z prawem.",
+  "lead": "Nieodwołana wizyta to pusty termin w grafiku, którego nie da się już sprzedać. Zebraliśmy to, co działa według badań i doświadczeń dużych sieci medycznych, oraz to, co mówią przepisy o opłatach i zadatkach.",
+  "crumb": "Pacjent nie przychodzi na wizytę",
+  "card": "7 sposobów na nieodwołane wizyty i co mówią przepisy o opłatach, zadatku i zaliczce.",
+  "hub_kicker": "Nieobecności",
+  "date": "2026-11-30",
+  "keywords": [
+    "pacjent nie przychodzi na wizytę",
+    "pacjenci nie odwołują wizyt",
+    "nieodwołane wizyty",
+    "zadatek za wizytę",
+    "zadatek na poczet wizyty",
+    "lista rezerwowa",
+    "no-show w klinice"
+  ],
+  "tldr": [
+    "W publicznej ochronie zdrowia pacjenci nie odwołali w 2025 roku 6,74% zaplanowanych świadczeń, zależnie od rodzaju od 0,08% do 10% (Ministerstwo Zdrowia).",
+    "Przypomnienie SMS podnosi frekwencję z 67,8% do 78,6% (przegląd Cochrane, 8 badań, 6 615 osób).",
+    "Tam, gdzie wprowadzono działania przeciwko nieodwoływaniu wizyt, wskaźniki poprawiały się zwykle o kilkadziesiąt procent. Kluczem była łatwość odwołania (XYZ, debata z udziałem m.in. LUX MED, Medicover i PZU Zdrowie, 2025).",
+    "Prywatna klinika może przewidzieć opłatę za nieodwołaną wizytę w regulaminie, z którym pacjent może się zapoznać (Rzecznik Praw Pacjenta). W umowach z konsumentami opłata nie może być rażąco wygórowana."
+  ],
+  "faq": [
+    {
+      "q": "Czy prywatna klinika może pobrać opłatę za nieodwołaną wizytę?",
+      "a": "Według Rzecznika Praw Pacjenta przy usługach komercyjnych placówka może przewidzieć taką opłatę w regulaminie, jeśli pacjent może się z nim zapoznać. Przy wizytach finansowanych przez NFZ opłaty są niedopuszczalne. W umowach z konsumentami opłata nie może być rażąco wygórowana (art. 385³ pkt 17 Kodeksu cywilnego)."
+    },
+    {
+      "q": "Zadatek czy zaliczka za wizytę?",
+      "a": "Zadatek (art. 394 Kodeksu cywilnego) klinika może zatrzymać, gdy pacjentka nie przyjdzie, a gdy to klinika nie wykona umowy, oddaje dwukrotność. Zaliczka podlega zwrotowi. Jeśli wpłata ma chronić termin, potrzebny jest zadatek nazwany wprost w regulaminie i w potwierdzeniu wizyty."
+    },
+    {
+      "q": "Ile wcześniej pacjentka powinna odwołać wizytę?",
+      "a": "Przepisy nie podają jednego terminu. Ustal własny, np. 24 godziny przed wizytą, zapisz go w regulaminie i podawaj w każdym potwierdzeniu. Im wcześniejsze odwołanie, tym łatwiej oddać termin osobie z listy rezerwowej."
+    },
+    {
+      "q": "Jak policzyć odsetek nieobecności w klinice?",
+      "a": "Podziel liczbę wizyt, na które pacjentki nie przyszły i ich nie odwołały, przez liczbę wszystkich umówionych wizyt w danym miesiącu. Licz co miesiąc i porównuj wynik przed zmianą i po niej."
+    }
+  ],
+  "sources": [
+    {
+      "text": "Ministerstwo Zdrowia, odpowiedź na interpelację nr 16235, 2026",
+      "url": "https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDTEHUH/i16235-o1.pdf",
+      "link_text": "api.sejm.gov.pl (PDF)"
+    },
+    {
+      "text": "Narodowy Fundusz Zdrowia, Miliony SMS-ów z przypomnieniem o wizycie, 1.02.2024",
+      "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/miliony-sms-ow-z-przypomnieniem-o-wizycie,8551.html"
+    },
+    {
+      "text": "Gurol-Urganci I. i in., <i>Mobile phone messaging reminders for attendance at healthcare appointments</i>, Cochrane Database of Systematic Reviews, 2013",
+      "url": "https://europepmc.org/article/MED/24310741",
+      "link_text": "europepmc.org"
+    },
+    {
+      "text": "Hallsworth M. i in., <i>Stating Appointment Costs in SMS Reminders Reduces Missed Hospital Appointments</i>, PLoS ONE, 2015",
+      "url": "https://doi.org/10.1371/journal.pone.0137306",
+      "link_text": "doi.org/10.1371/journal.pone.0137306"
+    },
+    {
+      "text": "XYZ, No show pod lupą. Branża medyczna zachęca pacjentów do odwoływania wizyt z wyprzedzeniem, 15.12.2025",
+      "url": "https://xyz.pl/no-show-pod-lupa-branza-medyczna-zacheca-pacjentow-do-odwolywania-wizyt-z-wyprzedzeniem/"
+    },
+    {
+      "text": "wroclaw.pl, NFZ wyśle pacjentowi SMS-a z przypomnieniem o wizycie u lekarza, 29.09.2016",
+      "url": "https://www.wroclaw.pl/dla-mieszkanca/nfz-wysle-pacjentowi-sms-z-przypomnieniem-o-wizycie-u-lekarza"
+    },
+    {
+      "text": "Interia Biznes, Żądają 50 proc. ceny za nieodwołane wizyty: „To nie zawsze nielegalne”, 11.08.2024 (wypowiedź Rzecznika Praw Pacjenta Bartłomieja Chmielowca)",
+      "url": "https://biznes.interia.pl/finanse/news-przychodnia-zada-50-proc-ceny-za-nieodwolana-wizyte-rzecznik,nId,7752542"
+    },
+    {
+      "text": "Kodeks cywilny, art. 394 (LexLege, stan prawny na 29.11.2026)",
+      "url": "https://lexlege.pl/kc/art-394/"
+    },
+    {
+      "text": "Kodeks cywilny, art. 385³ (LexLege)",
+      "url": "https://lexlege.pl/kc/art-385-3/"
+    },
+    {
+      "text": "Bezprawnik, Zadatek a zaliczka: zwrot, podwójna kwota i kluczowe różnice, 28.01.2026",
+      "url": "https://bezprawnik.pl/zadatek-a-zaliczka/"
+    }
+  ],
+  "related": [
+    "sms-przypominajacy-o-wizycie",
+    "jak-pozyskac-nowych-pacjentow",
+    "wirtualna-recepcjonistka-ai"
+  ],
+  "og_sub": "7 sposobów na nieobecności i co mówią przepisy o zadatku"
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "sms-przypominajacy-o-wizycie",
+  "title": "SMS przypominający o wizycie: 10 przykładów dla kliniki i zasady, które działają",
+  "seo_title": "SMS przypominający o wizycie: 10 przykładów dla kliniki",
+  "description": "Gotowe treści SMS z przypomnieniem o wizycie dla kliniki, z liczbą znaków. Kiedy wysłać, co napisać, czego nie pisać i co pokazują badania.",
+  "lead": "Przypomnienie SMS to najprostszy sposób, żeby więcej pacjentek przychodziło na umówione wizyty. Poniżej znajdziesz 10 gotowych treści z policzoną liczbą znaków i zasady oparte na badaniach.",
+  "crumb": "SMS przypominający o wizycie",
+  "card": "10 gotowych treści z liczbą znaków, kiedy wysłać przypomnienie i czego w nim nie pisać.",
+  "hub_kicker": "Przypomnienia",
+  "date": "2026-11-30",
+  "keywords": [
+    "sms przypominający o wizycie",
+    "przypomnienie o wizycie sms",
+    "sms przypominający o wizycie przykłady",
+    "przypomnienie o wizycie w salonie",
+    "jak napisać przypomnienie o wizycie"
+  ],
+  "tldr": [
+    "Z przypomnieniem SMS na wizytę przychodzi 78,6% pacjentów, bez przypomnienia 67,8% (przegląd Cochrane, 8 badań, 6 615 osób).",
+    "SMS działa podobnie jak telefon od recepcji, a w dwóch badaniach koszt jednej odbytej wizyty był przy SMS-ach niższy o 55% i 65%.",
+    "Treść ma znaczenie: konkretny komunikat obniżył odsetek nieobecności z 11,1% do 8,4% (2 badania z randomizacją w szpitalach NHS).",
+    "Jedna polska litera skraca SMS ze 160 do 70 znaków.",
+    "Nie wpisuj nazwy zabiegu. Wystarczy nazwa kliniki, dzień, godzina i sposób odwołania wizyty."
+  ],
+  "faq": [
+    {
+      "q": "Ile wcześniej wysłać SMS przypominający o wizycie?",
+      "a": "Dzień przed wizytą, a przy konsultacjach umówionych z dużym wyprzedzeniem także kilka dni wcześniej. NFZ wysyła przypomnienie 4 dni przed wizytą, a w badaniach w szpitalach NHS SMS-y szły 5 dni przed terminem. Wcześniejsza wiadomość daje czas, żeby zwolniony termin zajęła inna pacjentka."
+    },
+    {
+      "q": "Czy na SMS z przypomnieniem o wizycie potrzebna jest zgoda marketingowa?",
+      "a": "Przypomnienie o wizycie, którą pacjentka sama umówiła, nie powinno zawierać żadnej oferty. Zgoda jest potrzebna na informację handlową wysyłaną SMS-em, np. promocję albo zachętę do kolejnego zabiegu (art. 398 Prawa komunikacji elektronicznej). W razie wątpliwości zapytaj inspektora ochrony danych albo prawnika."
+    },
+    {
+      "q": "Czy pisać SMS-y z polskimi znakami?",
+      "a": "Możesz, ale wtedy jeden SMS mieści 70 znaków zamiast 160, a dłuższa wiadomość dzieli się na części po 67 znaków. Krótkie przypomnienie z polskimi znakami zajmuje zwykle 2 części. Bez polskich znaków zmieścisz się w jednym SMS-ie."
+    },
+    {
+      "q": "Co zrobić, gdy pacjentka nie odpowiada na przypomnienie?",
+      "a": "Wyślij drugą, krótką wiadomość albo zadzwoń kilka godzin później. Brak odpowiedzi to sygnał, żeby przygotować kogoś z listy rezerwowej. Pamiętaj, że na SMS z nazwą kliniki zamiast numeru nie da się odpisać, więc wtedy podaj w treści numer telefonu."
+    }
+  ],
+  "sources": [
+    {
+      "text": "Gurol-Urganci I., de Jongh T., Vodopivec-Jamsek V., Atun R., Car J., <i>Mobile phone messaging reminders for attendance at healthcare appointments</i>, Cochrane Database of Systematic Reviews, 2013",
+      "url": "https://europepmc.org/article/MED/24310741",
+      "link_text": "europepmc.org"
+    },
+    {
+      "text": "Hallsworth M. i in., <i>Stating Appointment Costs in SMS Reminders Reduces Missed Hospital Appointments: Findings from Two Randomised Controlled Trials</i>, PLoS ONE, 2015",
+      "url": "https://doi.org/10.1371/journal.pone.0137306",
+      "link_text": "doi.org/10.1371/journal.pone.0137306"
+    },
+    {
+      "text": "Narodowy Fundusz Zdrowia, Miliony SMS-ów z przypomnieniem o wizycie, 1.02.2024",
+      "url": "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/miliony-sms-ow-z-przypomnieniem-o-wizycie,8551.html"
+    },
+    {
+      "text": "wroclaw.pl, NFZ wyśle pacjentowi SMS-a z przypomnieniem o wizycie u lekarza, 29.09.2016",
+      "url": "https://www.wroclaw.pl/dla-mieszkanca/nfz-wysle-pacjentowi-sms-z-przypomnieniem-o-wizycie-u-lekarza"
+    },
+    {
+      "text": "XYZ, No show pod lupą. Branża medyczna zachęca pacjentów do odwoływania wizyt z wyprzedzeniem, 15.12.2025",
+      "url": "https://xyz.pl/no-show-pod-lupa-branza-medyczna-zacheca-pacjentow-do-odwolywania-wizyt-z-wyprzedzeniem/"
+    },
+    {
+      "text": "Booksy, Marketing SMS w salonie, czyli automatyczne przypomnienia o wizytach, 2016",
+      "url": "https://biz.booksy.com/pl-pl/blog/marketing-sms-w-salonie-czyli-automatyczne-przypomnienia-o-wizytach-budowa-relacji-i-kampanie-promocyjne"
+    },
+    {
+      "text": "OVHcloud, Wszystko, co musisz wiedzieć o nadawcach SMS (dokumentacja)",
+      "url": "https://docs.ovhcloud.com/pl/guides/web-cloud/messaging/sms/sms-senders"
+    },
+    {
+      "text": "Comarch ERP Optima, Wysyłanie wiadomości SMS (baza wiedzy)",
+      "url": "https://pomoc.comarch.pl/optima/pl/2027/dokumentacja/wysylanie-wiadomosci-sms/"
+    },
+    {
+      "text": "HubSpot, Zapoznaj się z segmentami wiadomości SMS (baza wiedzy)",
+      "url": "https://knowledge.hubspot.com/pl/sms/understand-message-segments-for-sms"
+    },
+    {
+      "text": "OVHcloud, FAQ dotyczące OVHcloud SMS (dokumentacja)",
+      "url": "https://docs.ovhcloud.com/pl/guides/web-cloud/messaging/sms/faq-sms"
+    },
+    {
+      "text": "Naczelna Izba Lekarska, Słowniczek pojęć RODO",
+      "url": "https://nil.org.pl/uploaded_files/art_1588239343_slowniczek-pojec-rodo.pdf",
+      "link_text": "nil.org.pl"
+    },
+    {
+      "text": "KPMG, Przetwarzanie danych osobowych przez podmioty medyczne (omówienie decyzji Prezesa UODO DKN.5131.17.2022)",
+      "url": "https://kpmg.com/pl/pl/wiedza/technologia/przetwarzanie-danych-osobowych-przez-podmioty-medyczne.html"
+    },
+    {
+      "text": "Ustawa z 12 lipca 2024 r. Prawo komunikacji elektronicznej, art. 398 (LexLege, stan prawny na 29.11.2026)",
+      "url": "https://lexlege.pl/komunik-elektr/art-398/"
+    }
+  ],
+  "related": [
+    "pacjent-nie-przychodzi-na-wizyte",
+    "wirtualna-recepcjonistka-ai",
+    "jak-pozyskac-nowych-pacjentow"
+  ],
+  "og_sub": "10 gotowych przykładów dla kliniki, z policzoną liczbą znaków"
+}

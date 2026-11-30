@@ -1,0 +1,81 @@
+{
+  "slug": "jak-pozyskac-nowych-pacjentow",
+  "title": "Jak pozyskać nowych pacjentów? Zacznij od zapytań, które już tracisz",
+  "seo_title": "Jak pozyskać nowych pacjentów? Policz zapytania, które tracisz",
+  "description": "Zanim zwiększysz budżet na reklamy, sprawdź, ile zapytań pacjentek przepada wieczorem, w weekend i przy zajętej recepcji. Metoda w 4 krokach i kalkulator.",
+  "lead": "Najtańsza nowa pacjentka to ta, która już do Ciebie zadzwoniła albo napisała. Według Amerykańskiego Towarzystwa Stomatologicznego niektóre gabinety tracą 30–50% pierwszych kontaktów. Poniżej metoda, jak zmierzyć to u siebie, i kalkulator, który przeliczy straty na złotówki.",
+  "crumb": "Jak pozyskać nowych pacjentów",
+  "card": "Gdzie przepadają zapytania, jak je policzyć w 4 krokach i ile to kosztuje. Z kalkulatorem.",
+  "hub_kicker": "Zapytania i kalkulator",
+  "date": "2026-11-30",
+  "keywords": [
+    "jak pozyskać nowych pacjentów",
+    "jak pozyskać pacjentów do kliniki",
+    "utracone zapytania",
+    "nieodebrane połączenia w gabinecie",
+    "odpowiedź na zapytanie pacjenta",
+    "kalkulator utraconych pacjentów"
+  ],
+  "tldr": [
+    "Niektóre gabinety tracą 30–50% pierwszych kontaktów od nowych pacjentów. Strata powyżej 20% to według ADA sygnał do działania.",
+    "32% rezerwacji w Booksy pojawia się po godzinach pracy salonu, a 64% wtedy, gdy obsługujesz klientów (dane Booksy).",
+    "Zapytanie najłatwiej zamienić w klienta w ciągu 5 minut. Po ok. 30 minutach jest prawie stracone (badania J. Oldroyda).",
+    "Przy stracie 30% zapytań każda pacjentka z reklamy kosztuje ok. 43% więcej, niż musi."
+  ],
+  "faq": [
+    {
+      "q": "Jak pozyskać nowych pacjentów do kliniki bez większego budżetu na reklamy?",
+      "a": "Zacznij od zapytań, które już przychodzą. Przez miesiąc licz nowe telefony, wiadomości i maile i sprawdź, ile z nich skończyło się wizytą. Według ADA niektóre gabinety tracą 30–50% pierwszych kontaktów. Szybsza odpowiedź, zwłaszcza wieczorem i w weekend, daje nowe pacjentki bez dodatkowych wydatków na reklamę."
+    },
+    {
+      "q": "Jak szybko odpowiadać na zapytania pacjentek?",
+      "a": "Najlepiej w ciągu kilku minut. Badania J. Oldroyda nad zapytaniami z internetu pokazały, że szansa jest największa w ciągu 5 minut, a po ok. 30 minutach zapytanie jest prawie stracone."
+    },
+    {
+      "q": "Ile zapytań przychodzi po godzinach pracy?",
+      "a": "To zależy od kliniki, więc warto to zmierzyć. Dla porównania: 32% rezerwacji w Booksy pojawia się po godzinach pracy salonu, a 64% wtedy, gdy obsługujesz klientów (dane Booksy)."
+    },
+    {
+      "q": "Jak policzyć, ile zapytań traci moja klinika?",
+      "a": "Przez 4 tygodnie zapisuj wszystkie nowe zapytania ze wszystkich kanałów, także nieodebrane połączenia, i porównaj ich liczbę z liczbą umówionych wizyt. Różnica to zapytania utracone. Kalkulator w tym poradniku przeliczy je na wizyty i przychód."
+    }
+  ],
+  "sources": [
+    {
+      "text": "American Dental Association, Inquiries from Prospective Patients",
+      "url": "https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients",
+      "link_text": "ada.org"
+    },
+    {
+      "text": "Booksy, Rezerwacje online (dane na podstawie badań własnych Booksy)",
+      "url": "https://biz.booksy.com/pl-pl/funkcje/rezerwacje-online"
+    },
+    {
+      "text": "Geoffrey James, Online Sales Leads: How Long are They Hot?, CBS MoneyWatch, 3.05.2010 (badania J. Oldroyda)",
+      "url": "https://www.cbsnews.com/news/online-sales-leads-how-long-are-they-hot/"
+    },
+    {
+      "text": "itbrief.co.uk, Docplanner rolls out AI voice booking agent with Twilio, 25.03.2026",
+      "url": "https://itbrief.co.uk/story/docplanner-rolls-out-ai-voice-booking-agent-with-twilio"
+    },
+    {
+      "text": "CX Today, Meta: 1BN Users Message Businesses Across WhatsApp, Messenger, and Instagram Each Week, 5.09.2022",
+      "url": "https://www.cxtoday.com/crm/1bn-users-message-businesses-whatsapp-messenger-instagram"
+    },
+    {
+      "text": "NapoleonCat, Medycyna estetyczna w social mediach",
+      "url": "https://napoleoncat.com/pl/blog/social-media-dla-medycyny-estetycznej/"
+    },
+    {
+      "text": "AWK Media, wyniki kampanii Meta Ads dla firmy remontowej z Warszawy, lipiec–wrzesień 2026 (dane z panelu reklamowego, klient anonimowy)",
+      "url": "https://awkmedia.com/#wyniki",
+      "link_text": "awkmedia.com"
+    }
+  ],
+  "related": [
+    "wirtualna-recepcjonistka-ai",
+    "pacjent-nie-przychodzi-na-wizyte",
+    "sms-przypominajacy-o-wizycie"
+  ],
+  "og_sub": "Zacznij od zapytań, które już tracisz. Z kalkulatorem strat"
+}

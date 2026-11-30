@@ -1,0 +1,93 @@
+{
+  "slug": "wirtualna-recepcjonistka-ai",
+  "title": "Wirtualna recepcjonistka AI w klinice: jak działa, co potrafi i jak ją sprawdzić",
+  "seo_title": "Wirtualna recepcjonistka AI w klinice: jak działa i co potrafi",
+  "description": "Czym jest recepcja AI w klinice medycyny estetycznej, co potrafi, czego nie powinna robić, co mówi AI Act i jak ją przetestować przed wdrożeniem.",
+  "lead": "Wirtualna recepcjonistka AI odbiera telefony i wiadomości pacjentek wtedy, gdy recepcja nie może. Ten poradnik wyjaśnia bez marketingowych obietnic, jak taki system działa, czego nie powinien robić i jak go sprawdzić, zanim podpiszesz umowę.",
+  "crumb": "Wirtualna recepcjonistka AI",
+  "card": "Jak działa recepcja AI, czego nie powinna robić, co mówi AI Act i test w 7 punktach.",
+  "hub_kicker": "Recepcja AI",
+  "date": "2026-11-30",
+  "keywords": [
+    "wirtualna recepcjonistka AI",
+    "recepcja AI",
+    "recepcjonistka AI",
+    "voicebot",
+    "agent głosowy AI",
+    "chatbot do rejestracji pacjentów",
+    "AI w klinice medycyny estetycznej"
+  ],
+  "tldr": [
+    "Wirtualna recepcjonistka AI rozmawia z pacjentkami głosem albo na czacie w imieniu kliniki i opiera odpowiedzi na jej cenniku, zabiegach i godzinach pracy.",
+    "Od 2 sierpnia 2026 roku musi najpóźniej przy pierwszym kontakcie poinformować, że rozmowa toczy się z AI, chyba że to oczywiste (art. 50 AI Act).",
+    "Nie powinna udzielać porad medycznych. Sprawy zdrowotne i pilne przekazuje ludziom.",
+    "Lekarze korzystający z agenta głosowego AI Docplannera mieli dwa razy więcej rezerwacji niż ci z tradycyjnym call center (dane Docplannera, 2026).",
+    "Przed wdrożeniem sprawdź ją testem w 7 punktach i tygodniem pracy na prawdziwych zapytaniach."
+  ],
+  "faq": [
+    {
+      "q": "Czy pacjentki nie zniechęci rozmowa z AI?",
+      "a": "To zależy od tego, jak wygląda rozmowa. Co czwarty pacjent miał już styczność z AI w kontaktach z opieką medyczną, a największą obawą jest prywatność (ankieta ZnanyLekarz, 2024). Dlatego asystentka powinna od razu mówić, że jest AI, odpowiadać krótko i konkretnie oraz przekazywać ludziom sprawy, których nie powinna załatwiać. Najpewniej sprawdzisz to tygodniowym testem na swoich pacjentkach."
+    },
+    {
+      "q": "Czy wirtualna recepcjonistka mówi po polsku?",
+      "a": "Tak. Dzisiejsze modele językowe i syntezatory mowy prowadzą rozmowę po polsku zwykłymi zdaniami. Najprościej przekonać się na własne uszy: porozmawiaj w przeglądarce z pokazową recepcją AI Kliniki Demo."
+    },
+    {
+      "q": "Czy recepcja AI zastąpi recepcjonistkę?",
+      "a": "Nie, odciąża ją. Recepcja AI odpowiada wtedy, gdy nikt w klinice nie może odebrać: wieczorem, w weekend i przy zajętej linii. Prośby o wizytę trafiają do recepcji, która potwierdza termin z pacjentką."
+    },
+    {
+      "q": "Czym różni się voicebot od chatbota?",
+      "a": "Voicebot rozmawia głosem, przez telefon albo w przeglądarce. Chatbot odpowiada na piśmie: na czacie na stronie, w komunikatorach i w mailach. Recepcja AI łączy oba kanały i korzysta z tej samej wiedzy o klinice."
+    }
+  ],
+  "sources": [
+    {
+      "text": "AI Act Service Desk (Komisja Europejska), Artykuł 50: Obowiązki w zakresie przejrzystości dla dostawców i podmiotów stosujących niektóre systemy AI",
+      "url": "https://ai-act-service-desk.ec.europa.eu/pl/ai-act/article-50",
+      "link_text": "ai-act-service-desk.ec.europa.eu"
+    },
+    {
+      "text": "Ministerstwo Cyfryzacji, AI Act: co się zmieniło 2 sierpnia 2026 roku?",
+      "url": "https://www.gov.pl/web/cyfryzacja/ai-act--co-sie-zmienilo-2-sierpnia-2026-roku"
+    },
+    {
+      "text": "Ustawa z 15 kwietnia 2011 r. o działalności leczniczej, art. 14 (LexLege, stan prawny na 30.11.2026)",
+      "url": "https://lexlege.pl/ustawa-o-dzialalnosci-leczniczej/art-14/"
+    },
+    {
+      "text": "Naczelna Izba Lekarska, Słowniczek pojęć RODO",
+      "url": "https://nil.org.pl/uploaded_files/art_1588239343_slowniczek-pojec-rodo.pdf",
+      "link_text": "nil.org.pl"
+    },
+    {
+      "text": "Rozporządzenie (UE) 2016/679 (RODO), art. 28: podmiot przetwarzający",
+      "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32016R0679",
+      "link_text": "eur-lex.europa.eu"
+    },
+    {
+      "text": "ZnanyLekarz, Raport: Nastawienie pacjentów wobec AI, 13.09.2024 (ankieta online, 520 pacjentów, lipiec–sierpień 2024)",
+      "url": "https://biuroprasowe.znanylekarz.pl/350654-raport-nastawienie-pacjentow-wobec-ai"
+    },
+    {
+      "text": "itbrief.co.uk, Docplanner rolls out AI voice booking agent with Twilio, 25.03.2026",
+      "url": "https://itbrief.co.uk/story/docplanner-rolls-out-ai-voice-booking-agent-with-twilio"
+    },
+    {
+      "text": "Booksy, Rezerwacje online (dane na podstawie badań własnych Booksy)",
+      "url": "https://biz.booksy.com/pl-pl/funkcje/rezerwacje-online"
+    },
+    {
+      "text": "American Dental Association, Inquiries from Prospective Patients",
+      "url": "https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients",
+      "link_text": "ada.org"
+    }
+  ],
+  "related": [
+    "jak-pozyskac-nowych-pacjentow",
+    "pacjent-nie-przychodzi-na-wizyte",
+    "sms-przypominajacy-o-wizycie"
+  ],
+  "og_sub": "Jak działa, co potrafi i jak ją sprawdzić przed wdrożeniem"
+}
