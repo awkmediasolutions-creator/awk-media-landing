@@ -395,7 +395,7 @@
 
   <footer>
     <p>Klinika Demo jest zmyślona i&nbsp;służy tylko do pokazu, a&nbsp;jej cennik jest przykładowy. Dla prawdziwej kliniki przygotowujemy recepcję AI z&nbsp;jej nazwą, cennikiem i&nbsp;godzinami pracy.</p>
-    <p>Nagranie, transkrypcję i&nbsp;podsumowanie rozmowy usuwamy po 7&nbsp;dniach. Strona nie używa plików cookie ani narzędzi analitycznych.</p>
+    <p>Nagranie, transkrypcję i&nbsp;podsumowanie rozmowy usuwamy po 7&nbsp;dniach. Strona nie używa plików cookie. Liczymy tylko wejścia: skąd ktoś przyszedł, jak długo był na stronie i&nbsp;czy z&nbsp;niej skorzystał, bez zapisywania, kto to był.</p>
     <p>AWK Media Solutions · awkmedia.com</p>
   </footer>
 </div>
@@ -407,12 +407,55 @@ const CONFIG = {
   callUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-rozmowa',
   leadUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-zgloszenie',
   chatUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-czat',
+  visitUrl: 'https://n8n.awkmedia.com/webhook/klinika-demo-wejscie',
   sdkUrl: 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm',
 };
 const SOURCE = (() => {
   const raw = (new URLSearchParams(location.search).get('z') || '').toLowerCase();
   return /^[a-z0-9_-]{1,24}$/.test(raw) ? raw : 'strona';
 })();
+
+// ── Licznik wejść ────────────────────────────────────────────────────────────
+// Skąd ktoś przyszedł (?z=), ile sekund strona była widoczna, telefon czy komputer i co zrobił. Bez cookies:
+// ID losowane przy każdym otwarciu strony, nigdzie niezapisywane. Wejścia krótsze niż 2 s się nie liczą.
+const VISIT = {
+  id: Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 16),
+  t0: Date.now(), visibleMs: 0, shownAt: document.visibilityState === 'visible' ? performance.now() : null,
+  sent: false, timer: null, actions: new Set(),
+  device: window.matchMedia && window.matchMedia('(pointer: coarse)').matches ? 'telefon' : 'komputer',
+};
+function visitSeconds() {
+  return Math.round((VISIT.visibleMs + (VISIT.shownAt == null ? 0 : performance.now() - VISIT.shownAt)) / 1000);
+}
+function sendVisit() {
+  if (!navigator.sendBeacon) return;
+  const body = new URLSearchParams({ id: VISIT.id, zrodlo: SOURCE, t0: String(VISIT.t0), s: String(visitSeconds()),
+    u: VISIT.device, akcje: [...VISIT.actions].join(',') });
+  try { VISIT.sent = navigator.sendBeacon(CONFIG.visitUrl, body) || VISIT.sent; } catch (e) { /* licznik nie może zepsuć strony */ }
+}
+function armVisit() {
+  if (VISIT.sent || VISIT.timer) return;
+  VISIT.timer = setTimeout(() => { VISIT.timer = null; if (document.visibilityState === 'visible') sendVisit(); }, 2000);
+}
+function markAction(name) {
+  if (VISIT.actions.has(name)) return;
+  VISIT.actions.add(name);
+  sendVisit();
+}
+function leaveVisit() {
+  // pagehide i visibilitychange przychodzą przy wyjściu razem: wysyłamy tylko raz, gdy przybyło widocznego czasu
+  if (VISIT.shownAt == null) return;
+  VISIT.visibleMs += performance.now() - VISIT.shownAt;
+  VISIT.shownAt = null;
+  if (VISIT.timer) { clearTimeout(VISIT.timer); VISIT.timer = null; }
+  if (VISIT.sent || visitSeconds() >= 2) sendVisit();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') leaveVisit();
+  else if (VISIT.shownAt == null) { VISIT.shownAt = performance.now(); armVisit(); }
+});
+window.addEventListener('pagehide', leaveVisit);
+if (VISIT.shownAt != null) armVisit();
 const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const DAYS = ['ndz', 'pon', 'wt', 'śr', 'czw', 'pt', 'sob'];
@@ -637,6 +680,7 @@ async function proxyFetch(url, init) {
   // Token rozmowy wydaje n8n (klucz Retella zostaje na serwerze). Strona wysyła tylko źródło wejścia.
   if (String(url).endsWith('/v3/create-web-call')) {
     let r;
+    markAction('rozmowa');
     try {
       r = await fetch(CONFIG.tokenUrl, { method: 'POST', body: new URLSearchParams({ zrodlo: SOURCE }) });
     } catch (e) { voiceDown = true; throw e; }
@@ -724,6 +768,7 @@ $('chat-form').addEventListener('submit', async (event) => {
   $('chat-send').disabled = true;
   input.value = '';
   chatHistory.push({ role: 'user', content: text.slice(0, 500) });
+  markAction('czat');
   renderChat(true);
   let reply = '';
   try {
@@ -759,6 +804,7 @@ $('lead-form').addEventListener('submit', async (event) => {
     return;
   }
   $('btn-send').disabled = true;
+  markAction('formularz');
   status.className = 'status';
   status.textContent = 'Wysyłam…';
   try {
