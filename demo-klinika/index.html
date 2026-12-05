@@ -619,6 +619,13 @@ let timer = null;
 let errored = false;
 let rateLimited = false;
 let voiceDown = false;
+// Gdy rozmowa nie startuje (np. przeglądarka czeka na zgodę na mikrofon) albo kończy się po ciszy, podpowiadamy
+// mikrofon i otwieramy czat, żeby nikt nie zostawał z niedziałającym przyciskiem.
+const CONNECT_HINT_MS = 15000;  // zwykłe połączenie trwa 5–8 s, więc po 15 s coś blokuje start
+const SILENT_CALL_S = 45;       // krótsza rozmowa zakończona nie przez rozmówcę = Retell rozłączył po ciszy (asystentka nie ma end_call)
+let connectHint = null;
+let liveAt = 0;
+let userEnded = false;
 orbEl.addEventListener('click', () => { if (!btnCall.disabled) btnCall.click(); });
 
 function setStatus(text, isError) {
@@ -628,6 +635,7 @@ function setStatus(text, isError) {
 
 function setState(state, err) {
   clearInterval(timer);
+  clearTimeout(connectHint);
   orbEl.dataset.state = state;
   $('live').style.display = state === 'live' ? 'flex' : 'none';
   btnEnd.style.display = state === 'live' ? 'block' : 'none';
@@ -637,6 +645,13 @@ function setState(state, err) {
     errored = false;
     rateLimited = false;
     voiceDown = false;
+    userEnded = false;
+    liveAt = 0;
+    connectHint = setTimeout(() => {
+      if (orbEl.dataset.state !== 'connecting') return;
+      setStatus('Przeglądarka pyta o dostęp do mikrofonu: wybierz „Zezwól”. Nie widzisz pytania albo nie masz mikrofonu? Napisz do recepcji na czacie poniżej.');
+      openChat(false, false);
+    }, CONNECT_HINT_MS);
     btnCall.disabled = true;
     $('btn-label').textContent = 'Łączę z recepcją…';
     $('ready').style.display = 'none';
@@ -646,6 +661,7 @@ function setState(state, err) {
   } else if (state === 'live') {
     btnCall.disabled = true;
     $('btn-label').textContent = 'Rozmowa trwa';
+    if (!liveAt) liveAt = Date.now();
     const startedAt = Date.now();
     const tick = () => {
       const s = Math.floor((Date.now() - startedAt) / 1000);
@@ -657,8 +673,17 @@ function setState(state, err) {
   } else if (state === 'ended') {
     btnCall.disabled = false;
     $('btn-label').textContent = 'Zadzwoń jeszcze raz';
-    if (!errored) setStatus('Rozmowa zakończona. Podsumowanie pojawi się niżej, na ekranie recepcji, zwykle w ciągu minuty.');
-    if (currentCallId) waitForCall(currentCallId);
+    const liveSeconds = liveAt ? (Date.now() - liveAt) / 1000 : 0;
+    if (errored) {
+      // komunikat błędu już stoi
+    } else if (!liveAt) {
+      setStatus('Nie udało się połączyć z recepcją. Napisz do niej na czacie poniżej albo zadzwoń jeszcze raz.', true);
+      openChat(true);
+    } else if (!userEnded && liveSeconds < SILENT_CALL_S) {
+      setStatus('Rozmowa zakończyła się, bo przez kilka sekund było cicho. Jeśli asystentka Cię nie słyszała, sprawdź mikrofon i zadzwoń jeszcze raz albo napisz do recepcji na czacie poniżej.', true);
+      openChat(true);
+    } else setStatus('Rozmowa zakończona. Podsumowanie pojawi się niżej, na ekranie recepcji, zwykle w ciągu minuty.');
+    if (currentCallId && liveAt) waitForCall(currentCallId);
   } else if (state === 'error') {
     errored = true;
     btnCall.disabled = false;
@@ -671,8 +696,12 @@ function setState(state, err) {
         : 'Rozmowa głosowa jest chwilowo niedostępna. Możesz napisać do recepcji na czacie poniżej.', true);
       openChat(true);
     } else if (msg.includes('notallowed') || msg.includes('permission') || msg.includes('microphone') || msg.includes('mikrofon')) {
-      setStatus('Przeglądarka nie dała dostępu do mikrofonu. Kliknij ikonę kłódki obok adresu strony, zezwól na mikrofon i spróbuj jeszcze raz albo napisz na czacie poniżej.', true);
-    } else setStatus('Nie udało się połączyć. Spróbuj proszę za chwilę, napisz na czacie poniżej albo zostaw kontakt w formularzu niżej.', true);
+      setStatus('Przeglądarka nie dała dostępu do mikrofonu. Napisz do recepcji na czacie poniżej albo zezwól na mikrofon (ikona kłódki obok adresu strony) i zadzwoń jeszcze raz.', true);
+      openChat(true);
+    } else {
+      setStatus('Nie udało się połączyć. Napisz do recepcji na czacie poniżej albo spróbuj jeszcze raz za chwilę.', true);
+      openChat(true);
+    }
   }
 }
 
@@ -729,7 +758,7 @@ btnCall.addEventListener('click', async () => {
     if (!errored) setState('error', e);
   }
 });
-btnEnd.addEventListener('click', () => { if (session) session.end(); });
+btnEnd.addEventListener('click', () => { userEnded = true; if (session) session.end(); });
 
 // ── Czat tekstowy ────────────────────────────────────────────────────────────
 // Strona trzyma całą rozmowę i wysyła ją za każdym razem; n8n odpowiada jedną wiadomością (Groq).
@@ -745,11 +774,12 @@ function renderChat(typing) {
   $('chat-log').scrollTop = $('chat-log').scrollHeight;
 }
 
-function openChat(scroll) {
+function openChat(scroll, focus = true) {
+  // focus = false, gdy rozmowa może jeszcze ruszyć: na telefonie fokus wysunąłby klawiaturę nad okienko o mikrofon
   const box = $('chat');
   if (box.hidden) { box.hidden = false; $('chat-open').style.display = 'none'; renderChat(false); }
   if (scroll) box.scrollIntoView({ behavior: REDUCE_MOTION ? 'auto' : 'smooth', block: 'nearest' });
-  setTimeout(() => $('chat-input').focus({ preventScroll: true }), 300);
+  if (focus) setTimeout(() => $('chat-input').focus({ preventScroll: true }), 300);
 }
 
 $('chat-open').addEventListener('click', () => openChat(true));
