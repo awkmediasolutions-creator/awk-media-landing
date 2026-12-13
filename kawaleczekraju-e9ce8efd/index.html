@@ -513,7 +513,7 @@ function callItem(c, own) {
   // Zamówienie vouchera i odwołanie to nie wizyta: inna etykieta i bez „pierwsza / kolejna wizyta”
   const kind = /voucher|(^|\s)bon(\s|$)/i.test(c.powod || '') ? 'voucher' : (/odwoł|przełoż|zmiana terminu/i.test(c.powod || '') ? 'zmiana' : 'wizyta');
   const first = kind !== 'wizyta' ? '' : (c.pierwsza === true ? 'pierwsza wizyta' : (c.pierwsza === false ? 'kolejna wizyta' : ''));
-  const when = c.termin && { voucher: `na kiedy: ${c.termin}`, zmiana: `nowy termin: ${c.termin.replace(/^bez nowego terminu$/i, 'nie')}`, wizyta: `termin ${c.termin}` }[kind];
+  const when = c.termin && { voucher: `gotowy ${c.termin}`, zmiana: `nowy termin: ${c.termin.replace(/^bez nowego terminu$/i, 'nie')}`, wizyta: `termin ${c.termin}` }[kind];
   const booking = when || first
     ? el('div', { class: 'booking' }, el('b', {}, { voucher: 'Zamówienie vouchera: ', zmiana: 'Zmiana wizyty: ', wizyta: 'Prośba o termin: ' }[kind]),
       [when, first, c.uwagi].filter(Boolean).join(' · '))
