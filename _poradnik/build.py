@@ -6,11 +6,13 @@ Sources (Jekyll ignores folders starting with "_", so nothing here is published)
   artykuly/<slug>.html   article body (sections with <h2 id="...">)
   poradnik.css           styles shared by all poradnik pages
 
-Output: poradnik/index.html, poradnik/<slug>/index.html, sitemap.xml
+Output: poradnik/index.html, poradnik/<slug>/index.html, sitemap.xml (written by _strona/build.py, which owns the
+sitemap of the whole site: home page, industry pages and these guides)
 
 Usage: python _poradnik/build.py   (run from the repository root)
 """
 import html
+import importlib.util
 import json
 import math
 import re
@@ -331,11 +333,12 @@ def build_hub(cfg: dict, metas: list, css: str) -> str:
     return page(head, cfg["hub_title"], main, css)
 
 
-def build_sitemap(metas: list, cfg: dict) -> str:
-    urls = [(f"{SITE}/", cfg["home_lastmod"]), (f"{SITE}/poradnik/", max(m.get("modified", m["date"]) for m in metas))]
-    urls += [(f"{SITE}/poradnik/{m['slug']}/", m.get("modified", m["date"])) for m in metas]
-    rows = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+def write_site_sitemap() -> None:
+    """One sitemap for the whole site: _strona/build.py owns it (home page, industry pages and these guides)."""
+    spec = importlib.util.spec_from_file_location("strona_build", ROOT / "_strona" / "build.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.write_sitemap()
 
 
 def main():
@@ -351,8 +354,7 @@ def main():
         print("wrote", out.relative_to(ROOT))
     (ROOT / "poradnik" / "index.html").write_text(build_hub(cfg, metas, css), encoding="utf-8", newline="\n")
     print("wrote poradnik/index.html")
-    (ROOT / "sitemap.xml").write_text(build_sitemap(metas, cfg), encoding="utf-8", newline="\n")
-    print("wrote sitemap.xml")
+    write_site_sitemap()
 
 
 if __name__ == "__main__":
