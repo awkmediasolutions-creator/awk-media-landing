@@ -119,6 +119,12 @@ p,ul,ol{margin:0}
 .plist p{padding:14px 0;border-bottom:1px solid var(--line)}
 .plist .ph{padding-top:0;padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:700}
 .faq h3{font-size:clamp(20px,1.7vw,22px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:36px 32px;margin-top:40px}
+.gcard{border-top:2px solid var(--ink);padding-top:18px}
+.gcard h3{margin-top:6px}
+.gcard h3 a{text-decoration:none}
+.gcard h3 a:hover{color:inherit;text-decoration:underline}
+.gcard>p:last-child{margin-top:10px;color:var(--text)}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 @media (max-width:920px){.contact{grid-template-columns:minmax(0,1fr)}}
 .direct{display:flex;flex-direction:column;gap:10px;margin-top:28px;font-size:17px}
@@ -141,7 +147,8 @@ input:disabled{background:#F1F3F5}
 .done{display:none;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:4px;background:#F6F7F8}
 .done p{margin-bottom:12px}
 .foot{background:var(--ink);color:var(--d-muted);font-size:14px;border-top:1px solid var(--d-line)}
-.foot-in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px 48px;padding-top:44px;padding-bottom:28px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px 40px;padding-top:44px;padding-bottom:28px}
+@media (max-width:1100px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.foot-in{grid-template-columns:minmax(0,1fr)}}
 .foot .logo{color:#fff;font-size:22px}
 .foot p+p{margin-top:10px}
@@ -189,12 +196,15 @@ input:disabled{background:#F1F3F5}
       <ul><li><a href="/reklama-dla-studia-detailingowego/">Reklama dla studia detailingowego</a></li><li><a href="/reklama-mebli-na-wymiar/">Reklama mebli na wymiar</a></li><li><a href="/reklama-firmy-remontowej/">Reklama firmy remontowej</a></li></ul>
     </div>
     <div>
+      <p class="fh"><a href="/poradnik/">Poradnik</a></p>
+      <ul><li><a href="/poradnik/ile-kosztuje-reklama-na-facebooku/">Ile kosztuje reklama na Facebooku</a></li><li><a href="/poradnik/jak-zrobic-reklame-na-facebooku/">Jak zrobić reklamę na Facebooku</a></li><li><a href="/poradnik/formularz-kontaktowy-na-facebooku/">Formularz kontaktowy na Facebooku</a></li><li><a href="/poradnik/dlaczego-reklama-na-facebooku-nie-dziala/">Dlaczego reklama na Facebooku nie działa</a></li><li><a href="/poradnik/biblioteka-reklam-facebook/">Biblioteka reklam Facebooka</a></li><li><a href="/poradnik/jak-wybrac-agencje-do-reklam-na-facebooku/">Jak wybrać agencję do reklam na Facebooku</a></li></ul>
+    </div>
+    <div>
       <p class="fh">Kontakt</p>
       <ul>
         <li><a href="tel:+48736840712">+48&nbsp;736&nbsp;840&nbsp;712</a></li>
         <li><a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a></li>
         <li><a href="https://calendly.com/awk-mediasolutions/pierwszy-telefon" target="_blank" rel="noopener">Umów rozmowę</a></li>
-        <li><a href="/poradnik/">Poradniki dla gabinetów</a></li>
       </ul>
     </div>
   </div>

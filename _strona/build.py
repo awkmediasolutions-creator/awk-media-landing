@@ -6,7 +6,9 @@ Preview:  python _strona/build.py --preview <dir>  -> same pages with links endi
           for previews that do not serve directory indexes (the live site keeps clean URLs)
 
 Output: index.html, reklama-dla-studia-detailingowego/index.html, reklama-mebli-na-wymiar/index.html,
-        reklama-firmy-remontowej/index.html, 404.html, sitemap.xml (the sitemap also lists /poradnik/)
+        reklama-firmy-remontowej/index.html, 404.html, sitemap.xml, and the guide written by _strona/guide.py:
+        poradnik/index.html and poradnik/<slug>/index.html (sources in _strona/poradnik/*.md). The sitemap also
+        lists the older clinic guides built by _poradnik/build.py.
 
 Copy rules (Antek, 20.12.2026):
 - no numbers on the pages except percentages, the cost of one lead (zł) and the phone number;
@@ -64,9 +66,15 @@ def nb(s: str) -> str:
     return "".join(parts)
 
 
-def rich(s: str) -> str:
-    """[[text|url]] -> external link."""
-    return _LINK.sub(lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', s)
+def rich(s: str, base: str = "") -> str:
+    """[[text|url]] -> link. A url starting with "/" is a page of this site: relative to `base`, preview-aware."""
+    def link(m: re.Match) -> str:
+        text, url = m.group(1), m.group(2)
+        if url.startswith("/"):
+            path, _, frag = url.partition("#")
+            return f'<a href="{href(base, path.strip("/"))}{"#" + frag if frag else ""}">{text}</a>'
+        return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+    return _LINK.sub(link, s)
 
 
 def plain(s: str) -> str:
@@ -121,12 +129,27 @@ MODIFIED = {"": "2026-12-20", **{p["slug"]: "2026-12-20" for p in INDUSTRIES}}
 
 
 def href(base: str, slug: str = "") -> str:
-    """Link to a page of this site. base: '' (root page), '../' (industry page) or '/' (404)."""
+    """Link to a page of this site. base: '' (root page), '../' (industry page, guide hub), '../../' (guide) or '/' (404)."""
     if PREVIEW:
         return f"{base}{slug + '/' if slug else ''}index.html"
     if not slug:
         return base or "./"
     return f"{base}{slug}/"
+
+
+GUIDE_COST = "/poradnik/ile-kosztuje-reklama-na-facebooku/"
+GUIDE_ADLIB = "/poradnik/biblioteka-reklam-facebook/"
+
+
+def guide():
+    """_strona/guide.py (the /poradnik/ pages). It imports this module as `build`, so it must get this very module
+    (with its PREVIEW flag), also when this file runs as __main__ or is loaded by _poradnik/build.py."""
+    sys.modules.setdefault("build", sys.modules[__name__])
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import guide as module
+    return module
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -241,6 +264,12 @@ p,ul,ol{{margin:0}}
 .plist p{{padding:14px 0;border-bottom:1px solid var(--line)}}
 .plist .ph{{padding-top:0;padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:700}}
 .faq h3{{font-size:clamp(20px,1.7vw,22px)}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:36px 32px;margin-top:40px}}
+.gcard{{border-top:2px solid var(--ink);padding-top:18px}}
+.gcard h3{{margin-top:6px}}
+.gcard h3 a{{text-decoration:none}}
+.gcard h3 a:hover{{color:inherit;text-decoration:underline}}
+.gcard>p:last-child{{margin-top:10px;color:var(--text)}}
 .contact{{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}}
 @media (max-width:920px){{.contact{{grid-template-columns:minmax(0,1fr)}}}}
 .direct{{display:flex;flex-direction:column;gap:10px;margin-top:28px;font-size:17px}}
@@ -263,7 +292,8 @@ input:disabled{{background:#F1F3F5}}
 .done{{display:none;margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:4px;background:#F6F7F8}}
 .done p{{margin-bottom:12px}}
 .foot{{background:var(--ink);color:var(--d-muted);font-size:14px;border-top:1px solid var(--d-line)}}
-.foot-in{{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px 48px;padding-top:44px;padding-bottom:28px}}
+.foot-in{{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px 40px;padding-top:44px;padding-bottom:28px}}
+@media (max-width:1100px){{.foot-in{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:820px){{.foot-in{{grid-template-columns:minmax(0,1fr)}}}}
 .foot .logo{{color:#fff;font-size:22px}}
 .foot p+p{{margin-top:10px}}
@@ -351,7 +381,8 @@ TROJMIASTO = {
 WARSZAWA = {"who": "Firma remontowa, Warszawa", "num": "29 zł", "label": "średni koszt zgłoszenia", "mark": True}
 
 
-def form_card(questions: list[tuple], note: str) -> str:
+def form_card(questions: list[tuple], note: str,
+              cap: tuple[str, str] = ("Przykładowy formularz w reklamie", "pytania ustalamy z Tobą")) -> str:
     qs = []
     for q in questions:
         if q[1] == "fill":
@@ -361,7 +392,7 @@ def form_card(questions: list[tuple], note: str) -> str:
             chips = "".join(f'<span{on if i == q[3] else ""}>{nb(c)}</span>' for i, c in enumerate(q[2]))
             qs.append(f'<div class="q"><p>{nb(q[0])}</p><p class="chips">{chips}</p></div>')
     return f"""<figure class="card mock">
-    <figcaption class="card-cap"><span>Przykładowy formularz w reklamie</span><span>pytania ustalamy z Tobą</span></figcaption>
+    <figcaption class="card-cap"><span>{nb(cap[0])}</span><span>{nb(cap[1])}</span></figcaption>
     {''.join(qs)}
     <p class="mock-note">{nb(note)}</p>
   </figure>"""
@@ -421,9 +452,9 @@ def steps_section() -> str:
     <ol class="steps">{lis}</ol>""")
 
 
-def faq_section(h2: str, faq: list[tuple[str, str]]) -> str:
+def faq_section(h2: str, faq: list[tuple[str, str]], base: str = "") -> str:
     rows = "".join(
-        f'<article class="item faq"><h3>{nb(q)}</h3><p>{nb(rich(a))}</p></article>' for q, a in faq
+        f'<article class="item faq"><h3>{nb(q)}</h3><p>{nb(rich(a, base))}</p></article>' for q, a in faq
     )
     return section("pytania", f"""    <h2>{nb(h2)}</h2>
     <div class="cols">{rows}</div>""")
@@ -472,7 +503,8 @@ def contact_section(source: str, placeholder: str) -> str:
 
 def footer(base: str) -> str:
     inds = "".join(f'<li><a href="{href(base, p["slug"])}">{nb(p["card_link"])}</a></li>' for p in INDUSTRIES)
-    poradnik = f"{SITE}/poradnik/" if PREVIEW else f"{base}poradnik/"
+    guides = "".join(f'<li><a href="{href(base, "poradnik/" + g.slug)}">{nb(g.meta["crumb"])}</a></li>'
+                     for g in guide().guides())
     return f"""<footer class="foot">
   <div class="wrap foot-in">
     <div>
@@ -486,12 +518,15 @@ def footer(base: str) -> str:
       <ul>{inds}</ul>
     </div>
     <div>
+      <p class="fh"><a href="{href(base, "poradnik")}">Poradnik</a></p>
+      <ul>{guides}</ul>
+    </div>
+    <div>
       <p class="fh">Kontakt</p>
       <ul>
         <li><a href="tel:{PHONE_TEL}">+48&nbsp;{phone_html()}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="{CALENDLY}" target="_blank" rel="noopener">Umów rozmowę</a></li>
-        <li><a href="{poradnik}">Poradniki dla gabinetów</a></li>
       </ul>
     </div>
   </div>
@@ -606,10 +641,11 @@ def webpage_ld(url: str, title: str, description: str, image: str, modified: str
 # ---------------------------------------------------------------------------------------------------------
 
 def document(*, base: str, path: str, title: str, description: str, og_description: str, og_image: str, og_alt: str,
-             graph: list | None, body: str, robots: str = "index, follow, max-image-preview:large, max-snippet:-1") -> str:
+             graph: list | None, body: str, robots: str = "index, follow, max-image-preview:large, max-snippet:-1",
+             og_type: str = "website", extra_head: str = "", extra_css: str = "") -> str:
     url = f"{SITE}{path}"
     meta_canonical = f'<link rel="canonical" href="{url}">\n' if graph is not None else ""
-    og = "" if graph is None else f"""<meta property="og:type" content="website">
+    og = "" if graph is None else f"""<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="AWK Media">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="{url}">
@@ -623,7 +659,7 @@ def document(*, base: str, path: str, title: str, description: str, og_descripti
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(og_description)}">
 <meta name="twitter:image" content="{SITE}/{og_image}">
-<script type="application/ld+json">
+{extra_head}<script type="application/ld+json">
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </script>
 """
@@ -642,7 +678,7 @@ def document(*, base: str, path: str, title: str, description: str, og_descripti
 <link rel="preload" href="{base}fonts/newsreader-pl.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}fonts/inter-pl.woff2" as="font" type="font/woff2" crossorigin>
 {og}<style>
-{css(base)}
+{css(base)}{extra_css}
 </style>
 </head>
 <body>
@@ -661,7 +697,7 @@ HOME_FAQ = [
     ("Dla jakich firm prowadzicie reklamy?",
      "Dla lokalnych firm usługowych z dużymi zleceniami: studiów detailingu, oklejania aut i folii PPF, stolarzy i firm z meblami na wymiar oraz ekip remontowych i wykończeniowych. Przy takich zleceniach liczy się każdy klient, który zadzwoni, a nie liczba kliknięć."),
     ("Ile kosztuje reklama na Facebooku?",
-     "W naszych kampaniach średni koszt jednego zgłoszenia wynosił od 29 do 48 zł. Budżet na reklamy jest osobno od wynagrodzenia za prowadzenie i w całości trafia do Meta. Jego wysokość ustalamy na rozmowie, zależnie od miasta, branży i tego, ilu klientów możesz przyjąć."),
+     f"W naszych kampaniach średni koszt jednego zgłoszenia wynosił od 29 do 48 zł. Budżet na reklamy jest osobno od wynagrodzenia za prowadzenie i w całości trafia do Meta. Jego wysokość ustalamy na rozmowie, zależnie od miasta, branży i tego, ilu klientów możesz przyjąć. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
     ("Ile kosztuje prowadzenie reklam?",
      "Cenę podaję na rozmowie, kiedy wiem, ile jest warte jedno zlecenie i ilu klientów możesz przyjąć. Wtedy od razu widać, czy reklamy w ogóle mają u Ciebie sens."),
     ("Co muszę robić po swojej stronie?",
@@ -669,7 +705,7 @@ HOME_FAQ = [
     ("Kiedy zobaczę pierwsze zapytania?",
      "Kampania startuje w ciągu dwóch tygodni od podpisania umowy i otrzymania materiałów. Każde zapytanie widzisz na telefonie kilka minut po zgłoszeniu, a po kilku tygodniach wiemy, ile w Twojej branży kosztuje umówiona wizyta."),
     ("Co to jest bezpłatne zestawienie reklam konkurencji?",
-     f"Sprawdzamy w publicznej [[Bibliotece reklam Meta|{AD_LIBRARY}]], ile firm z Twojej branży reklamuje się teraz w Twoim mieście, co pokazują w reklamach i od kiedy je prowadzą. Wysyłamy to mailem, bez zobowiązań."),
+     f"Sprawdzamy w publicznej [[Bibliotece reklam Meta|{AD_LIBRARY}]], ile firm z Twojej branży reklamuje się teraz w Twoim mieście, co pokazują w reklamach i od kiedy je prowadzą. Wysyłamy to mailem, bez zobowiązań. Jak sprawdzić to samodzielnie, opisujemy w poradniku [[Biblioteka reklam Facebooka|{GUIDE_ADLIB}]]."),
 ]
 
 HOME_BENEFITS = [
@@ -756,6 +792,10 @@ def home() -> str:
                       HOME_BENEFITS),
         steps_section(),
         section("obietnice", promises),
+        guide().teaser(base, ["ile-kosztuje-reklama-na-facebooku", "jak-zrobic-reklame-na-facebooku",
+                              "formularz-kontaktowy-na-facebooku"],
+                       "Poradnik o reklamach na Facebooku",
+                       "Zanim zdecydujesz, sprawdź, ile kosztuje reklama, jak ją ustawić i co zrobić, żeby zgłoszenia kończyły się zleceniem."),
         faq_section("Najczęstsze pytania o reklamy na Facebooku", HOME_FAQ),
         contact_section("strona-glowna", "np. Studio Folia, oklejanie aut"),
         "</main>",
@@ -834,7 +874,8 @@ def industry_page(spec: dict, cfg: dict) -> str:
         parts.append(proof_section(base))
     parts += [
         steps_section(),
-        faq_section(cfg["faq_h2"], cfg["faq"]),
+        faq_section(cfg["faq_h2"], cfg["faq"], base),
+        guide().teaser(base, cfg["guides"], "Z poradnika", "Przeczytaj, zanim wydasz pierwsze pieniądze na reklamę."),
         contact_section(spec["source"], cfg["placeholder"]),
         "</main>",
         footer(base),
@@ -869,6 +910,18 @@ def industry_page(spec: dict, cfg: dict) -> str:
 
 
 SENT_NOTE = "Po wysłaniu klient od razu dostaje SMS-a, a Ty <b>powiadomienie z jego numerem</b>."
+DETAILING_FORM = [
+    ("Jakie masz auto?", "fill", "marka i model"),
+    ("Co chcesz zrobić?", "chips", ["folia PPF", "zmiana koloru", "powłoka ceramiczna", "korekta lakieru", "detailing wnętrza"], 0),
+    ("Kiedy chcesz zacząć?", "chips", ["w tym tygodniu", "w tym miesiącu", "w przyszłym miesiącu"], 1),
+    ("Telefon", "fill", "numer do kontaktu"),
+]
+MEBLE_FORM = [
+    ("Co chcesz zabudować?", "chips", ["kuchnia", "szafa lub garderoba", "łazienka", "inna zabudowa"], 1),
+    ("Na kiedy?", "chips", ["jak najszybciej", "w ciągu miesiąca", "za kilka miesięcy"], 1),
+    ("Masz wymiary albo projekt?", "chips", ["mam projekt", "mam wymiary", "potrzebny pomiar"], 2),
+    ("Miasto", "fill", "gdzie ma stanąć zabudowa"),
+]
 
 DETAILING = {
     "title": "Reklama studia detailingowego na Facebooku · AWK Media",
@@ -880,12 +933,7 @@ DETAILING = {
     "kicker": "Detailing · oklejanie aut · folie PPF · powłoki ceramiczne",
     "h1": "Reklama dla studia detailingowego, oklejania aut i folii PPF",
     "lead": "Więcej zapytań o folie, oklejanie i powłoki od kierowców, którzy chcą umówić termin. Reklama pokazuje Twoje realizacje, formularz pyta o auto i usługę, a każde zgłoszenie dostaje odpowiedź w kilka minut.",
-    "figure": form_card([
-        ("Jakie masz auto?", "fill", "marka i model"),
-        ("Co chcesz zrobić?", "chips", ["folia PPF", "zmiana koloru", "powłoka ceramiczna", "korekta lakieru", "detailing wnętrza"], 0),
-        ("Kiedy chcesz zacząć?", "chips", ["w tym tygodniu", "w tym miesiącu", "w przyszłym miesiącu"], 1),
-        ("Telefon", "fill", "numer do kontaktu"),
-    ], SENT_NOTE),
+    "figure": form_card(DETAILING_FORM, SENT_NOTE),
     "benefits_h2": "Co zyskuje Twoje studio",
     "benefits_intro": "Mniej telefonów z pytaniem „ile za całość?”, więcej rozmów o konkretnym aucie i terminie.",
     "benefits": [
@@ -920,9 +968,10 @@ DETAILING = {
         ("Czy pokazywać ceny w reklamie studia detailingowego?",
          "Warto to sprawdzić. W naszej kampanii dla firmy remontowej reklama z cennikiem dała 60% wszystkich zgłoszeń, po 24,64 zł za zgłoszenie. W studiu wystarczą ceny orientacyjne najczęstszych usług."),
         ("Ile kosztuje reklama studia detailingowego?",
-         "Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ile aut możesz przyjąć. W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Cenę prowadzenia podaję na rozmowie."),
+         f"Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ile aut możesz przyjąć. W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Cenę prowadzenia podaję na rozmowie. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
     ],
     "placeholder": "np. Studio Folia, oklejanie aut",
+    "guides": ["ile-kosztuje-reklama-na-facebooku", "formularz-kontaktowy-na-facebooku", "biblioteka-reklam-facebook"],
     "service_description": ("Reklamy na Facebooku i Instagramie dla studiów detailingu, oklejania aut, folii PPF i powłok "
                             "ceramicznych: reklamy z realizacjami, formularz z pytaniami o auto, usługę i termin, odpowiedź do "
                             "klienta w kilka minut i raport z kosztem klienta w każdy poniedziałek."),
@@ -939,12 +988,7 @@ MEBLE = {
     "kicker": "Kuchnie · szafy i garderoby · zabudowy na wymiar",
     "h1": "Reklama mebli na wymiar i dla stolarzy",
     "lead": "Więcej zapytań o kuchnie, szafy i zabudowy od klientów, którzy wiedzą, co chcą zabudować i na kiedy. Reklama pokazuje Twoje realizacje, a każde zgłoszenie dostaje odpowiedź w kilka minut.",
-    "figure": form_card([
-        ("Co chcesz zabudować?", "chips", ["kuchnia", "szafa lub garderoba", "łazienka", "inna zabudowa"], 1),
-        ("Na kiedy?", "chips", ["jak najszybciej", "w ciągu miesiąca", "za kilka miesięcy"], 1),
-        ("Masz wymiary albo projekt?", "chips", ["mam projekt", "mam wymiary", "potrzebny pomiar"], 2),
-        ("Miasto", "fill", "gdzie ma stanąć zabudowa"),
-    ], SENT_NOTE),
+    "figure": form_card(MEBLE_FORM, SENT_NOTE),
     "benefits_h2": "Co zyskuje Twoja stolarnia",
     "benefits_intro": "Mniej zapytań „ile kosztuje kuchnia?”, więcej rozmów o konkretnej zabudowie i terminie pomiaru.",
     "benefits": [
@@ -977,11 +1021,12 @@ MEBLE = {
         ("Jak reklamować meble na wymiar?",
          "Pokazuj realizacje z bliska, mów, dla kogo jest Twoja oferta, i pytaj w formularzu o rodzaj zabudowy, termin i miasto. Takie pytania odsiewają osoby, które tylko oglądają, a Ty dzwonisz do ludzi z konkretnym projektem."),
         ("Ile kosztuje reklama stolarza na Facebooku?",
-         "Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ile zleceń możesz przyjąć. W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Cenę prowadzenia podaję na rozmowie."),
+         f"Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ile zleceń możesz przyjąć. W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Cenę prowadzenia podaję na rozmowie. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
         ("Jakie materiały są potrzebne do reklamy?",
          "Zdjęcia Twoich realizacji, najlepiej z bliska i w dobrym świetle, oraz krótkie wideo z montażu albo odbioru. Scenariusz wideo dajemy my, nagrasz je telefonem."),
     ],
     "placeholder": "np. Stolarnia Dąb, meble na wymiar",
+    "guides": ["ile-kosztuje-reklama-na-facebooku", "formularz-kontaktowy-na-facebooku", "jak-zrobic-reklame-na-facebooku"],
     "service_description": ("Reklamy na Facebooku i Instagramie dla stolarzy i firm z meblami na wymiar: reklamy z realizacjami, "
                             "formularz z pytaniami o rodzaj zabudowy, termin i wymiary, odpowiedź do klienta w kilka minut i "
                             "raport z kosztem klienta w każdy poniedziałek."),
@@ -1035,7 +1080,7 @@ REMONTY = {
     "faq_h2": "Pytania o reklamę firmy remontowej",
     "faq": [
         ("Ile kosztuje reklama firmy remontowej na Facebooku?",
-         "W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ilu klientów możesz przyjąć. Cenę prowadzenia też podaję na rozmowie."),
+         f"W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ilu klientów możesz przyjąć. Cenę prowadzenia też podaję na rozmowie. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
         ("Jak znaleźć klientów na remonty?",
          "Reklama na Facebooku i Instagramie dociera do ludzi z Twojej okolicy, zanim zaczną szukać wykonawcy w Google. Ważne, żeby formularz pytał o zakres, termin i budżet, a każde zgłoszenie dostawało odpowiedź w kilka minut. Wtedy dzwonisz do ludzi, którzy chcą zacząć."),
         ("Czy prowadzicie reklamy dla firm budowlanych?",
@@ -1044,6 +1089,8 @@ REMONTY = {
          "Zdjęcia realizacji, najlepiej przed remontem i po nim, oraz krótkie wideo z budowy nagrane telefonem. Scenariusz wideo dajemy my."),
     ],
     "placeholder": "np. Remonty Kowalski, wykończenia",
+    "guides": ["ile-kosztuje-reklama-na-facebooku", "dlaczego-reklama-na-facebooku-nie-dziala",
+               "jak-wybrac-agencje-do-reklam-na-facebooku"],
     "service_description": ("Reklamy na Facebooku i Instagramie dla firm remontowych, wykończeniowych i budowlanych: reklamy z "
                             "realizacjami, formularz z pytaniami o zakres, termin i budżet, odpowiedź do klienta w kilka minut "
                             "i raport z kosztem zapytania, oględzin i zlecenia w każdy poniedziałek."),
@@ -1083,9 +1130,11 @@ def not_found() -> str:
 def sitemap() -> str:
     cfg = json.loads((ROOT / "_poradnik" / "articles.json").read_text(encoding="utf-8"))
     metas = [json.loads((ROOT / "_poradnik" / "artykuly" / f"{s}.json").read_text(encoding="utf-8")) for s in cfg["order"]]
+    guides = guide().guides()
     urls = [(f"{SITE}/", MODIFIED[""])]
     urls += [(f"{SITE}/{p['slug']}/", MODIFIED[p["slug"]]) for p in INDUSTRIES]
-    urls.append((f"{SITE}/poradnik/", max(m.get("modified", m["date"]) for m in metas)))
+    urls.append((f"{SITE}/poradnik/", max([m.get("modified", m["date"]) for m in metas] + [g.meta["modified"] for g in guides])))
+    urls += [(g.url, g.meta["modified"]) for g in guides]
     urls += [(f"{SITE}/poradnik/{m['slug']}/", m.get("modified", m["date"])) for m in metas]
     rows = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
@@ -1113,6 +1162,10 @@ def main() -> None:
     for spec in INDUSTRIES:
         write(out, f"{spec['slug']}/index.html", industry_page(spec, INDUSTRY_CFG[spec["slug"]]))
     write(out, "404.html", not_found())
+    g = guide()
+    write(out, "poradnik/index.html", g.hub_page())
+    for item in g.guides():
+        write(out, f"poradnik/{item.slug}/index.html", g.article_page(item))
     write_sitemap(out)
 
 
