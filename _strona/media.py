@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Icons, logo and Open Graph images for awkmedia.com in the "Raport" look.
 
-Run from PowerShell (Edge does not start from Git Bash):  python _strona/media.py
+Run from PowerShell (Edge does not start from Git Bash):  python _strona/media.py [guides]
 Writes: favicon.svg, favicon-96.png, favicon.ico, apple-touch-icon.png, logo.png,
-        og-strona.jpg, og-detailing.jpg, og-meble.jpg, og-remonty.jpg
+        og-strona.jpg, og-detailing.jpg, og-meble.jpg, og-remonty.jpg,
+        poradnik/og.jpg and poradnik/<slug>/og.jpg (texts from _strona/poradnik/*.md).
+        With "guides" only the images of /poradnik/ are drawn.
 Needs: fontTools, Pillow, Playwright for Python with Microsoft Edge.
 """
 from __future__ import annotations
 
 import base64
+import html
 import io
+import re
+import sys
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -91,6 +96,10 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:62px;line-heig
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips span{border:1.5px solid #101418;border-radius:999px;padding:4px 14px;font-size:18px}
 .chips span.on{background:#101418;color:#fff}
+.sub:empty{display:none}
+.pt{position:relative;font-size:22px;line-height:1.35;padding:15px 0 15px 30px;border-bottom:1px solid #D5D9DE}
+.pt:last-child{border-bottom:0;padding-bottom:2px}
+.pt::before{content:"";position:absolute;left:2px;top:25px;width:11px;height:11px;background:#FFD84A;box-shadow:0 0 0 1.5px #101418}
 """
 
 
@@ -133,6 +142,29 @@ OG = {
 }
 
 
+def text(s: str) -> str:
+    """Escaped text with one-letter words glued to the next word and amounts glued to their unit."""
+    s = re.sub(r"(?<![\w-])([AaIiOoUuWwZz]) ", r"\1&nbsp;", html.escape(s, quote=False))
+    return re.sub(r"(\d) (zł|%)", r"\1&nbsp;\2", s)
+
+
+def points_card(points: list[str]) -> str:
+    return '<div class="card"><p class="cap">W skrócie</p>' + "".join(f'<p class="pt">{text(p)}</p>' for p in points) + "</div>"
+
+
+def guide_og() -> dict[str, str]:
+    """Open Graph images of /poradnik/: the hub and one per guide."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import guide
+    jobs = {"poradnik/og.jpg": og_html("Poradnik AWK Media", text("Reklamy na Facebooku dla firm usługowych"), "",
+                                       points_card(["Ile kosztuje reklama i od czego to zależy", "Jak ją ustawić krok po kroku",
+                                                    "Jak sprawdzić reklamy konkurencji"]))}
+    for g in guide.guides():
+        jobs[f"poradnik/{g.slug}/og.jpg"] = og_html(text(g.meta["og_kicker"]), text(g.meta["og_title"]), "",
+                                                    points_card(g.items("og_points", "|")))
+    return jobs
+
+
 def shot(page, html_doc: str, w: int, h: int, transparent: bool = False) -> Image.Image:
     page.set_viewport_size({"width": w, "height": h})
     page.set_content(html_doc, wait_until="load")
@@ -146,11 +178,22 @@ def svg_doc(svg: str) -> str:
 
 
 def main() -> None:
-    (ROOT / "favicon.svg").write_text(mark_svg(64, True), encoding="utf-8", newline="\n")
-    print("wrote favicon.svg")
+    only_guides = sys.argv[1:] == ["guides"]
+    jobs = guide_og()
+    if not only_guides:
+        (ROOT / "favicon.svg").write_text(mark_svg(64, True), encoding="utf-8", newline="\n")
+        print("wrote favicon.svg")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True)
         page = browser.new_page(device_scale_factor=1)
+        for name, doc in jobs.items():
+            out = ROOT / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shot(page, doc, 1200, 630).convert("RGB").save(out, quality=88, optimize=True, progressive=True)
+            print("wrote", name)
+        if only_guides:
+            browser.close()
+            return
         shot(page, svg_doc(mark_svg(96, True)), 96, 96, transparent=True).save(ROOT / "favicon-96.png", optimize=True)
         print("wrote favicon-96.png")
         big = shot(page, svg_doc(mark_svg(256, True)), 256, 256, transparent=True)
