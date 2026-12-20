@@ -6,8 +6,9 @@ Sources (Jekyll ignores folders starting with "_", so nothing here is published)
   artykuly/<slug>.html   article body (sections with <h2 id="...">)
   poradnik.css           styles shared by all poradnik pages
 
-Output: poradnik/index.html, poradnik/<slug>/index.html, sitemap.xml (written by _strona/build.py, which owns the
-sitemap of the whole site: home page, industry pages and these guides)
+Output: poradnik/<slug>/index.html and sitemap.xml (written by _strona/build.py, which owns the sitemap of the whole
+site). The hub /poradnik/ is written by _strona/guide.py together with the newer guides about ads; it lists these
+older clinic guides under "Starsze poradniki dla gabinetów".
 
 Usage: python _poradnik/build.py   (run from the repository root)
 """
@@ -16,6 +17,7 @@ import importlib.util
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,7 +134,6 @@ HEADER = """<header class="top">
     <a class="mark" href="/"><span class="dot" aria-hidden="true"></span>AWK Media</a>
     <nav aria-label="Menu">
       <a class="opt" href="/poradnik/">Poradnik</a>
-      <a class="opt" href="/#system">Recepcja AI dla klinik</a>
       <a class="btn main sm" href="/demo-klinika/?z=poradnik"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg><span>Porozmawiaj<span class="long"> z&nbsp;recepcją AI</span></span></a>
     </nav>
   </div>
@@ -141,10 +142,10 @@ HEADER = """<header class="top">
 FOOTER = """<footer>
   <div class="wrap">
     <nav class="foot-nav" aria-label="Stopka">
-      <a href="/">Recepcja AI dla klinik</a>
+      <a href="/">AWK Media</a>
       <a href="/poradnik/">Poradnik</a>
       <a href="/demo-klinika/?z=poradnik">Porozmawiaj z&nbsp;recepcją AI</a>
-      <a href="/#kontakt">Kontakt</a>
+      <a href="/demo-klinika/?z=poradnik#formularz">Kontakt</a>
     </nav>
     <p>AWK Media Solutions · <a href="tel:+48736840712">+48 736 840 712</a> · <a href="mailto:awk.mediasolutions@gmail.com">awk.mediasolutions@gmail.com</a></p>
     <p>Strona nie używa plików cookie ani narzędzi analitycznych.</p>
@@ -158,7 +159,7 @@ CTA = """<aside class="cta glass gb" aria-labelledby="h-cta">
   </div>
   <div class="cta-actions">
     <a class="btn main" href="/demo-klinika/?z=poradnik">Porozmawiaj z&nbsp;recepcją AI</a>
-    <a class="btn ghost" href="/#kontakt">Policzmy to dla Twojej kliniki</a>
+    <a class="btn ghost" href="/demo-klinika/?z=poradnik#formularz">Policzmy to dla Twojej kliniki</a>
   </div>
 </aside>"""
 
@@ -285,58 +286,11 @@ def build_article(meta: dict, body_src: str, all_meta: dict, css: str) -> str:
     return page(head, meta["seo_title"], main, css)
 
 
-def build_hub(cfg: dict, metas: list, css: str) -> str:
-    url = f"{SITE}/poradnik/"
-    og = f"{SITE}/poradnik/og.jpg"
-    cards = "".join(
-        f'<a class="card glass" href="/poradnik/{m["slug"]}/"><span class="kicker">{esc(m["hub_kicker"])}</span><b>{typeset(ai_serif(m["title"]))}</b><span>{typeset(esc(m["card"]))}</span></a>'
-        for m in metas)
-    ld = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "CollectionPage",
-                "@id": f"{url}#page",
-                "url": url,
-                "name": cfg["hub_title"],
-                "description": cfg["hub_description"],
-                "inLanguage": "pl-PL",
-                "isPartOf": {"@id": f"{SITE}/#website"},
-                "publisher": {"@id": f"{SITE}/#organization"},
-                "mainEntity": {
-                    "@type": "ItemList",
-                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/poradnik/{m['slug']}/", "name": m["title"]} for i, m in enumerate(metas)],
-                },
-            },
-            ORG,
-            WEBSITE,
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": f"{SITE}/"},
-                    {"@type": "ListItem", "position": 2, "name": "Poradnik", "item": url},
-                ],
-            },
-        ],
-    }
-    head = social_meta("website", url, cfg["hub_title"], cfg["hub_description"], og) + f'\n<script type="application/ld+json">\n{jsonld(ld)}\n</script>'
-    main = f"""<main class="wrap">
-  <nav class="crumbs" aria-label="Okruszki"><ol><li><a href="/">Strona główna</a></li><li aria-current="page">Poradnik</li></ol></nav>
-  <header class="post-head hub-head">
-    <p class="kicker">Poradnik</p>
-    <h1>{typeset(esc(cfg["hub_h1"]))}</h1>
-    <p class="lead">{typeset(cfg["hub_lead"])}</p>
-  </header>
-  <div class="cards hub-cards">{cards}</div>
-  {CTA}
-</main>"""
-    return page(head, cfg["hub_title"], main, css)
-
-
 def write_site_sitemap() -> None:
     """One sitemap for the whole site: _strona/build.py owns it (home page, industry pages and these guides)."""
-    spec = importlib.util.spec_from_file_location("strona_build", ROOT / "_strona" / "build.py")
+    spec = importlib.util.spec_from_file_location("build", ROOT / "_strona" / "build.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules["build"] = module  # _strona/guide.py imports it under this name
     spec.loader.exec_module(module)
     module.write_sitemap()
 
@@ -352,8 +306,6 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(build_article(m, body_src, by_slug, css), encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT))
-    (ROOT / "poradnik" / "index.html").write_text(build_hub(cfg, metas, css), encoding="utf-8", newline="\n")
-    print("wrote poradnik/index.html")
     write_site_sitemap()
 
 

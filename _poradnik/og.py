@@ -2,7 +2,7 @@
 
 Needs Playwright for Python and Microsoft Edge. On Windows run it from PowerShell
 (Edge does not start from Git Bash): python _poradnik/og.py
-Output: poradnik/og.jpg and poradnik/<slug>/og.jpg
+Output: poradnik/<slug>/og.jpg (the hub image poradnik/og.jpg comes from _strona/media.py)
 """
 import html
 import json
@@ -67,7 +67,7 @@ def card(kicker: str, title: str, sub: str, url: str) -> str:
 
 def main():
     cfg = json.loads((SRC / "articles.json").read_text(encoding="utf-8"))
-    jobs = [(card("Poradniki z danymi i źródłami", cfg["hub_h1"], cfg["hub_og_sub"], "awkmedia.com/poradnik"), ROOT / "poradnik" / "og.jpg")]
+    jobs = []  # poradnik/og.jpg (the hub) is drawn by _strona/media.py in the "Raport" look
     for slug in cfg["order"]:
         m = json.loads((SRC / "artykuly" / f"{slug}.json").read_text(encoding="utf-8"))
         jobs.append((card("Poradnik dla klinik", m["crumb"], m["og_sub"], "awkmedia.com/poradnik"), ROOT / "poradnik" / slug / "og.jpg"))
