@@ -792,8 +792,8 @@ def home() -> str:
                       HOME_BENEFITS),
         steps_section(),
         section("obietnice", promises),
-        guide().teaser(base, ["ile-kosztuje-reklama-na-facebooku", "jak-zrobic-reklame-na-facebooku",
-                              "formularz-kontaktowy-na-facebooku"],
+        guide().teaser(base, ["ile-kosztuje-reklama-na-facebooku", "jak-reklamuja-sie-studia-detailingowe",
+                              "skad-brac-zlecenia-remontowe"],
                        "Poradnik o reklamach na Facebooku",
                        "Zanim zdecydujesz, sprawdź, ile kosztuje reklama, jak ją ustawić i co zrobić, żeby zgłoszenia kończyły się zleceniem."),
         faq_section("Najczęstsze pytania o reklamy na Facebooku", HOME_FAQ),
@@ -971,7 +971,7 @@ DETAILING = {
          f"Budżet na reklamy ustalamy na rozmowie, zależnie od miasta i tego, ile aut możesz przyjąć. W naszych kampaniach dla firm remontowych średni koszt zgłoszenia wynosił od 29 do 48 zł. Cenę prowadzenia podaję na rozmowie. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
     ],
     "placeholder": "np. Studio Folia, oklejanie aut",
-    "guides": ["ile-kosztuje-reklama-na-facebooku", "formularz-kontaktowy-na-facebooku", "biblioteka-reklam-facebook"],
+    "guides": ["jak-reklamuja-sie-studia-detailingowe", "ile-kosztuje-reklama-na-facebooku", "formularz-kontaktowy-na-facebooku"],
     "service_description": ("Reklamy na Facebooku i Instagramie dla studiów detailingu, oklejania aut, folii PPF i powłok "
                             "ceramicznych: reklamy z realizacjami, formularz z pytaniami o auto, usługę i termin, odpowiedź do "
                             "klienta w kilka minut i raport z kosztem klienta w każdy poniedziałek."),
@@ -1034,8 +1034,8 @@ MEBLE = {
 }
 
 REMONTY = {
-    "title": "Reklama firmy remontowej na Facebooku · AWK Media",
-    "description": ("Reklama firmy remontowej na Facebooku i Instagramie. W naszych kampaniach zgłoszenie kosztowało średnio "
+    "title": "Reklama firmy remontowej i budowlanej na Facebooku · AWK Media",
+    "description": ("Reklama firmy remontowej i budowlanej na Facebooku i Instagramie. W naszych kampaniach zgłoszenie kosztowało średnio "
                     "od 29 do 48 zł. Odpowiedź w kilka minut."),
     "og_description": "W naszych kampaniach zgłoszenie kosztowało średnio od 29 do 48 zł.",
     "og_image": "og-remonty.jpg",
@@ -1089,8 +1089,8 @@ REMONTY = {
          "Zdjęcia realizacji, najlepiej przed remontem i po nim, oraz krótkie wideo z budowy nagrane telefonem. Scenariusz wideo dajemy my."),
     ],
     "placeholder": "np. Remonty Kowalski, wykończenia",
-    "guides": ["ile-kosztuje-reklama-na-facebooku", "dlaczego-reklama-na-facebooku-nie-dziala",
-               "jak-wybrac-agencje-do-reklam-na-facebooku"],
+    "guides": ["skad-brac-zlecenia-remontowe", "ile-kosztuje-reklama-na-facebooku",
+               "dlaczego-reklama-na-facebooku-nie-dziala"],
     "service_description": ("Reklamy na Facebooku i Instagramie dla firm remontowych, wykończeniowych i budowlanych: reklamy z "
                             "realizacjami, formularz z pytaniami o zakres, termin i budżet, odpowiedź do klienta w kilka minut "
                             "i raport z kosztem zapytania, oględzin i zlecenia w każdy poniedziałek."),

@@ -46,6 +46,8 @@ ORDER = [
     "dlaczego-reklama-na-facebooku-nie-dziala",
     "biblioteka-reklam-facebook",
     "jak-wybrac-agencje-do-reklam-na-facebooku",
+    "jak-reklamuja-sie-studia-detailingowe",
+    "skad-brac-zlecenia-remontowe",
     # group "gabinety"
     "wirtualna-recepcjonistka-ai",
     "jak-pozyskac-nowych-pacjentow",

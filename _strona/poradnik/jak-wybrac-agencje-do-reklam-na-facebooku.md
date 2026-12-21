@@ -13,7 +13,7 @@ og_title: Jak wybrać agencję do reklam na Facebooku
 og_points: Konto reklamowe zostaje Twoje | Raport z kosztem zgłoszenia i zlecenia | Żadnych gwarancji liczby klientów
 date: 2026-12-20
 modified: 2026-12-20
-related: ile-kosztuje-reklama-na-facebooku, dlaczego-reklama-na-facebooku-nie-dziala, biblioteka-reklam-facebook
+related: ile-kosztuje-reklama-na-facebooku, skad-brac-zlecenia-remontowe, dlaczego-reklama-na-facebooku-nie-dziala
 keywords: agencja reklamowa facebook, agencja facebook ads, jak wybrać agencję marketingową, agencja marketingowa facebook ads, prowadzenie reklam na facebooku
 ---
 
