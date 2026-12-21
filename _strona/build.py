@@ -7,8 +7,8 @@ Preview:  python _strona/build.py --preview <dir>  -> same pages with links endi
 
 Output: index.html, reklama-dla-studia-detailingowego/index.html, reklama-mebli-na-wymiar/index.html,
         reklama-firmy-remontowej/index.html, 404.html, sitemap.xml, and the guide written by _strona/guide.py:
-        poradnik/index.html and poradnik/<slug>/index.html (sources in _strona/poradnik/*.md). The sitemap also
-        lists the older clinic guides built by _poradnik/build.py.
+        poradnik/index.html and poradnik/<slug>/index.html (sources in _strona/poradnik/*.md: guides about ads
+        and guides for aesthetic clinics).
 
 Copy rules (Antek, 20.12.2026):
 - no numbers on the pages except percentages, the cost of one lead (zł) and the phone number;
@@ -143,7 +143,7 @@ GUIDE_ADLIB = "/poradnik/biblioteka-reklam-facebook/"
 
 def guide():
     """_strona/guide.py (the /poradnik/ pages). It imports this module as `build`, so it must get this very module
-    (with its PREVIEW flag), also when this file runs as __main__ or is loaded by _poradnik/build.py."""
+    (with its PREVIEW flag), also when this file runs as __main__."""
     sys.modules.setdefault("build", sys.modules[__name__])
     here = str(Path(__file__).resolve().parent)
     if here not in sys.path:
@@ -311,14 +311,14 @@ input:disabled{{background:#F1F3F5}}
 # Components
 # ---------------------------------------------------------------------------------------------------------
 
-def header(base: str, nav: list[tuple[str, str]]) -> str:
+def header(base: str, nav: list[tuple[str, str]], cta: tuple[str, str] = ("Bezpłatne zestawienie", "#kontakt")) -> str:
     links = "".join(f'<a class="opt" href="{h}">{t}</a>' for t, h in nav)
     return f"""<header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{href(base)}">AWK Media</a>
     <nav class="nav" aria-label="Menu">
       {links}<a class="tel" href="tel:{PHONE_TEL}">{phone_html()}</a>
-      <a class="btn" href="#kontakt">Bezpłatne zestawienie</a>
+      <a class="btn" href="{cta[1]}">{cta[0]}</a>
     </nav>
   </div>
 </header>"""
@@ -504,7 +504,7 @@ def contact_section(source: str, placeholder: str) -> str:
 def footer(base: str) -> str:
     inds = "".join(f'<li><a href="{href(base, p["slug"])}">{nb(p["card_link"])}</a></li>' for p in INDUSTRIES)
     guides = "".join(f'<li><a href="{href(base, "poradnik/" + g.slug)}">{nb(g.meta["crumb"])}</a></li>'
-                     for g in guide().guides())
+                     for g in guide().group("reklamy"))
     return f"""<footer class="foot">
   <div class="wrap foot-in">
     <div>
@@ -1128,14 +1128,11 @@ def not_found() -> str:
 
 
 def sitemap() -> str:
-    cfg = json.loads((ROOT / "_poradnik" / "articles.json").read_text(encoding="utf-8"))
-    metas = [json.loads((ROOT / "_poradnik" / "artykuly" / f"{s}.json").read_text(encoding="utf-8")) for s in cfg["order"]]
-    guides = guide().guides()
+    g = guide()
     urls = [(f"{SITE}/", MODIFIED[""])]
     urls += [(f"{SITE}/{p['slug']}/", MODIFIED[p["slug"]]) for p in INDUSTRIES]
-    urls.append((f"{SITE}/poradnik/", max([m.get("modified", m["date"]) for m in metas] + [g.meta["modified"] for g in guides])))
-    urls += [(g.url, g.meta["modified"]) for g in guides]
-    urls += [(f"{SITE}/poradnik/{m['slug']}/", m.get("modified", m["date"])) for m in metas]
+    urls.append((f"{SITE}/poradnik/", g.latest()))
+    urls += [(item.url, item.meta["modified"]) for item in g.guides()]
     rows = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 

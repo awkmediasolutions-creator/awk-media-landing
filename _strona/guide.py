@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""Generator of /poradnik/ on awkmedia.com: the hub and the guides about Facebook and Instagram ads (look "Raport").
+"""Generator of /poradnik/ on awkmedia.com (look "Raport"): the hub, the guides about Facebook and Instagram ads
+(group "reklamy") and the guides for aesthetic clinics (group "gabinety").
 
 Not run on its own: _strona/build.py calls it (main and sitemap) and lends it its helpers, styles, header, contact
 form and footer. Sources: _strona/poradnik/<slug>.md, one file per guide, in the order of ORDER.
-The older clinic guides keep their own generator (_poradnik/build.py) and look; the hub lists them in OLD.
+A guide of the group "reklamy" ends with the contact form (free overview of competitors' ads); a guide of the group
+"gabinety" ends with a link to the AI receptionist demo (/demo-klinika/) and has no form.
 
 Source format:
     ---
-    key: value                 title (h1), seo_title, description, crumb, kicker, card, lead, source (form source,
-    ...                        at most 24 characters [a-z0-9_-]), placeholder, og_kicker, og_title,
-    ---                        og_points (" | "), date, modified, related (", "), keywords (", ")
+    key: value                 title (h1), seo_title, description, crumb, kicker, card, lead, source (form source or
+    ...                        ?z= of the demo link, at most 24 characters [a-z0-9_-]), placeholder (group reklamy),
+    ---                        group (reklamy | gabinety, default reklamy), og_kicker, og_title, og_points (" | "),
+                               date, modified, related (", "), keywords (", ")
     # W skrócie                "- " points under the lead
-    # Treść                    "## Heading {#id}", "### Heading", paragraphs, "- " lists (continued by indented
-                               lines), "| a | b |" tables (first row = header), "> " note, a paragraph starting with
-                               "Źródło:" (source of the statistic above), {{wyniki}}, {{formularz:<detailing|meble|
-                               remonty>}}; inline **bold** and [text](url), url starting with "/" = page of this site
+    # Treść                    "## Heading {#id}", "### Heading", paragraphs, "- " lists and "1. " ordered lists
+                               (continued by indented lines; numbers are not shown), "| a | b |" tables (first row =
+                               header), "> " note, a paragraph starting with "Źródło:" (source of the statistic above),
+                               "!! number | text | Źródło: ..." statistics (consecutive lines = one row),
+                               "sms: caption | text" SMS templates with [data], [godzina], [telefon], [adres] to fill in,
+                               {{wyniki}}, {{formularz:<detailing|meble|remonty>}}, {{kalkulator}};
+                               inline **bold** and [text](url), url starting with "/" = page of this site
     # Pytania                  "## question" + answer (the same strings go to FAQPage JSON-LD)
     # Źródła                   "- title | url"
 
@@ -23,6 +29,7 @@ in titles of sources; numbers describing a process in words; dates only in meta 
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from functools import lru_cache
@@ -39,21 +46,19 @@ ORDER = [
     "dlaczego-reklama-na-facebooku-nie-dziala",
     "biblioteka-reklam-facebook",
     "jak-wybrac-agencje-do-reklam-na-facebooku",
+    # group "gabinety"
+    "wirtualna-recepcjonistka-ai",
+    "jak-pozyskac-nowych-pacjentow",
+    "pacjent-nie-przychodzi-na-wizyte",
+    "sms-przypominajacy-o-wizycie",
 ]
-REQUIRED = ("title", "seo_title", "description", "crumb", "kicker", "card", "lead", "source", "placeholder",
+GROUPS = ("reklamy", "gabinety")
+REQUIRED = ("title", "seo_title", "description", "crumb", "kicker", "card", "lead", "source",
             "og_kicker", "og_title", "og_points", "date", "modified", "related", "keywords")
+REQUIRED_ADS = ("placeholder",)  # the contact form at the end of an ads guide
 
-# Older guides for aesthetic clinics (built by _poradnik/build.py), described here without numbers.
-OLD = [
-    ("wirtualna-recepcjonistka-ai", "Wirtualna recepcjonistka AI w klinice",
-     "Jak działa recepcja AI, czego nie powinna robić i jak ją sprawdzić przed wdrożeniem."),
-    ("jak-pozyskac-nowych-pacjentow", "Jak pozyskać nowych pacjentów",
-     "Gdzie przepadają zapytania pacjentów i jak policzyć, ile kosztują. Z kalkulatorem."),
-    ("pacjent-nie-przychodzi-na-wizyte", "Pacjent nie przychodzi na wizytę",
-     "Sposoby na nieodwołane wizyty i co mówią przepisy o opłatach, zadatku i zaliczce."),
-    ("sms-przypominajacy-o-wizycie", "SMS przypominający o wizycie",
-     "Gotowe treści przypomnień, kiedy je wysłać i czego w nich nie pisać."),
-]
+# Pages of the live site that a preview does not hold: links to them stay absolute in a preview.
+LIVE_ONLY = ("demo-klinika",)
 
 HUB_TITLE = "Reklamy na Facebooku dla firm usługowych: poradnik AWK Media"
 HUB_H1 = "Poradnik: reklamy na Facebooku i Instagramie dla firm usługowych"
@@ -64,6 +69,11 @@ HUB_LEAD = ("Ile kosztuje reklama, jak ją ustawić, jak zbudować formularz, kt
             "podajemy źródło.")
 ABOUT = ("Poradnik przygotował zespół [AWK Media](/). Prowadzimy reklamy na Facebooku i Instagramie dla firm usługowych, "
          "a wnioski bierzemy z naszych kampanii i z dokumentacji Meta, do której linkujemy w źródłach.")
+ABOUT_CLINIC = ("Poradnik przygotował zespół [AWK Media](/). Budujemy recepcję AI dla klinik medycyny estetycznej, "
+                "a przy każdej liczbie podajemy źródło, do którego linkujemy na końcu.")
+CLINIC_H2 = "Poradniki dla gabinetów"
+CLINIC_INTRO = ("Dla klinik medycyny estetycznej: jak odzyskać zapytania pacjentek, ograniczyć nieobecności, "
+                "pisać przypomnienia i sprawdzić recepcję AI.")
 
 FORM_NOTE = "Klient zaznacza odpowiedzi jednym dotknięciem, a Ty <b>od pierwszego telefonu wiesz, o co pyta</b>."
 REMONTY_FORM = [
@@ -96,6 +106,14 @@ class Guide:
     def url(self) -> str:
         return f"{b.SITE}/{HUB}/{self.slug}/"
 
+    @property
+    def group(self) -> str:
+        return self.meta.get("group", "reklamy")
+
+    @property
+    def clinic(self) -> bool:
+        return self.group == "gabinety"
+
     def items(self, key: str, sep: str = ",") -> list[str]:
         return [x.strip() for x in self.meta[key].split(sep) if x.strip()]
 
@@ -110,7 +128,10 @@ def parse(path: Path) -> Guide:
         if line.strip():
             key, _, value = line.partition(":")
             meta[key.strip()] = value.strip()
-    missing = [k for k in REQUIRED if not meta.get(k)]
+    group = meta.get("group", "reklamy")
+    if group not in GROUPS:
+        raise ValueError(f"{path.name}: group must be one of {GROUPS}")
+    missing = [k for k in REQUIRED + (REQUIRED_ADS if group == "reklamy" else ()) if not meta.get(k)]
     if missing:
         raise ValueError(f"{path.name}: missing {missing}")
     if not re.fullmatch(r"[a-z0-9_-]{1,24}", meta["source"]):
@@ -161,6 +182,10 @@ def by_slug() -> dict[str, Guide]:
     return {g.slug: g for g in guides()}
 
 
+def group(name: str) -> tuple[Guide, ...]:
+    return tuple(g for g in guides() if g.group == name)
+
+
 def latest() -> str:
     return max(g.meta["modified"] for g in guides())
 
@@ -174,11 +199,26 @@ _MDLINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 _ABBR = re.compile(r"(?<![\w.])(np\.|m\.in\.|tzw\.|ok\.|tj\.|ws\.) ")
 
 
+def site_href(base: str, url: str) -> str:
+    """A url starting with "/" (page of this site, may carry ?query and #fragment) -> relative, preview-aware link."""
+    rest, _, frag = url.partition("#")
+    path, _, query = rest.partition("?")
+    slug = path.strip("/")
+    tail = ("?" + query if query else "") + ("#" + frag if frag else "")
+    if b.PREVIEW and slug.split("/")[0] in LIVE_ONLY:
+        return f"{b.SITE}/{slug}/{tail}"
+    return b.href(base, slug) + tail
+
+
+def demo_href(base: str, source: str, frag: str = "") -> str:
+    """The AI receptionist demo, tagged with the guide's source (?z=)."""
+    return site_href(base, f"/demo-klinika/?z={source}" + (f"#{frag}" if frag else ""))
+
+
 def link(base: str, url: str, text: str) -> str:
     """Link; a url starting with "/" is a page of this site (relative to base, preview-aware)."""
     if url.startswith("/"):
-        path, _, frag = url.partition("#")
-        return f'<a href="{b.href(base, path.strip("/"))}{"#" + frag if frag else ""}">{text}</a>'
+        return f'<a href="{site_href(base, url)}">{text}</a>'
     if url.startswith("#"):
         return f'<a href="{url}">{text}</a>'
     return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
@@ -241,6 +281,109 @@ def table(rows: list[str], label: str, base: str) -> str:
             f'<thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">{trs}</tbody></table></div>')
 
 
+# GSM 03.38 basic set and extension table (an extension character takes two septets). One Polish letter switches
+# the whole SMS to UCS-2: one part holds 70 characters instead of 160, longer texts go in parts of 67 / 153.
+GSM_BASIC = set("@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                "ÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà")
+GSM_EXT = set("^{}\\[~]|€")
+# Values used only to count the length of a template; the page shows the [fields] to fill in.
+SMS_SAMPLE = {"[data]": "12.12", "[godzina]": "14:00", "[telefon]": "500 600 700", "[adres]": "ul. Przykładowa 5"}
+SMS_FIELD = re.compile(r"\[(data|godzina|telefon|adres)\]")
+PARTS = {1: "jeden SMS", 2: "dwie części", 3: "trzy części", 4: "cztery części"}
+
+
+def sms_parts(text: str) -> tuple[int, bool]:
+    """(parts, plain GSM alphabet) of a template once its fields hold typical values."""
+    for field, value in SMS_SAMPLE.items():
+        text = text.replace(field, value)
+    if SMS_FIELD.search(text) or "[" in text:
+        raise ValueError(f"unknown field in SMS template: {text}")
+    if all(c in GSM_BASIC or c in GSM_EXT for c in text):
+        units = sum(2 if c in GSM_EXT else 1 for c in text)
+        return (1 if units <= 160 else math.ceil(units / 153)), True
+    units = len(text.encode("utf-16-le")) // 2
+    return (1 if units <= 70 else math.ceil(units / 67)), False
+
+
+def sms_card(caption: str, text: str) -> str:
+    """One template. No typographic spaces inside: a copied U+00A0 is outside the GSM alphabet and would make
+    a one-part SMS a two-part one."""
+    parts, gsm = sms_parts(text)
+    body = SMS_FIELD.sub(r'<span class="fld">[\1]</span>', b.e(text))
+    meta = f'{PARTS[parts]}, {"bez polskich znaków" if gsm else "z polskimi znakami"}'
+    return (f'<figure class="sms"><figcaption>{typo(b.e(caption))}</figcaption>'
+            f'<p class="sms-text">{body}</p><p class="sms-meta">{meta}</p></figure>')
+
+
+def stat_card(line: str, base: str) -> str:
+    num, text, *src = [x.strip() for x in line.split(" | ")]
+    source = f'<p class="src">{inline(src[0], base)}</p>' if src else ""
+    return f'<div class="pstat"><p class="num">{typo(b.e(num))}</p><p>{inline(text, base)}</p>{source}</div>'
+
+
+CALC_FIELDS = [
+    ("c-n", "Nowe zapytania w miesiącu, ze wszystkich kanałów", "", 'inputmode="numeric" min="0" step="1"',
+     "Wpisz wynik z pierwszego kroku pomiaru."),
+    ("c-p", "Zapytania bez odpowiedzi albo z odpowiedzią po czasie", "%", 'inputmode="decimal" min="0" max="100" step="1" value="30"',
+     "30% to dolna granica strat, które ADA widziała w niektórych gabinetach."),
+    ("c-c", "Obsłużone zapytania, które kończą się wizytą", "%", 'inputmode="decimal" min="0" max="100" step="1" value="30"',
+     "Założenie. Sprawdź u siebie w drugim kroku pomiaru."),
+    ("c-v", "Średnia wartość pierwszej wizyty", "zł", 'inputmode="numeric" min="0" step="10"',
+     "Wpisz średnią ze swojego cennika."),
+    ("c-r", "Wizyty jednej pacjentki w roku", "", 'inputmode="decimal" min="1" step="0.5"',
+     "Zostaw puste, jeśli liczysz tylko pierwszą wizytę. Jeśli pacjentki wracają, wpisz średnią."),
+]
+CALC_OUT = [("o-q", "utraconych zapytań w miesiącu"), ("o-v", "wizyt, które mogły się odbyć"),
+            ("o-m", "przychodu w miesiącu"), ("o-y", "przychodu w skali roku")]
+CALC_JS = """<script>
+(function () {
+  var form = document.getElementById('calc');
+  if (!form) return;
+  var nf = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0, useGrouping: 'always' });
+  var num = function (id, max) {
+    var raw = String(document.getElementById(id).value).replace(',', '.').trim();
+    var v = parseFloat(raw);
+    if (raw === '' || !isFinite(v) || v < 0) return null;
+    return max ? Math.min(v, max) : v;
+  };
+  var put = function (id, text) { document.getElementById(id).textContent = text; };
+  var update = function () {
+    var n = num('c-n'), p = num('c-p', 100), c = num('c-c', 100), v = num('c-v'), r = num('c-r');
+    var lost = n === null || p === null ? null : n * p / 100;
+    var visits = lost === null || c === null ? null : lost * c / 100;
+    var month = visits === null || v === null ? null : visits * v;
+    var year = month === null ? null : month * 12 * Math.max(1, r === null ? 1 : r);
+    put('o-q', lost === null ? '\\u2014' : nf.format(Math.round(lost)));
+    put('o-v', visits === null ? '\\u2014' : nf.format(Math.round(visits)));
+    put('o-m', month === null ? '\\u2014' : nf.format(Math.round(month / 10) * 10) + ' z\\u0142');
+    put('o-y', year === null ? '\\u2014' : nf.format(Math.round(year / 10) * 10) + ' z\\u0142');
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('submit', function (event) { event.preventDefault(); });
+  update();
+})();
+</script>"""
+
+
+def calculator() -> str:
+    """Lost inquiries -> visits -> revenue. Starts empty: the counts and the price come from the reader."""
+    fields = []
+    for fid, label, unit, attrs, hint in CALC_FIELDS:
+        box = f'<input id="{fid}" type="number" {attrs} aria-describedby="{fid}-h">'
+        if unit:
+            box = f'<span class="unit">{box}<b aria-hidden="true">{unit}</b></span>'
+        fields.append(f'<div class="cf"><label for="{fid}">{typo(b.e(label))}</label>{box}'
+                      f'<small id="{fid}-h">{typo(b.e(hint))}</small></div>')
+    out = "".join(f'<div><p class="num" id="{oid}">—</p><p>{typo(b.e(label))}</p></div>' for oid, label in CALC_OUT)
+    return f"""<form class="card calc" id="calc" novalidate aria-label="Kalkulator utraconych zapytań">
+  <p class="card-cap"><span>Kalkulator utraconych zapytań</span><span>wynik liczy się na bieżąco</span></p>
+  <div class="calc-fields">{"".join(fields)}</div>
+  <div class="calc-out" aria-live="polite">{out}</div>
+  <p class="src">{typo("To przychód, a nie zysk. Wynik jest szacunkiem na Twoich założeniach, a nie obietnicą.")}</p>
+</form>
+{CALC_JS}"""
+
+
 def component(name: str) -> str:
     if name == "wyniki":
         warszawa = {**b.WARSZAWA, "bars": [("Zgłoszenia z reklamy z cennikiem, po 24,64 zł za zgłoszenie", 60)]}
@@ -248,6 +391,8 @@ def component(name: str) -> str:
     if name.startswith("formularz:"):
         cap, questions = FORMS[name.split(":", 1)[1]]
         return b.form_card(questions, FORM_NOTE, ("Przykładowy formularz w reklamie", cap))
+    if name == "kalkulator":
+        return calculator()
     raise ValueError(f"unknown block {{{{{name}}}}}")
 
 
@@ -257,6 +402,9 @@ def render_body(lines: tuple, base: str) -> tuple[str, list[tuple[str, str]]]:
     para: list[str] = []
     items: list[str] = []
     rows: list[str] = []
+    stats: list[str] = []
+    sms: list[tuple[str, str]] = []
+    kind = "ul"
     label = ""
 
     def flush() -> None:
@@ -266,14 +414,26 @@ def render_body(lines: tuple, base: str) -> tuple[str, list[tuple[str, str]]]:
             out.append(f"<p{cls}>{inline(text, base)}</p>")
             para.clear()
         if items:
-            out.append("<ul>" + "".join(f"<li>{inline(i, base)}</li>" for i in items) + "</ul>")
+            out.append(f"<{kind}>" + "".join(f"<li>{inline(i, base)}</li>" for i in items) + f"</{kind}>")
             items.clear()
         if rows:
             out.append(table(rows, label, base))
             rows.clear()
+        if stats:
+            out.append('<div class="pstats">' + "".join(stat_card(x, base) for x in stats) + "</div>")
+            stats.clear()
+        if sms:
+            out.append('<div class="sms-grid">' + "".join(sms_card(c, t) for c, t in sms) + "</div>")
+            sms.clear()
+
+    def open_other(mine: list) -> None:
+        """Close whatever block is open unless it is the one this line continues."""
+        if any(buf for buf in (para, items, rows, stats, sms) if buf is not mine):
+            flush()
 
     for raw in list(lines) + [""]:
         line = raw.rstrip()
+        numbered = re.match(r"\d+\. ", line)
         if line.startswith("## "):
             flush()
             title, hid = heading(line[3:])
@@ -284,14 +444,25 @@ def render_body(lines: tuple, base: str) -> tuple[str, list[tuple[str, str]]]:
             flush()
             label = line[4:].strip()
             out.append(f"<h3>{inline(label, base)}</h3>")
-        elif line.startswith("- "):
-            if para or rows:
+        elif line.startswith("- ") or numbered:
+            new_kind = "ol" if numbered else "ul"
+            open_other(items)
+            if items and kind != new_kind:
                 flush()
-            items.append(line[2:].strip())
+            kind = new_kind
+            items.append(line.split(" ", 1)[1].strip())
         elif line.startswith("|"):
-            if para or items:
-                flush()
+            open_other(rows)
             rows.append(line)
+        elif line.startswith("!! "):
+            open_other(stats)
+            stats.append(line[3:].strip())
+        elif line.startswith("sms: "):
+            open_other(sms)
+            caption, sep, text = line[5:].partition(" | ")
+            if not sep:
+                raise ValueError(f"SMS template without ' | ': {line}")
+            sms.append((caption.strip(), text.strip()))
         elif line.startswith("> "):
             flush()
             out.append(f'<p class="note">{inline(line[2:].strip(), base)}</p>')
@@ -303,8 +474,7 @@ def render_body(lines: tuple, base: str) -> tuple[str, list[tuple[str, str]]]:
         elif items and raw.startswith("  "):
             items[-1] += " " + line.strip()
         else:
-            if items or rows:
-                flush()
+            open_other(para)
             para.append(line.strip())
     return "\n".join(out), toc
 
@@ -339,9 +509,9 @@ CSS = """
 .prose>p{margin-top:18px}
 .prose>p.src{margin-top:8px;font-size:14px}
 .prose>p.note{margin-top:28px;border-left:4px solid var(--hi);padding:2px 0 2px 18px;color:var(--ink)}
-.prose>ul{list-style:none;padding:0;margin-top:18px}
-.prose>ul>li{position:relative;padding-left:26px;margin-top:10px}
-.prose>ul>li::before{content:"";position:absolute;left:3px;top:.72em;width:8px;height:8px;background:var(--ink)}
+.prose>ul,.prose>ol{list-style:none;padding:0;margin-top:18px}
+.prose>ul>li,.prose>ol>li{position:relative;padding-left:26px;margin-top:10px}
+.prose>ul>li::before,.prose>ol>li::before{content:"";position:absolute;left:3px;top:.72em;width:8px;height:8px;background:var(--ink)}
 .prose strong{color:var(--ink);font-weight:600}
 .prose a{color:var(--ink)}
 .prose>figure{margin-top:32px}
@@ -358,10 +528,30 @@ CSS = """
 .prose>ul.sources{font-size:15px;line-height:1.5}
 .prose>p.about{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .prose>p.about a{color:inherit}
-.oldlist{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
-.oldlist li{border-top:1px solid var(--line);padding:18px 0}
-.oldlist a{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.25}
-.oldlist span{display:block;margin-top:6px;color:var(--text)}"""
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 28px;margin-top:32px}
+.pstat{border-top:2px solid var(--ink);padding-top:16px}
+.pstat .num{font-size:clamp(34px,3.6vw,44px)}
+.pstat p+p{margin-top:8px;font-size:16px;line-height:1.5}
+.pstat p.src{font-size:13px;line-height:1.45}
+.sms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.sms{margin:0;display:flex;flex-direction:column;border:1px solid var(--ink);padding:16px 20px 14px}
+.sms figcaption{padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}
+.sms-text{flex:1;margin-top:12px;font-size:16px;line-height:1.55;color:var(--ink)}
+.fld{background:var(--hi);padding:0 2px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sms-meta{margin-top:12px;font-size:13px;color:var(--muted)}
+.prose>form{margin-top:32px}
+.calc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 28px;margin-top:22px}
+.cf label{font-size:15px;line-height:1.4}
+.cf small{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:var(--muted)}
+.unit{position:relative;display:block}
+.unit input{padding-right:44px}
+.unit b{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--muted);pointer-events:none}
+.calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 28px;margin-top:28px;padding-top:20px;border-top:2px solid var(--ink)}
+.calc-out .num{font-size:clamp(30px,3vw,38px)}
+.calc-out p+p{margin-top:6px;font-size:15px;line-height:1.4;color:var(--text)}
+.calc>p.src{margin-top:18px}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.btn.line:hover{background:#fff;color:var(--ink)}"""
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -442,22 +632,28 @@ def article_page(g: Guide) -> str:
 <div class="faqs">{faq}</div>
 <h2 id="zrodla">Źródła</h2>
 <ul class="sources">{sources}</ul>
-<p class="about">{inline(ABOUT, base)}</p>
+<p class="about">{inline(ABOUT_CLINIC if g.clinic else ABOUT, base)}</p>
     </div>
   </div>
 </article>"""
+    if g.clinic:
+        top = b.header(base, [("Poradnik", b.href(base, HUB)), ("Dla gabinetów", b.href(base, HUB) + "#gabinety")],
+                       ("Porozmawiaj z recepcją AI", demo_href(base, m["source"])))
+        end, js = demo_section(base, m["source"]), ""
+    else:
+        top = b.header(base, [("Poradnik", b.href(base, HUB)), ("Dla jakich firm", f"{b.href(base)}#branze")])
+        end, js = b.contact_section(m["source"], m["placeholder"]), b.script(m["source"])
     parts = [
-        b.header(base, [("Poradnik", b.href(base, HUB)), ("Dla jakich firm", f"{b.href(base)}#branze")]),
+        top,
         '<main id="tresc">',
         crumbs(base, m["crumb"]),
         article,
         b.section("czytaj-dalej", f"""    <h2>Przeczytaj też</h2>
     <div class="cards">{cards(base, related)}</div>"""),
-        b.contact_section(m["source"], m["placeholder"]),
+        end,
         "</main>",
         b.footer(base),
-        b.script(m["source"]),
-    ]
+    ] + ([js] if js else [])
     image = f"{HUB}/{g.slug}/og.jpg"
     org = {"@id": f"{b.SITE}/#organization"}
     posting = {
@@ -501,15 +697,33 @@ def article_page(g: Guide) -> str:
                       og_type="article", extra_head=head, extra_css=CSS)
 
 
-def old_href(base: str, slug: str) -> str:
-    # The preview holds only the pages of this generator; the older guides stay on the live site.
-    return f"{b.SITE}/{HUB}/{slug}/" if b.PREVIEW else guide_href(base, slug)
+DEMO_H2 = "Posłuchaj, jak brzmi recepcja AI"
+DEMO_INTRO = ("Porozmawiaj w przeglądarce z pokazową recepcją AI Kliniki Demo. Zapytaj o cenę, poproś o termin "
+              "i zobacz, co rano widzi recepcja.")
+
+
+def demo_section(base: str, source: str) -> str:
+    """End of a clinic guide: the AI receptionist demo instead of the ads contact form (no form, no script)."""
+    return f"""<section class="dark" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap pad">
+    <h2 id="h-kontakt">{typo(b.e(DEMO_H2))}</h2>
+    <p class="intro">{typo(b.e(DEMO_INTRO))}</p>
+    <div class="cta-row">
+      <a class="btn hi" href="{demo_href(base, source)}">Porozmawiaj z recepcją AI</a>
+      <a class="btn line" href="{demo_href(base, source, "formularz")}">Policzmy to dla Twojej kliniki</a>
+    </div>
+    <div class="direct">
+      <a href="tel:{b.PHONE_TEL}">+48&nbsp;{b.phone_html()}</a>
+      <a href="mailto:{b.EMAIL}">{b.EMAIL}</a>
+      <a href="{b.CALENDLY}" target="_blank" rel="noopener">Wolisz od razu porozmawiać? Wybierz termin</a>
+    </div>
+  </div>
+</section>"""
 
 
 def hub_page() -> str:
     base = "../"
     url = f"{b.SITE}/{HUB}/"
-    old = "".join(f'<li><a href="{old_href(base, s)}">{typo(b.e(n))}</a><span>{typo(b.e(t))}</span></li>' for s, n, t in OLD)
     parts = [
         b.header(base, [("Poradniki", "#poradniki"), ("Dla gabinetów", "#gabinety"), ("Dla jakich firm", f"{b.href(base)}#branze")]),
         '<main id="tresc">',
@@ -521,16 +735,16 @@ def hub_page() -> str:
 </header>""",
         b.section("poradniki", f"""    <h2>Reklamy na Facebooku i&nbsp;Instagramie</h2>
     <p class="intro">{typo(b.e("Od pierwszej kampanii do raportu z kosztem klienta. Każdy poradnik zaczyna się od krótkiej odpowiedzi."))}</p>
-    <div class="cards">{cards(base, guides())}</div>"""),
-        b.section("gabinety", f"""    <h2>Starsze poradniki dla gabinetów</h2>
-    <p class="intro">{typo(b.e("Pisaliśmy je dla klinik medycyny estetycznej: o zapytaniach pacjentów, przypomnieniach, nieobecnościach i recepcji AI."))}</p>
-    <ul class="oldlist">{old}</ul>"""),
+    <div class="cards">{cards(base, group("reklamy"))}</div>"""),
+        b.section("gabinety", f"""    <h2>{typo(b.e(CLINIC_H2))}</h2>
+    <p class="intro">{typo(b.e(CLINIC_INTRO))}</p>
+    <div class="cards">{cards(base, group("gabinety"))}</div>"""),
         b.contact_section("poradnik", "np. Studio Folia, oklejanie aut"),
         "</main>",
         b.footer(base),
         b.script("poradnik"),
     ]
-    listed = [(g.url, g.meta["crumb"]) for g in guides()] + [(f"{b.SITE}/{HUB}/{s}/", n) for s, n, _ in OLD]
+    listed = [(g.url, g.meta["crumb"]) for g in guides()]
     image = f"{HUB}/og.jpg"
     page = {
         "@type": "CollectionPage",
