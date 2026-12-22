@@ -41,7 +41,7 @@ SRC_VELOCIFY = "Źródło: Velocify, badanie zapytań sprzedażowych (USA)"
 
 PREVIEW = False  # set by --preview: links end in index.html
 PREVIEW_META = ('<meta name="claude:search" content="Podgląd nowej strony awkmedia.com w stylu raportu: strona główna o reklamach '
-                'na Facebooku i Instagramie dla firm usługowych i trzy podstrony branżowe. Biała strona z szeryfowymi nagłówkami, '
+                'na Facebooku, Instagramie, w Google i TikToku dla firm usługowych i trzy podstrony branżowe. Biała strona z szeryfowymi nagłówkami, '
                 'kartą wyników kampanii, pytaniami i formularzem zamówienia bezpłatnego zestawienia reklam konkurencji.">\n')
 
 # ---------------------------------------------------------------------------------------------------------
@@ -125,7 +125,7 @@ INDUSTRIES = [
     },
 ]
 
-MODIFIED = {"": "2026-12-20", **{p["slug"]: "2026-12-20" for p in INDUSTRIES}}
+MODIFIED = {"": "2026-12-22", **{p["slug"]: "2026-12-20" for p in INDUSTRIES}}
 
 # Logo: the old one, bold "AWK" over "AWK MEDIA", back since 22.12.2026 (Antek). Traced by _strona/logo/trace.py;
 # _strona/media.py writes logo-awk.svg (header) and logo-awk-white.svg (footer) from _strona/logo/awk-media.svg.
@@ -524,7 +524,7 @@ def footer(base: str) -> str:
   <div class="wrap foot-in">
     <div>
       <a class="logo" href="{href(base)}">{logo_img(base, white=True)}</a>
-      <p style="margin-top:12px">{nb("Reklamy na Facebooku i Instagramie dla firm usługowych. Więcej telefonów od klientów, którzy chcą zacząć.")}</p>
+      <p style="margin-top:12px">{nb("Reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych. Pomagamy też ze stroną i treściami. Więcej telefonów od klientów, którzy chcą zacząć.")}</p>
       <p>{nb("Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie, o którą pytasz, kanałem, który podasz. Żeby wycofać zgodę albo usunąć dane, napisz na")} {EMAIL}.</p>
       <p>{nb("Strona nie używa plików cookie ani narzędzi analitycznych.")}</p>
     </div>
@@ -613,15 +613,17 @@ ORG = {
     "logo": {"@type": "ImageObject", "@id": f"{SITE}/#logo", "url": f"{SITE}/logo.png", "contentUrl": f"{SITE}/logo.png",
              "width": 512, "height": 512, "caption": "AWK Media"},
     "image": {"@id": f"{SITE}/#logo"},
-    "description": ("AWK Media Solutions prowadzi reklamy na Facebooku i Instagramie dla lokalnych firm usługowych z dużymi "
-                    "zleceniami: studiów detailingu i oklejania aut, stolarzy i firm z meblami na wymiar oraz firm remontowych. "
-                    "Każde zapytanie z reklamy dostaje odpowiedź w kilka minut, a właściciel co tydzień raport z kosztem klienta."),
+    "description": ("AWK Media Solutions to agencja reklamowa dla lokalnych firm usługowych z dużymi zleceniami: studiów "
+                    "detailingu i oklejania aut, stolarzy i firm z meblami na wymiar oraz firm remontowych. Prowadzi reklamy "
+                    "na Facebooku, Instagramie, w Google i TikToku i pomaga ze stroną i treściami. Każde zapytanie z reklamy "
+                    "dostaje odpowiedź w kilka minut, a właściciel co tydzień raport z kosztem klienta."),
     "email": EMAIL,
     "telephone": PHONE_TEL,
     "areaServed": {"@type": "Country", "name": "Polska"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE_TEL, "email": EMAIL,
                      "areaServed": "PL", "availableLanguage": "pl"},
-    "knowsAbout": ["reklamy na Facebooku", "reklamy na Instagramie", "Meta Ads", "kampanie leadowe",
+    "knowsAbout": ["reklamy na Facebooku", "reklamy na Instagramie", "reklamy w Google", "reklamy na TikToku",
+                   "Meta Ads", "Google Ads", "TikTok Ads", "kampanie leadowe",
                    "reklama studia detailingowego", "reklama mebli na wymiar", "reklama firmy remontowej",
                    "obsługa zapytań z reklam", "Biblioteka reklam Meta"],
 }
@@ -711,6 +713,8 @@ def document(*, base: str, path: str, title: str, description: str, og_descripti
 HOME_FAQ = [
     ("Dla jakich firm prowadzicie reklamy?",
      "Dla lokalnych firm usługowych z dużymi zleceniami: studiów detailingu, oklejania aut i folii PPF, stolarzy i firm z meblami na wymiar oraz ekip remontowych i wykończeniowych. Przy takich zleceniach liczy się każdy klient, który zadzwoni, a nie liczba kliknięć."),
+    ("Gdzie prowadzicie reklamy?",
+     "Na Facebooku, Instagramie, w Google i na TikToku. Reklamy płatne to nasza główna praca, ale pomagamy też z resztą: stroną, treściami i obsługą zapytań. Wyniki na tej stronie pochodzą z kampanii na Facebooku i Instagramie."),
     ("Ile kosztuje reklama na Facebooku?",
      f"W naszych kampaniach średni koszt jednego zgłoszenia wynosił od 29 do 48 zł. Budżet na reklamy jest osobno od wynagrodzenia za prowadzenie i w całości trafia do Meta. Jego wysokość ustalamy na rozmowie, zależnie od miasta, branży i tego, ilu klientów możesz przyjąć. Od czego zależy koszt reklamy, piszemy w poradniku [[Ile kosztuje reklama na Facebooku|{GUIDE_COST}]]."),
     ("Ile kosztuje prowadzenie reklam?",
@@ -753,9 +757,9 @@ LESSON_CHEAP = ("Tanie zgłoszenia to jeszcze nie zlecenia",
 
 def home() -> str:
     base = ""
-    title = "Reklamy na Facebooku i Instagramie dla firm usługowych · AWK Media"
-    description = ("Reklamy na Facebooku i Instagramie dla firm usługowych: więcej telefonów od klientów gotowych zacząć "
-                   "i odpowiedź na każde zapytanie w kilka minut.")
+    title = "Reklamy na Facebooku, Instagramie, w Google i TikToku · AWK Media"
+    description = ("Reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych: więcej telefonów od klientów gotowych zacząć "
+                   "i odpowiedź na zapytanie w kilka minut.")
     og_description = "Więcej telefonów od klientów, którzy chcą zacząć. Sprawdź bezpłatnie, jak reklamuje się Twoja konkurencja."
     branches = "".join(
         f'<article class="branch"><h3>{nb(p["card_h3"])}</h3><p>{nb(p["card_p"])}</p>'
@@ -790,7 +794,7 @@ def home() -> str:
                       ("Jak pracujemy", "#jak"), ("Pytania", "#pytania")]),
         '<main id="tresc">',
         hero("Dla studiów detailingu, stolarzy i firm remontowych",
-             "Reklamy na Facebooku i Instagramie dla firm usługowych",
+             "Reklamy na Facebooku, Instagramie, w Google i TikToku",
              "Więcej telefonów od klientów, którzy chcą zacząć, a nie tylko pytają o cenę. Każde zapytanie z reklamy dostaje odpowiedź w kilka minut, a Ty co tydzień wiesz, ile kosztuje Cię klient.",
              results_card([TROJMIASTO, WARSZAWA], RESULTS_NOTE)),
         lessons_section("wyniki", "Czego nauczyły nas nasze kampanie",
@@ -811,7 +815,7 @@ def home() -> str:
                               "skad-brac-zlecenia-remontowe"],
                        "Poradnik o reklamach na Facebooku",
                        "Zanim zdecydujesz, sprawdź, ile kosztuje reklama, jak ją ustawić i co zrobić, żeby zgłoszenia kończyły się zleceniem."),
-        faq_section("Najczęstsze pytania o reklamy na Facebooku", HOME_FAQ),
+        faq_section("Najczęstsze pytania o reklamy", HOME_FAQ),
         contact_section("strona-glowna", "np. Studio Folia, oklejanie aut"),
         "</main>",
         footer(base),
@@ -820,11 +824,11 @@ def home() -> str:
     service = {
         "@type": "Service",
         "@id": f"{SITE}/#service",
-        "name": "Reklamy na Facebooku i Instagramie dla firm usługowych",
-        "serviceType": "Reklama na Facebooku i Instagramie",
-        "description": ("Kampanie na Facebooku i Instagramie z formularzem pytającym o usługę, termin i budżet, odpowiedzią do "
-                        "klienta w kilka minut, powiadomieniem do właściciela, kolejnymi próbami kontaktu i raportem z kosztem "
-                        "zapytania, umówionej wizyty i zlecenia w każdy poniedziałek."),
+        "name": "Reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych",
+        "serviceType": "Reklama płatna w internecie",
+        "description": ("Reklamy na Facebooku, Instagramie, w Google i TikToku z obsługą zapytań: formularz pyta o usługę, "
+                        "termin i budżet, klient dostaje odpowiedź w kilka minut, właściciel powiadomienie, a w każdy "
+                        "poniedziałek raport z kosztem zapytania, umówionej wizyty i zlecenia."),
         "provider": {"@id": f"{SITE}/#organization"},
         "areaServed": {"@type": "Country", "name": "Polska"},
         "audience": {"@type": "BusinessAudience",
@@ -844,7 +848,7 @@ def home() -> str:
              webpage_ld(f"{SITE}/", title, description, "og-strona.jpg", MODIFIED[""], HOME_FAQ, f"{SITE}/#service", False)]
     return document(base=base, path="/", title=title, description=description, og_description=og_description,
                     og_image="og-strona.jpg",
-                    og_alt="Reklamy na Facebooku i Instagramie dla firm usługowych. AWK Media, awkmedia.com",
+                    og_alt="Reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych. AWK Media, awkmedia.com",
                     graph=graph, body=body)
 
 
@@ -1130,7 +1134,7 @@ def not_found() -> str:
   <h1>Nie ma takiej strony</h1>
   <p class="lead">{nb("Adres mógł się zmienić albo zawierać literówkę. Zacznij od jednej z tych stron:")}</p>
   <ul>
-    <li><a href="{href(base)}">{nb("Reklamy na Facebooku i Instagramie dla firm usługowych")}</a></li>
+    <li><a href="{href(base)}">{nb("Reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych")}</a></li>
     {inds}
   </ul>
   <div class="cta-row"><a class="btn" href="{href(base)}#kontakt">Sprawdź reklamy konkurencji</a><a class="call" href="tel:{PHONE_TEL}">albo zadzwoń: {phone_html()}</a></div>
@@ -1138,7 +1142,7 @@ def not_found() -> str:
         footer(base),
     ])
     return document(base=base, path="/404.html", title="Nie ma takiej strony · AWK Media",
-                    description="Nie ma takiej strony. Zobacz reklamy na Facebooku i Instagramie dla firm usługowych.",
+                    description="Nie ma takiej strony. Zobacz reklamy na Facebooku, Instagramie, w Google i TikToku dla firm usługowych.",
                     og_description="", og_image="", og_alt="", graph=None, body=body, robots="noindex")
 
 

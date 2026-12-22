@@ -116,7 +116,7 @@ def chips_card(rows: list[tuple[str, list[str], int]]) -> str:
 
 OG = {
     "og-strona.jpg": og_html("Dla studiów detailingu, stolarzy i firm remontowych",
-                             "Reklamy na Facebooku i&nbsp;Instagramie dla firm usługowych",
+                             "Reklamy na Facebooku, Instagramie, w&nbsp;Google i&nbsp;TikToku",
                              "Więcej telefonów od klientów, którzy chcą zacząć.", RESULTS_CARD),
     "og-detailing.jpg": og_html("Detailing · oklejanie aut · folie PPF",
                                 "Reklama dla studia detailingowego",

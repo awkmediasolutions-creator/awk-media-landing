@@ -69,7 +69,8 @@ HUB_DESCRIPTION = ("Poradnik o reklamach na Facebooku i Instagramie dla firm us�
 HUB_LEAD = ("Ile kosztuje reklama, jak ją ustawić, jak zbudować formularz, który odsiewa ciekawskich, i jak sprawdzić "
             "reklamy konkurencji. Piszemy na podstawie naszych kampanii i dokumentacji Meta, a przy każdej liczbie "
             "podajemy źródło.")
-ABOUT = ("Poradnik przygotował zespół [AWK Media](/). Prowadzimy reklamy na Facebooku i Instagramie dla firm usługowych, "
+ABOUT = ("Poradnik przygotował zespół [AWK Media](/). Prowadzimy reklamy na Facebooku, Instagramie, w Google i TikToku "
+         "dla firm usługowych, "
          "a wnioski bierzemy z naszych kampanii i z dokumentacji Meta, do której linkujemy w źródłach.")
 ABOUT_CLINIC = ("Poradnik przygotował zespół [AWK Media](/). Budujemy recepcję AI dla klinik medycyny estetycznej, "
                 "a przy każdej liczbie podajemy źródło, do którego linkujemy na końcu.")
