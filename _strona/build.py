@@ -127,6 +127,19 @@ INDUSTRIES = [
 
 MODIFIED = {"": "2026-12-20", **{p["slug"]: "2026-12-20" for p in INDUSTRIES}}
 
+# Word mark "AWK Media": the old script logo, back since 22.12.2026 (Antek). Traced by _strona/logo/trace.py;
+# _strona/media.py writes logo-awk.svg (header) and logo-awk-white.svg (footer) from _strona/logo/awk-media.svg.
+LOGO_BOX = tuple(float(v) for v in re.search(
+    r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
+    (Path(__file__).resolve().parent / "logo" / "awk-media.svg").read_text(encoding="utf-8")).groups())
+
+
+def logo_img(base: str, white: bool = False) -> str:
+    """<img> of the word mark; width and height attributes keep the layout from moving while it loads."""
+    height = 30 if white else 36
+    name = "logo-awk-white.svg" if white else "logo-awk.svg"
+    return f'<img src="{base}{name}" alt="AWK Media" width="{round(height * LOGO_BOX[0] / LOGO_BOX[1])}" height="{height}">'
+
 
 def href(base: str, slug: str = "") -> str:
     """Link to a page of this site. base: '' (root page), '../' (industry page, guide hub), '../../' (guide) or '/' (404)."""
@@ -193,13 +206,14 @@ p,ul,ol{{margin:0}}
 .btn:disabled{{opacity:.6;cursor:wait}}
 .top{{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}}
 .top-in{{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding-top:10px;padding-bottom:10px}}
-.logo{{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}}
+.logo{{display:block;flex:none;line-height:0;text-decoration:none}}
+.logo img{{display:block;height:36px;width:auto}}
 .nav{{display:flex;align-items:center;gap:22px}}
 .nav a{{font-size:15px;text-decoration:none}}
 .nav .tel{{font-weight:600;white-space:nowrap}}
 .nav .btn{{min-height:44px;padding:0 18px;font-size:15px}}
 @media (max-width:1100px){{.nav .opt{{display:none}}}}
-@media (max-width:560px){{.nav .btn{{display:none}}.logo{{font-size:25px}}}}
+@media (max-width:560px){{.nav .btn{{display:none}}.logo img{{height:30px}}}}
 .crumbs{{padding-top:20px;font-size:14px;color:var(--muted)}}
 .crumbs ol{{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}}
 .crumbs li+li::before{{content:"/";margin-right:6px}}
@@ -295,7 +309,8 @@ input:disabled{{background:#F1F3F5}}
 .foot-in{{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px 40px;padding-top:44px;padding-bottom:28px}}
 @media (max-width:1100px){{.foot-in{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:820px){{.foot-in{{grid-template-columns:minmax(0,1fr)}}}}
-.foot .logo{{color:#fff;font-size:22px}}
+.foot .logo{{display:inline-block}}
+.foot .logo img{{height:30px}}
 .foot p+p{{margin-top:10px}}
 .fh{{color:#fff;font-weight:600;margin-bottom:10px}}
 .foot ul{{list-style:none;padding:0;display:grid;gap:8px}}
@@ -315,7 +330,7 @@ def header(base: str, nav: list[tuple[str, str]], cta: tuple[str, str] = ("Bezp�
     links = "".join(f'<a class="opt" href="{h}">{t}</a>' for t, h in nav)
     return f"""<header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="{href(base)}">AWK Media</a>
+    <a class="logo" href="{href(base)}">{logo_img(base)}</a>
     <nav class="nav" aria-label="Menu">
       {links}<a class="tel" href="tel:{PHONE_TEL}">{phone_html()}</a>
       <a class="btn" href="{cta[1]}">{cta[0]}</a>
@@ -508,7 +523,7 @@ def footer(base: str) -> str:
     return f"""<footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <a class="logo" href="{href(base)}">AWK Media</a>
+      <a class="logo" href="{href(base)}">{logo_img(base, white=True)}</a>
       <p style="margin-top:12px">{nb("Reklamy na Facebooku i Instagramie dla firm usługowych. Więcej telefonów od klientów, którzy chcą zacząć.")}</p>
       <p>{nb("Administratorem danych z formularza jest AWK Media Solutions. Dane służą tylko do kontaktu w sprawie, o którą pytasz, kanałem, który podasz. Żeby wycofać zgodę albo usunąć dane, napisz na")} {EMAIL}.</p>
       <p>{nb("Strona nie używa plików cookie ani narzędzi analitycznych.")}</p>

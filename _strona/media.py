@@ -2,11 +2,13 @@
 """Icons, logo and Open Graph images for awkmedia.com in the "Raport" look.
 
 Run from PowerShell (Edge does not start from Git Bash):  python _strona/media.py [guides]
-Writes: favicon.svg, favicon-96.png, favicon.ico, apple-touch-icon.png, logo.png,
-        og-strona.jpg, og-detailing.jpg, og-meble.jpg, og-remonty.jpg,
+Writes: logo-awk.svg and logo-awk-white.svg (word mark in the header and the footer), favicon.svg, favicon-96.png,
+        favicon.ico, apple-touch-icon.png, logo.png, og-strona.jpg, og-detailing.jpg, og-meble.jpg, og-remonty.jpg,
         poradnik/og.jpg and poradnik/<slug>/og.jpg (texts from _strona/poradnik/*.md).
         With "guides" only the images of /poradnik/ are drawn.
-Needs: fontTools, Pillow, Playwright for Python with Microsoft Edge.
+Logo (since 22.12.2026, Antek: back to the old logo): the script "AWK Media" traced by _strona/logo/trace.py into
+_strona/logo/awk-media.svg; square icons use "AWK" alone (_strona/logo/awk.svg), always ink on white.
+Needs: Pillow, Playwright for Python with Microsoft Edge.
 """
 from __future__ import annotations
 
@@ -17,53 +19,42 @@ import re
 import sys
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.ttLib import TTFont
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "fonts"
-INK, HI = "#101418", "#FFD84A"
+LOGO = Path(__file__).resolve().parent / "logo"
+INK = "#101418"
 
 
-def glyph_path(text: str, cap: float, x: float, baseline: float) -> tuple[str, float]:
-    """SVG path of `text` set in Newsreader (600), cap height `cap` px, starting at x on `baseline`."""
-    font = TTFont(FONTS / "newsreader-pl.woff2")
-    gs = font.getGlyphSet()
-    cmap = font.getBestCmap()
-    scale = cap / font["OS/2"].sCapHeight
-    paths, pen_x = [], 0.0
-    for ch in text:
-        name = cmap[ord(ch)]
-        pen = SVGPathPen(gs)
-        gs[name].draw(pen)
-        paths.append(f'<path transform="translate({x + pen_x * scale:.2f} {baseline}) scale({scale:.5f} {-scale:.5f})" d="{pen.getCommands()}"/>')
-        pen_x += font["hmtx"][name][0]
-    return "".join(paths), pen_x * scale
+def logo_shape(name: str) -> tuple[str, float, float]:
+    """Path data, width and height of a traced logo in _strona/logo/ (awk-media.svg or awk.svg)."""
+    svg = (LOGO / name).read_text(encoding="utf-8")
+    w, h = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
+    return re.search(r' d="([^"]+)"', svg).group(1), w, h
 
 
-def text_width(text: str, cap: float) -> float:
-    return glyph_path(text, cap, 0, 0)[1]
+def wordmark_svg(fill: str) -> str:
+    """The whole word mark "AWK Media" in one colour, sized by its viewBox (CSS sets the height)."""
+    d, w, h = logo_shape("awk-media.svg")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}">'
+            f'<path fill="{fill}" fill-rule="evenodd" d="{d}"/></svg>\n')
 
 
-def mark_svg(size: int, rounded: bool, letters: str = "A") -> str:
-    """Square mark: white serif letters on ink, yellow bar underneath."""
-    # One letter fills half the height; a word is limited to two thirds of the width (Google may crop to a circle).
-    cap = size * 0.50 if len(letters) == 1 else min(size * 0.27, size * 0.62 / text_width(letters, 1.0))
-    width = text_width(letters, cap)
-    x = (size - width) / 2
-    bar_h = size * 0.075
-    gap = size * 0.07
-    block = cap + gap + bar_h
-    baseline = (size - block) / 2 + cap
-    paths, _ = glyph_path(letters, cap, x, baseline)
+def mark_svg(size: int, rounded: bool, whole: bool = False) -> str:
+    """Square mark: the script logo in ink on white. Icons use "AWK" alone, logo.png the whole "AWK Media"."""
+    d, w, h = logo_shape("awk-media.svg" if whole else "awk.svg")
+    # Width share of the square: the whole word mark must stay inside the circle Google and the profiles crop to.
+    scale = size * (0.80 if whole else 0.90) / w
+    x, y = (size - w * scale) / 2, (size - h * scale) / 2
     rx = size * 0.22 if rounded else 0
-    bar_w = max(width, size * 0.42)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">'
-            f'<rect width="{size}" height="{size}" rx="{rx:.1f}" fill="{INK}"/>'
-            f'<g fill="#FFFFFF">{paths}</g>'
-            f'<rect x="{(size - bar_w) / 2:.2f}" y="{baseline + gap:.2f}" width="{bar_w:.2f}" height="{bar_h:.2f}" fill="{HI}"/></svg>')
+            f'<rect width="{size}" height="{size}" rx="{rx:.1f}" fill="#FFFFFF"/>'
+            f'<path transform="translate({x:.2f} {y:.2f}) scale({scale:.5f})" fill="{INK}" fill-rule="evenodd" d="{d}"/></svg>')
+
+
+LOGO_URI = "data:image/svg+xml;base64," + base64.b64encode(wordmark_svg(INK).encode()).decode()
 
 
 def font_face() -> str:
@@ -78,7 +69,7 @@ OG_CSS = """
 body{width:1200px;height:630px;background:#fff;color:#101418;font-family:Inter,Arial,sans-serif;overflow:hidden}
 .page{position:relative;width:1200px;height:630px;border-top:10px solid #101418;padding:52px 64px 48px;display:grid;
   grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
-.logo{position:absolute;left:64px;bottom:44px;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:30px}
+.logo{position:absolute;left:64px;bottom:38px;height:42px;width:auto}
 .site{position:absolute;right:64px;bottom:48px;font-size:20px;color:#4D5560}
 .kicker{font-size:22px;font-weight:600;color:#4D5560;margin-bottom:18px}
 h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:62px;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
@@ -106,7 +97,7 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:62px;line-heig
 def og_html(kicker: str, h1: str, sub: str, card: str) -> str:
     return (f'<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>{font_face()}{OG_CSS}</style></head><body>'
             f'<div class="page"><div><p class="kicker">{kicker}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>'
-            f'<div>{card}</div><p class="logo">AWK Media</p><p class="site">awkmedia.com</p></div></body></html>')
+            f'<div>{card}</div><img class="logo" src="{LOGO_URI}" alt="AWK Media"><p class="site">awkmedia.com</p></div></body></html>')
 
 
 RESULTS_CARD = ('<div class="card"><p class="cap">Wyniki naszych kampanii</p>'
@@ -181,6 +172,9 @@ def main() -> None:
     only_guides = sys.argv[1:] == ["guides"]
     jobs = guide_og()
     if not only_guides:
+        for name, fill in (("logo-awk.svg", INK), ("logo-awk-white.svg", "#FFFFFF")):
+            (ROOT / name).write_text(wordmark_svg(fill), encoding="utf-8", newline="\n")
+            print("wrote", name)
         (ROOT / "favicon.svg").write_text(mark_svg(64, True), encoding="utf-8", newline="\n")
         print("wrote favicon.svg")
     with sync_playwright() as p:
@@ -201,7 +195,7 @@ def main() -> None:
         print("wrote favicon.ico")
         shot(page, svg_doc(mark_svg(180, False)), 180, 180).convert("RGB").save(ROOT / "apple-touch-icon.png", optimize=True)
         print("wrote apple-touch-icon.png")
-        shot(page, svg_doc(mark_svg(512, False, "AWK")), 512, 512).convert("RGB").save(ROOT / "logo.png", optimize=True)
+        shot(page, svg_doc(mark_svg(512, False, whole=True)), 512, 512).convert("RGB").save(ROOT / "logo.png", optimize=True)
         print("wrote logo.png")
         for name, doc in OG.items():
             shot(page, doc, 1200, 630).convert("RGB").save(ROOT / name, quality=88, optimize=True, progressive=True)
