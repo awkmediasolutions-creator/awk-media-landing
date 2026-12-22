@@ -2,12 +2,13 @@
 """Icons, logo and Open Graph images for awkmedia.com in the "Raport" look.
 
 Run from PowerShell (Edge does not start from Git Bash):  python _strona/media.py [guides]
-Writes: logo-awk.svg and logo-awk-white.svg (word mark in the header and the footer), favicon.svg, favicon-96.png,
+Writes: logo-awk.svg and logo-awk-white.svg (logo in the header and the footer), favicon.svg, favicon-96.png,
         favicon.ico, apple-touch-icon.png, logo.png, og-strona.jpg, og-detailing.jpg, og-meble.jpg, og-remonty.jpg,
         poradnik/og.jpg and poradnik/<slug>/og.jpg (texts from _strona/poradnik/*.md).
         With "guides" only the images of /poradnik/ are drawn.
-Logo (since 22.12.2026, Antek: back to the old logo): the script "AWK Media" traced by _strona/logo/trace.py into
-_strona/logo/awk-media.svg; square icons use "AWK" alone (_strona/logo/awk.svg), always ink on white.
+Logo (since 22.12.2026, Antek: back to the old logo): the bold "AWK" over "AWK MEDIA" (Canva, April 2025), traced by
+_strona/logo/trace.py into _strona/logo/awk-media.svg; square icons use the "AWK" mark alone (_strona/logo/awk.svg),
+always ink on white.
 Needs: Pillow, Playwright for Python with Microsoft Edge.
 """
 from __future__ import annotations
@@ -36,16 +37,16 @@ def logo_shape(name: str) -> tuple[str, float, float]:
 
 
 def wordmark_svg(fill: str) -> str:
-    """The whole word mark "AWK Media" in one colour, sized by its viewBox (CSS sets the height)."""
+    """The whole logo ("AWK" over "AWK MEDIA") in one colour, sized by its viewBox (CSS sets the height)."""
     d, w, h = logo_shape("awk-media.svg")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}">'
             f'<path fill="{fill}" fill-rule="evenodd" d="{d}"/></svg>\n')
 
 
 def mark_svg(size: int, rounded: bool, whole: bool = False) -> str:
-    """Square mark: the script logo in ink on white. Icons use "AWK" alone, logo.png the whole "AWK Media"."""
+    """Square mark in ink on white. Icons use the "AWK" mark alone, logo.png the whole logo."""
     d, w, h = logo_shape("awk-media.svg" if whole else "awk.svg")
-    # Width share of the square: the whole word mark must stay inside the circle Google and the profiles crop to.
+    # Width share of the square: the whole logo must stay inside the circle Google and the profiles crop to.
     scale = size * (0.80 if whole else 0.90) / w
     x, y = (size - w * scale) / 2, (size - h * scale) / 2
     rx = size * 0.22 if rounded else 0
@@ -69,7 +70,7 @@ OG_CSS = """
 body{width:1200px;height:630px;background:#fff;color:#101418;font-family:Inter,Arial,sans-serif;overflow:hidden}
 .page{position:relative;width:1200px;height:630px;border-top:10px solid #101418;padding:52px 64px 48px;display:grid;
   grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
-.logo{position:absolute;left:64px;bottom:38px;height:42px;width:auto}
+.logo{position:absolute;left:64px;bottom:34px;height:52px;width:auto}
 .site{position:absolute;right:64px;bottom:48px;font-size:20px;color:#4D5560}
 .kicker{font-size:22px;font-weight:600;color:#4D5560;margin-bottom:18px}
 h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:62px;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}

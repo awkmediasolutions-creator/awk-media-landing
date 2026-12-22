@@ -127,7 +127,7 @@ INDUSTRIES = [
 
 MODIFIED = {"": "2026-12-20", **{p["slug"]: "2026-12-20" for p in INDUSTRIES}}
 
-# Word mark "AWK Media": the old script logo, back since 22.12.2026 (Antek). Traced by _strona/logo/trace.py;
+# Logo: the old one, bold "AWK" over "AWK MEDIA", back since 22.12.2026 (Antek). Traced by _strona/logo/trace.py;
 # _strona/media.py writes logo-awk.svg (header) and logo-awk-white.svg (footer) from _strona/logo/awk-media.svg.
 LOGO_BOX = tuple(float(v) for v in re.search(
     r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
@@ -135,8 +135,8 @@ LOGO_BOX = tuple(float(v) for v in re.search(
 
 
 def logo_img(base: str, white: bool = False) -> str:
-    """<img> of the word mark; width and height attributes keep the layout from moving while it loads."""
-    height = 30 if white else 36
+    """<img> of the logo; width and height attributes keep the layout from moving while it loads."""
+    height = 48 if white else 52
     name = "logo-awk-white.svg" if white else "logo-awk.svg"
     return f'<img src="{base}{name}" alt="AWK Media" width="{round(height * LOGO_BOX[0] / LOGO_BOX[1])}" height="{height}">'
 
@@ -207,13 +207,13 @@ p,ul,ol{{margin:0}}
 .top{{border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}}
 .top-in{{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding-top:10px;padding-bottom:10px}}
 .logo{{display:block;flex:none;line-height:0;text-decoration:none}}
-.logo img{{display:block;height:36px;width:auto}}
+.logo img{{display:block;height:52px;width:auto}}
 .nav{{display:flex;align-items:center;gap:22px}}
 .nav a{{font-size:15px;text-decoration:none}}
 .nav .tel{{font-weight:600;white-space:nowrap}}
 .nav .btn{{min-height:44px;padding:0 18px;font-size:15px}}
 @media (max-width:1100px){{.nav .opt{{display:none}}}}
-@media (max-width:560px){{.nav .btn{{display:none}}.logo img{{height:30px}}}}
+@media (max-width:560px){{.nav .btn{{display:none}}.logo img{{height:44px}}}}
 .crumbs{{padding-top:20px;font-size:14px;color:var(--muted)}}
 .crumbs ol{{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}}
 .crumbs li+li::before{{content:"/";margin-right:6px}}
@@ -310,7 +310,7 @@ input:disabled{{background:#F1F3F5}}
 @media (max-width:1100px){{.foot-in{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 @media (max-width:820px){{.foot-in{{grid-template-columns:minmax(0,1fr)}}}}
 .foot .logo{{display:inline-block}}
-.foot .logo img{{height:30px}}
+.foot .logo img{{height:48px}}
 .foot p+p{{margin-top:10px}}
 .fh{{color:#fff;font-weight:600;margin-bottom:10px}}
 .foot ul{{list-style:none;padding:0;display:grid;gap:8px}}
