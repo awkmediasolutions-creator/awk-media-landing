@@ -56,7 +56,7 @@ Klinika jest administratorem danych swoich pacjentek, a firma, która prowadzi d
 - kto ma dostęp do rozmów;
 - co się dzieje z danymi po zakończeniu współpracy.
 
-Pacjenci zwracają na to uwagę. W ankiecie ZnanyLekarz największą obawą związaną z AI w ochronie zdrowia była prywatność: wskazało ją 35% badanych. Jednocześnie co czwarty pacjent miał już styczność z rozwiązaniami AI w kontaktach z opieką medyczną ([ZnanyLekarz](https://biuroprasowe.znanylekarz.pl/350654-raport-nastawienie-pacjentow-wobec-ai)).
+Pacjenci zwracają na to uwagę. W ankiecie ZnanyLekarz największą obawą związaną z AI w ochronie zdrowia była prywatność: wskazało ją 35% badanych. Jednocześnie co czwarty pacjent miał już styczność z rozwiązaniami AI w kontaktach z opieką medyczną ([ZnanyLekarz](https://web.archive.org/web/20260807154911/https://biuroprasowe.znanylekarz.pl/350654-raport-nastawienie-pacjentow-wobec-ai)).
 
 ## Jak sprawdzić recepcję AI przed wdrożeniem? Test w siedmiu krokach {#test}
 Najlepszy test to rozmowy, jakie prowadzą prawdziwe pacjentki. Przeprowadź go osobiście albo poproś kogoś z zespołu.
@@ -110,7 +110,7 @@ Voicebot rozmawia głosem, przez telefon albo w przeglądarce. Chatbot odpowiada
 - Ustawa z 15 kwietnia 2011 r. o działalności leczniczej, art. 14 (LexLege, stan prawny na 30.11.2026) | https://lexlege.pl/ustawa-o-dzialalnosci-leczniczej/art-14/
 - Naczelna Izba Lekarska, Słowniczek pojęć RODO | https://nil.org.pl/uploaded_files/art_1588239343_slowniczek-pojec-rodo.pdf
 - Rozporządzenie (UE) 2016/679 (RODO), art. 28: podmiot przetwarzający | https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32016R0679
-- ZnanyLekarz, Raport: Nastawienie pacjentów wobec AI, 13.09.2024 (ankieta online, 520 pacjentów, lipiec–sierpień 2024) | https://biuroprasowe.znanylekarz.pl/350654-raport-nastawienie-pacjentow-wobec-ai
+- ZnanyLekarz, Raport: Nastawienie pacjentów wobec AI, 13.09.2024 (ankieta online, 520 pacjentów, lipiec–sierpień 2024; kopia w Internet Archive) | https://web.archive.org/web/20260807154911/https://biuroprasowe.znanylekarz.pl/350654-raport-nastawienie-pacjentow-wobec-ai
 - itbrief.co.uk, Docplanner rolls out AI voice booking agent with Twilio, 25.03.2026 | https://itbrief.co.uk/story/docplanner-rolls-out-ai-voice-booking-agent-with-twilio
 - Booksy, Rezerwacje online (dane na podstawie badań własnych Booksy) | https://biz.booksy.com/pl-pl/funkcje/rezerwacje-online
 - American Dental Association, Inquiries from Prospective Patients | https://www.ada.org/resources/practice/practice-management/marketing_inquiriesprospectivepatients
